@@ -1,6 +1,6 @@
 ---
 name: deepseek-delegate
-description: Use in a notes vault when processing reading-heavy files (lecture slides, chapters, readings, research papers, seminar decks, long .md conversions) or when the user types /deepseek-delegate, says "use deepseek" or asks to save Claude usage. Hands long text (300 KB of .md or more) to DeepSeek (local script) so Claude does not read it all, then Claude checks and files the result. Not for graded calculations or final answers, and never for anything outside the vault or this machine.
+description: Use in a notes vault only when a text file to read is 200 KB or more of .md (check with wc -c first; for example whole textbooks, long case collections, long revision packs), or when the user types /deepseek-delegate or says "use deepseek". Hands the long text to DeepSeek (local script) so Claude does not read it all, then Claude checks and files the result. Below 200 KB, reading the file directly is cheaper, so do not load this skill. Not for graded calculations or final answers, and never for anything outside the vault or this machine.
 argument-hint: "[file in raw/ or .fulltext/ | topic + what to do] (empty = process everything in raw/)"
 ---
 
@@ -14,11 +14,11 @@ User input: $ARGUMENTS
 
 ## Size check first (cost rule)
 
-Delegation only saves money on big files. Measured in December 2026 on two textbook chapters (81 KB and 122 KB of .md): the skill cost 41–55% more than Claude reading the chapter itself, because the checking calls and context re-sends outweighed the reading saved. DeepSeek itself cost about 1 cent per chapter.
+Delegation saves money only on big files. Measured in December 2026 (Claude Opus 5.5): with the capped one-call check below, delegation cost 50% less than Claude reading a 206 KB file and 55% less on a 331 KB file. On 83–125 KB chapters it ranged from 19% cheaper to 39% dearer across runs, because Claude's own checking and writing vary more than the reading saved, and loading this skill only to decline cost 25% more than reading without it. DeepSeek itself cost 2–20 cents per file. Reading alone grows with file size, while a delegated run costs about the same at any size, so delegation wins reliably only from about 200 KB.
 
 - For a file in `raw/`, convert it first (workflow step 1). Then run `wc -c` on every .md involved, in one call.
-- **Under 300 KB in total:** do not delegate. Read the file yourself and follow the vault's normal workflow. Say in one line that it is below the delegation threshold.
-- **300 KB or more:** delegate with the workflow below.
+- **Under 200 KB in total:** do not delegate. Read the file yourself and follow the vault's normal workflow. Say in one line that it is below the delegation threshold.
+- **200 KB or more:** delegate with the workflow below.
 - If the user insists on delegating a smaller file, do it.
 
 ## Vault layout this skill assumes
@@ -75,7 +75,7 @@ Follows the vault's own rules; this only changes who reads the long text.
    - Exam prep: "List every exam-style problem type with its method and the slide it is on."
    - Research paper or reading: "Bibliographic details; WHY (problem, gap in prior work); HOW (method, key equations); WHAT (datasets, baselines, metrics, headline numbers with table numbers); limitations the authors state, then weaknesses you infer, labelled as inferred. Flag any place where the text and a table disagree."
    For a chapter, ask for the chapter number and title from the first slides; use it to name the note (trust the slide over the file name). For a paper, use the title from page 1.
-4. **Check in one call.** Read the answer. List the formulas, numbers and definitions to verify, then check them all with ONE Bash command: `grep -n -F -e '<value 1>' -e '<value 2>' … "<file>.md"` for values, plus `sed -n '120,126p;300,305p' "<file>.md"` for cited passages, joined with `;` in the same command. Make a second call only for points the first left unsettled. Never one call per point: every tool call re-sends the whole conversation, and in the December 2026 test 8–12 single checks cost more than the reading they replaced. Fix errors in place; do not re-draft the answer. If more than two key points are wrong, read that section yourself. DeepSeek tends to copy a figure from the body text even when a table gives a different one, and it can swap the two sides of a comparison: when text and table disagree, use the table and say so in the note.
+4. **Check in one call.** Read the answer. Pick the 10–15 points the note depends on (formulas, numbers, key definitions), not every point. Check them all with ONE Bash command, output capped: `/usr/bin/grep -n -F -e '<value 1>' -e '<value 2>' … "<file>.md" | cut -c1-160 | head -80`. Use `/usr/bin/grep`: a shell `grep` replaced by another tool (such as ugrep) can reject a long pattern list. Search short, distinctive values (`'12.8 percent'`, not `'151'` or `'$15'`, which match many lines): every line of output is re-sent with each later call. Converted text wraps mid-sentence, so a number often sits one line before or after its label. For the points the first call leaves unsettled, make ONE second call that prints the lines around each nearest hit (`sed -n '1097,1100p;…'`), and never drop a point as unconfirmed without that look. Never one call per point: in the December 2026 test, 8–12 single checks cost more than the reading they replaced. Fix errors in place. Do not re-draft or re-emit the answer to trim its length: up to 10% over the target is fine. If more than two key points are wrong, read that section yourself. DeepSeek tends to copy a figure from the body text even when a table gives a different one, and it can swap the two sides of a comparison: when text and table disagree, use the table and say so in the note.
 5. **File.** Write the wiki note in the vault format, move the source to `output/<course>/`, update `wiki/Map of Content.md`, per the vault's rules.
 
 ## When the tool fails
