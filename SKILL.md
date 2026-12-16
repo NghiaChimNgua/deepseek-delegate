@@ -1,6 +1,6 @@
 ---
 name: deepseek-delegate
-description: Use in a notes vault when processing reading-heavy files (lecture slides, chapters, readings, research papers, seminar decks, long .md conversions) or when the user types /deepseek-delegate, says "use deepseek" or asks to save Claude usage. Hands long text to DeepSeek (local script) so Claude does not read it all, then Claude checks and files the result. Not for graded calculations or final answers, and never for anything outside the vault or this machine.
+description: Use in a notes vault when processing reading-heavy files (lecture slides, chapters, readings, research papers, seminar decks, long .md conversions) or when the user types /deepseek-delegate, says "use deepseek" or asks to save Claude usage. Hands long text (300 KB of .md or more) to DeepSeek (local script) so Claude does not read it all, then Claude checks and files the result. Not for graded calculations or final answers, and never for anything outside the vault or this machine.
 argument-hint: "[file in raw/ or .fulltext/ | topic + what to do] (empty = process everything in raw/)"
 ---
 
@@ -11,6 +11,15 @@ DeepSeek reads and drafts; Claude sees images, checks and files.
 Run the whole thing without asking for confirmation, unless the vault's own rules (for example its `CLAUDE.md`) say to stop and ask (unclear chapter number, would overwrite a different note).
 
 User input: $ARGUMENTS
+
+## Size check first (cost rule)
+
+Delegation only saves money on big files. Measured in December 2026 on two textbook chapters (81 KB and 122 KB of .md): the skill cost 41–55% more than Claude reading the chapter itself, because the checking calls and context re-sends outweighed the reading saved. DeepSeek itself cost about 1 cent per chapter.
+
+- For a file in `raw/`, convert it first (workflow step 1). Then run `wc -c` on every .md involved, in one call.
+- **Under 300 KB in total:** do not delegate. Read the file yourself and follow the vault's normal workflow. Say in one line that it is below the delegation threshold.
+- **300 KB or more:** delegate with the workflow below.
+- If the user insists on delegating a smaller file, do it.
 
 ## Vault layout this skill assumes
 
@@ -45,7 +54,7 @@ python3 -B ~/.deepseek-mcp/deepseek_mcp.py --task "<task>" [--model deepseek-v4-
 - **Wait time.** A long answer takes minutes: about 7 minutes for 22,000 output tokens on `deepseek-v4-pro`. The Bash tool stops a command after 2 minutes unless told otherwise, so run the Bash form with `run_in_background: true` and wait for the notification (or set `timeout: 600000` for a short task).
 - **Several files.** Send independent files as separate calls in the same message, so they run at the same time.
 - **No answer-length cap**, and no parameter to set one. The script always asks for the API maximum (393,216 tokens). Why: both models are reasoning models, and their hidden reasoning counts against the answer limit, so a cap such as 8,000 used to return an empty answer that still cost the full 8,000 tokens.
-- **Ask for the length you need.** Every word of the answer enters Claude's context, which is the cost this skill exists to cut. Size the task to the note: "under 800 words" for a 35–80 line wiki note, more only when the user wants a long report. The footer shows input, output and reasoning tokens and the finish reason.
+- **Ask for the final text, at its final length.** Every word of the answer enters Claude's context, and Claude re-drafting a long answer costs more output than the reading saved. Give DeepSeek the exact structure of the note and a hard cap set 20% under the target ("at most 650 words" for an 800-word note): it overruns, returning 1,000–1,300 words when asked for "under 800". Claude then corrects facts only and never re-drafts. The footer shows input, output and reasoning tokens and the finish reason.
 
 ## Hard limits
 
@@ -61,12 +70,12 @@ Follows the vault's own rules; this only changes who reads the long text.
 
 1. **Convert.** `markitdown "<file>" -o ".fulltext/<course>/<name>.md"` (reuse it if it exists and is newer). Do not read the whole .md.
 2. **Scan what DeepSeek cannot see.** For a PDF, run `python3 .claude/skills/deepseek-delegate/scripts/contact_sheet.py "<file>.pdf"`. It lists pages with garbled text (unmapped fonts), little or no text (scans, handwriting), images, or many drawings (charts, tables, typeset formulas). Then add `--render <scratchpad folder>` to get those pages as 2 × 2 contact sheets at 60 dpi, and read the sheets: one image read costs far less than four, and slide text stays legible (raise `--dpi` for small print). Write a transcription or description into the .md at the right place. When the script reports unmapped fonts across the file, the whole .md is unreliable even where it looks fine: it renders every page; type the full text from the sheets and replace the .md.
-3. **Delegate.** Send the .md with a precise task, for example:
+3. **Delegate.** Send the .md with a precise task that asks for the final text in the note's structure, under the hard cap above, for example:
    - Lecture or chapter: "Summarise for a wiki note: chapter number and title, main sections, key definitions, every formula exactly, lists/frameworks exactly, numbers and statistics, worked examples. Cite the slide/page for every point."
    - Exam prep: "List every exam-style problem type with its method and the slide it is on."
    - Research paper or reading: "Bibliographic details; WHY (problem, gap in prior work); HOW (method, key equations); WHAT (datasets, baselines, metrics, headline numbers with table numbers); limitations the authors state, then weaknesses you infer, labelled as inferred. Flag any place where the text and a table disagree."
    For a chapter, ask for the chapter number and title from the first slides; use it to name the note (trust the slide over the file name). For a paper, use the title from page 1.
-4. **Check.** Read the answer. Spot-check every formula, number and definition against the cited lines only (`grep -n` / `sed -n` on the .md). Fix errors. If more than two key points are wrong, read that section yourself. DeepSeek tends to copy a figure from the body text even when a table gives a different one, and it can swap the two sides of a comparison: when text and table disagree, use the table and say so in the note.
+4. **Check in one call.** Read the answer. List the formulas, numbers and definitions to verify, then check them all with ONE Bash command: `grep -n -F -e '<value 1>' -e '<value 2>' … "<file>.md"` for values, plus `sed -n '120,126p;300,305p' "<file>.md"` for cited passages, joined with `;` in the same command. Make a second call only for points the first left unsettled. Never one call per point: every tool call re-sends the whole conversation, and in the December 2026 test 8–12 single checks cost more than the reading they replaced. Fix errors in place; do not re-draft the answer. If more than two key points are wrong, read that section yourself. DeepSeek tends to copy a figure from the body text even when a table gives a different one, and it can swap the two sides of a comparison: when text and table disagree, use the table and say so in the note.
 5. **File.** Write the wiki note in the vault format, move the source to `output/<course>/`, update `wiki/Map of Content.md`, per the vault's rules.
 
 ## When the tool fails
