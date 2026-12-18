@@ -1,0 +1,4 @@
+# For PDF conversion and scripts/contact_sheet.py. The MCP server itself needs no packages.
+# The lower bounds matter: without them, an unsupported Python gets an empty markitdown 0.0.1a1.
+markitdown[pdf]>=0.1.10,<0.2
+pymupdf>=1.28,<3
