@@ -6,7 +6,11 @@ A Claude Code skill that hands long reading to DeepSeek and lets Claude check th
 
 ## Highlights
 
-- Setup commands that run as written, using a single Python environment with `requirements.txt` for PDF conversion and contact sheets (CI tests Python 3.11 and 3.13, README commands use Python 3.13, and binary wheels are available for Python 3.11–3.13; do not use Python 3.9 or 3.15).
+- Setup commands that run as written, using a single Python environment with `requirements.txt` for PDF conversion and contact sheets.
+  - **Recommended:** Python 3.13 (used by the README setup commands and macOS end-to-end validation).
+  - **CI-tested (full install + 21/21 tests):** Python 3.11 and 3.13 across macOS (Apple Silicon and Intel) and hosted Windows Preview runners.
+  - **Python 3.12:** binary wheels resolve on all four targets, but 3.12 has not been directly tested in CI.
+  - **Not suitable for normal installation:** Python 3.9 and 3.15 fail `requirements.txt` installation on all platforms (`markitdown` requires `>=3.10,<3.15` and `pymupdf>=1.28` requires `>=3.10`, even though the stdlib-only MCP server script itself runs on 3.9). Python 3.10 and 3.14 are not CI-tested and lack binary wheels on at least one platform (Windows ARM64 for 3.10; macOS Intel and macOS 13 for 3.14).
 - Text in any language works in tasks, file names and answers, including non-ASCII paths and Windows code pages.
 - DeepSeek calls work with Python from python.org on macOS, and binary-only package installs work on Intel Macs.
 - Regression tests (21 tests), a scripted README walkthrough, and a macOS end-to-end test.
