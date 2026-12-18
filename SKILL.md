@@ -67,10 +67,18 @@ Use the MCP tool `deepseek_ask` if it is in this session. Otherwise run the same
 
 ## Hard limits
 
-- Local only: script `~/.deepseek-mcp/deepseek_mcp.py`, key in macOS Keychain service `deepseek-api`, MCP server registered at local scope for the vault folder.
-- Never use it in cloud sessions, Remote Control sessions, artifacts, connectors or other projects. Never copy the key anywhere.
-- Never read, print or log the API key. If the user pastes a key in chat, do not use it; tell them to revoke it and save a new one in Terminal.
+**The script enforces these.** Settings cannot turn them off:
+
 - DeepSeek is text-only. The script accepts `.md`, `.txt`, `.csv`, `.tsv`, `.json`, `.tex` and `.html` inside `DEEPSEEK_VAULT` and refuses everything else, including PDFs and images.
+- It refuses a drive, the home folder, or a folder above it as the vault.
+- It sends only to the DeepSeek API and refuses redirects.
+
+**Nothing enforces these. You must follow them:**
+
+- Local only: script `~/.deepseek-mcp/deepseek_mcp.py`, key in macOS Keychain service `deepseek-api` or, on Windows, in the `DEEPSEEK_API_KEY` user variable, MCP server registered at local scope for the vault folder.
+- Never use it in cloud sessions, Remote Control sessions, artifacts, connectors or other projects. Never copy the key anywhere.
+- Never read, print or log the API key. If the user pastes a key in chat, do not use it; tell them to revoke it and save a new one themselves (README step 4).
+- When the script refuses a file, tell the user. Never get around it by changing `DEEPSEEK_VAULT` or copying the file.
 - Graded work (homework calculations, exam answers) stays with Claude. DeepSeek may only summarise the source material for it.
 
 ## Workflow for one file

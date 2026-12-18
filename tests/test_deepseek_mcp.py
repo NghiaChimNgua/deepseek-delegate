@@ -202,6 +202,16 @@ class Boundaries(Base):  # ISS-11, see SECURITY.md
                 self.assertIn(f"DeepSeek HTTP {code}", self.error())
                 self.assertEqual(len(self.api.requests), 1)  # only the first address got the key
 
+    def test_documents_keep_the_boundaries(self):
+        docs = {f: (SCRIPT.parent.parent / f).read_text(encoding="utf-8")
+                for f in ("SKILL.md", "README.md", "SECURITY.md", "WINDOWS_SETUP.md")}
+        self.assertIn("Never use it in cloud sessions, Remote Control sessions, artifacts, connectors or other projects.", docs["SKILL.md"])
+        for name in ("SKILL.md", "README.md", "SECURITY.md"):  # the key has two possible places
+            self.assertIn("deepseek-api", docs[name], name)
+            self.assertIn("DEEPSEEK_API_KEY", docs[name], name)
+        for name, text in docs.items():  # --env values are stored in plain text
+            self.assertNotRegex(text, r"--env[ =]\"?DEEPSEEK_API_KEY", name)
+
 
 class Errors(Base):
     def test_missing_key_names_the_environment_variable(self):  # ISS-06
