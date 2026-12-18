@@ -70,9 +70,10 @@ def main():
         vault.mkdir(parents=True)
         env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE", "ANTHROPIC"))}
         env.update(HOME=str(home), USERPROFILE=str(home), HOMEDRIVE=home.drive, HOMEPATH=str(home)[len(home.drive):])
-        env["DEEPSEEK_API_KEY"] = os.environ.get("DEEPSEEK_API_KEY", "") if a.live else "test-key-not-real"
+        env["DEEPSEEK_API_KEY"] = "test-key-not-real"
+        key_env = {**env, "DEEPSEEK_API_KEY": os.environ["DEEPSEEK_API_KEY"]} if a.live else env  # only for calls that need it
 
-        def shell(text, log_name, **kw):
+        def shell(text, log_name, env=env, **kw):
             if not WINDOWS:
                 return run([a.shell, "-e", "-c", text], log_name, env=env, **kw)
             lines = ["$ErrorActionPreference = 'Stop'", "$LASTEXITCODE = 0"]
@@ -99,7 +100,7 @@ def main():
         if ask_key:
             _, out = shell('"[" + [Environment]::GetEnvironmentVariable("DEEPSEEK_API_KEY", "User") + "]"', "stored key")
             check("key step stores the typed key for the Windows user", "[typed-false-key]" in out)
-        _, out = shell(last, "README last step", cwd=vault)
+        _, out = shell(last, "README last step", cwd=vault, env=key_env)
         if a.live:
             check("DeepSeek answers OK", bool(re.search(r"^OK\b", out, re.M)))
         else:  # free: shows that TLS and the API address work from this computer
@@ -122,7 +123,7 @@ def main():
             note = vault / "wiki" / "ghi chú 要約.md"
             url, answers = scripted_claude.start({"task": TEXT, "files": [md.name]}, str(note))
             run([shutil.which("claude"), "-p", "test", "--allowedTools", "mcp__deepseek__deepseek_ask", "Write"], "Claude Code, scripted model",
-                cwd=vault, env={**env, "ANTHROPIC_BASE_URL": url, "ANTHROPIC_API_KEY": "not-a-key", "ENABLE_TOOL_SEARCH": "false",
+                cwd=vault, env={**key_env, "ANTHROPIC_BASE_URL": url, "ANTHROPIC_API_KEY": "not-a-key", "ENABLE_TOOL_SEARCH": "false",
                                 "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"})
             print("tool results:", answers)
             expected = "[deepseek deepseek-" if a.live else "DeepSeek HTTP 401"
