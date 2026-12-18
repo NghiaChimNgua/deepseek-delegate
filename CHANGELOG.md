@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 (not released)
+## 0.1.0 (not released — documented 18 December 2026)
 
-First versioned release.
+First versioned release candidate (not yet publicly released). Intended for macOS, with Windows listed as **Preview** (automated CI passes on hosted Windows 11 ARM64 and Windows Server 2025 x64; physical Windows 11 x64 testing and real Claude → MCP → DeepSeek → Claude end-to-end delegation on Windows remain unverified). Agent Orchestra integration is **unsupported** in v0.1.0.
 
 ### Fixed
 
@@ -31,4 +31,5 @@ First versioned release.
 - A drive, the home folder, or a folder above it is refused as the vault. **If `DEEPSEEK_VAULT` points at your home folder, choose a smaller folder.**
 - HTTP redirects are refused. Python would have sent the API key to the new address.
 - `SECURITY.md` and `SKILL.md` separate what the script enforces from settings and rules.
+- The connector ban in `SKILL.md` is unchanged; Agent Orchestra integration remains unsupported in v0.1.0.
 - The macOS `security` program is no longer started on other systems. On Windows, a file named `security.exe` in the current folder could have run.
