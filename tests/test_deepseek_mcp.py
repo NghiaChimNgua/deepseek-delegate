@@ -170,6 +170,17 @@ class Vault(Base):
 
 
 class Errors(Base):
+    def test_missing_key_names_the_environment_variable(self):  # ISS-06
+        text = self.error(key=None)
+        self.assertIn("DEEPSEEK_API_KEY", text)
+        self.assertEqual("security add-generic-password" in text, sys.platform == "darwin")
+        self.assertEqual(self.api.requests, [])
+
+    def test_keychain_program_runs_on_macos_only(self):
+        # On Windows a bare "security" would also match security.exe in the current folder.
+        _, p = self.call({"task": "x"}, key=None)
+        self.assertEqual(b"SUBPROCESS" in p.stderr, sys.platform == "darwin")
+
     def test_http_errors(self):
         for code in (400, 401, 402, 429, 500, 503):
             with self.subTest(code=code):

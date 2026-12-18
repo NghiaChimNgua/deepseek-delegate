@@ -5,7 +5,7 @@ No third-party packages. Speaks MCP over stdio (newline-delimited JSON-RPC).
 
 API key lookup order:
   1. DEEPSEEK_API_KEY environment variable
-  2. macOS Keychain item with service name "deepseek-api"
+  2. macOS only: Keychain item with service name "deepseek-api"
      (add it with:  security add-generic-password -a "$USER" -s deepseek-api -w)
 
 Files are read here, inside this script, so their full text never enters Claude's context.
@@ -75,6 +75,8 @@ def get_key():
     key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if key:
         return key
+    if sys.platform != "darwin":
+        return ""  # no Keychain; on Windows a bare "security" could run a file from the current folder
     try:
         out = subprocess.run(
             ["security", "find-generic-password", "-s", "deepseek-api", "-w"],
@@ -105,7 +107,10 @@ def load_file(p):
 def ask(args):
     key = get_key()
     if not key:
-        return "ERROR: no DeepSeek API key. Add it with: security add-generic-password -a \"$USER\" -s deepseek-api -w", True
+        if sys.platform == "darwin":
+            return ("ERROR: no DeepSeek API key. Add it with: security add-generic-password -a \"$USER\" -s deepseek-api -w"
+                    " (or set DEEPSEEK_API_KEY and restart Claude Code)"), True
+        return "ERROR: no DeepSeek API key. Set the DEEPSEEK_API_KEY environment variable, then restart Claude Code.", True
     task = (args.get("task") or "").strip()
     if not task:
         return "ERROR: no task given; say what DeepSeek should do with the files.", True
