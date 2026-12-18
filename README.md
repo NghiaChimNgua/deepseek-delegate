@@ -156,7 +156,7 @@ The MCP server reads them when it starts. After a change, restart Claude Code.
 | `outside DEEPSEEK_VAULT, refused` | The file is not in the registered vault. Run `claude mcp get deepseek` in the vault folder to see the registered path |
 | `MCP server deepseek already exists` | Run `claude mcp remove deepseek`, then repeat step 5 |
 
-More: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+More: [known limitations](release/KNOWN_LIMITATIONS.md).
 
 ## Notes
 

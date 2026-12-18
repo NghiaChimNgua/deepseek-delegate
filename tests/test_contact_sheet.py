@@ -14,7 +14,7 @@ SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "contact_sheet.py"
 class ContactSheet(unittest.TestCase):
     def test_render_to_non_ascii_folder_on_any_code_page(self):  # ISS-16
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "Nguyễn Nghĩa 日本"
+            root = Path(tmp) / "Nguyễn Test 日本"
             root.mkdir()
             pdf = root / "bài giảng 講義.pdf"
             doc = pymupdf.open()

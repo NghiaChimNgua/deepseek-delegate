@@ -1,0 +1,29 @@
+# Changelog
+
+## 0.1.0 (not released)
+
+First versioned release.
+
+### Fixed
+
+- Windows: non-ASCII tasks and file names no longer crash the server or reach DeepSeek garbled (ISS-01, ISS-18).
+- Windows: the command line no longer loses a paid answer that the system code page cannot show (ISS-18).
+- Windows: `contact_sheet.py` no longer stops after the first sheet when the output path has characters outside the code page (ISS-16).
+- All systems: an answer with an unpaired surrogate no longer crashes the command line, and a message that is not UTF-8 no longer stops the server.
+- The missing-key error names `DEEPSEEK_API_KEY`, and the Keychain command only on macOS (ISS-06).
+- The `claude mcp add` command in the README works as written (ISS-02).
+
+### Changed
+
+- Setup uses one Python 3.13 environment and `requirements.txt`, with PDF support included (ISS-03, ISS-05).
+- The README quotes vault paths and has download, check, settings, removal and troubleshooting steps (ISS-08, ISS-09, ISS-10).
+- The skill runs its programs from that environment, so they no longer need to be on `PATH`.
+
+### Added
+
+- Windows setup instructions (ISS-15).
+- Regression tests, a script that runs the README commands, and a paid end-to-end test.
+
+### Security
+
+- The macOS `security` program is no longer started on other systems. On Windows, a file named `security.exe` in the current folder could have run.
