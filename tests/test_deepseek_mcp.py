@@ -86,7 +86,7 @@ class Base(unittest.TestCase):
         if key:
             env["DEEPSEEK_API_KEY"] = key
         if vault:
-            env["DEEPSEEK_VAULT"] = str(self.vault)
+            env["DEEPSEEK_VAULT"] = str(self.vault if vault is True else vault)
         if encoding:
             env["PYTHONIOENCODING"] = encoding
         return subprocess.run(
@@ -172,6 +172,17 @@ class Vault(Base):
 
     def test_no_vault_refuses_files(self):
         self.assertIn("DEEPSEEK_VAULT is not set", self.error({"task": "x", "files": [self.note]}, vault=False))
+
+
+class Boundaries(Base):  # ISS-11, see SECURITY.md
+    def test_home_folder_and_above_are_refused_as_vault(self):
+        home = Path.home().resolve()
+        other_case = Path(str(home).swapcase())  # the same folder on most macOS and Windows disks
+        vaults = [home, home.parent, Path(home.anchor)] + [other_case] * other_case.exists()
+        for vault in vaults:
+            with self.subTest(vault=vault):
+                self.assertIn("one project folder", self.error({"task": "x", "files": ["a.md"]}, vault=vault))
+        self.assertEqual(self.api.requests, [])
 
 
 class Errors(Base):

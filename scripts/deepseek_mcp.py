@@ -91,6 +91,9 @@ def get_key():
 def load_file(p):
     if VAULT is None:
         raise ValueError("DEEPSEEK_VAULT is not set; point it at your notes folder")
+    home = Path.home().resolve()
+    if VAULT == VAULT.parent or any(VAULT.samefile(p) for p in (home, *home.parents)):  # samefile: ignores letter case
+        raise ValueError("DEEPSEEK_VAULT is a drive, your home folder or above it; point it at one project folder")
     path = Path(p).expanduser()
     if not path.is_absolute():
         path = VAULT / path
