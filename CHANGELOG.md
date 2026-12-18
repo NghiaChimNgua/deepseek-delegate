@@ -12,6 +12,8 @@ First versioned release.
 - All systems: an answer with an unpaired surrogate no longer crashes the command line, and a message that is not UTF-8 no longer stops the server.
 - The missing-key error names `DEEPSEEK_API_KEY`, and the Keychain command only on macOS (ISS-06).
 - The `claude mcp add` command in the README works as written (ISS-02).
+- macOS: DeepSeek calls work with Python from python.org, which has no CA certificates after installation. They failed with `CERTIFICATE_VERIFY_FAILED`.
+- macOS on Intel: the packages install. pip no longer tries to build `pymupdf` from source.
 
 ### Changed
 

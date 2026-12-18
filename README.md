@@ -77,6 +77,8 @@ Set up macOS or Windows, not both. Run the blocks in order, in one terminal wind
 
 ## Setup (Windows)
 
+> **Not tested yet on a real Windows computer.** The steps are ready, but do not rely on them until [the validation](release/WINDOWS_VALIDATION.md) has passed.
+
 Use PowerShell, not Command Prompt. [WINDOWS_SETUP.md](WINDOWS_SETUP.md) explains the steps and the common errors.
 
 1. Download this repository:
