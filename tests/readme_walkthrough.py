@@ -82,15 +82,18 @@ def main():
         else:
             cmd = [a.shell, "-e", "-c", "\n".join(todo)]
         code, out = run(cmd, "README steps", cwd=REPO, env=env)
+        py = home / ".deepseek-mcp" / "venv" / ("Scripts/python.exe" if WINDOWS else "bin/python")
         check("every README command exits 0", code == 0)
         check("claude mcp list shows deepseek connected", bool(re.search(r"^deepseek: .*Connected", out, re.M)))
         if a.live:
             check("live DeepSeek call answers OK", bool(re.search(r"^OK\b", out, re.M)))
+        elif py.exists():  # free: shows that TLS and the API address work from this computer
+            _, out = run([py, "-B", home / ".deepseek-mcp" / "deepseek_mcp.py", "--task", "x"], "call with a false key", env=env)
+            check("DeepSeek answers and refuses a false key", "DeepSeek HTTP 401" in out)
 
         _, out = run([a.shell, "-c", "claude mcp get deepseek"], "claude mcp get", cwd=vault, env=env)
         check("registered vault path is exact", f"DEEPSEEK_VAULT={vault}" in out)
 
-        py = home / ".deepseek-mcp" / "venv" / ("Scripts/python.exe" if WINDOWS else "bin/python")
         skill = vault / ".claude" / "skills" / "deepseek-delegate"
         check("skill is in the vault", (skill / "SKILL.md").is_file())
         if py.exists():
