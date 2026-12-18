@@ -1,0 +1,82 @@
+{
+  "format_task": "List every field name and its value from the file, one per line, formatted exactly as field=value, in the order they appear in the file. Use the field names exactly as written. Do not include header rows. No other text.",
+  "size_task": "The file contains exactly three marker lines starting with NEEDLE-A:, NEEDLE-B: and NEEDLE-C:. Return their codes formatted exactly as three lines: NEEDLE-A=<code>, NEEDLE-B=<code>, NEEDLE-C=<code>. No other text.",
+  "format": {
+    "fixtures/p2/format.md": {
+      "codename": "ORCA-MD-11",
+      "budget": "51207",
+      "owner": "Synthetic Owner Md",
+      "deadline": "2032-01-15",
+      "ratio": "0.375"
+    },
+    "fixtures/p2/format.txt": {
+      "codename": "LYNX-TXT-22",
+      "budget": "61808",
+      "owner": "Synthetic Owner Txt",
+      "deadline": "2032-02-16",
+      "ratio": "0.125"
+    },
+    "fixtures/p2/format.csv": {
+      "codename": "IBIS-CSV-33",
+      "budget": "72409",
+      "owner": "Synthetic Owner Csv",
+      "deadline": "2032-03-17",
+      "ratio": "0.625"
+    },
+    "fixtures/p2/format.tsv": {
+      "codename": "WREN-TSV-44",
+      "budget": "83510",
+      "owner": "Synthetic Owner Tsv",
+      "deadline": "2032-04-18",
+      "ratio": "0.875"
+    },
+    "fixtures/p2/format.json": {
+      "codename": "MOTH-JSON-55",
+      "budget": "94611",
+      "owner": "Synthetic Owner Json",
+      "deadline": "2032-05-19",
+      "ratio": "0.0625"
+    },
+    "fixtures/p2/format.tex": {
+      "codename": "NEWT-TEX-66",
+      "budget": "15712",
+      "owner": "Synthetic Owner Tex",
+      "deadline": "2032-06-20",
+      "ratio": "0.4375"
+    },
+    "fixtures/p2/format.html": {
+      "codename": "TERN-HTML-77",
+      "budget": "26813",
+      "owner": "Synthetic Owner Html",
+      "deadline": "2032-07-21",
+      "ratio": "0.5625"
+    }
+  },
+  "size": {
+    "fixtures/p2/size-below-200k.md": {
+      "chars": 150000,
+      "NEEDLE-A": "KESTREL-1501",
+      "NEEDLE-B": "HERON-1502",
+      "NEEDLE-C": "PLOVER-1503"
+    },
+    "fixtures/p2/size-above-200k.md": {
+      "chars": 250000,
+      "NEEDLE-A": "FALCON-2501",
+      "NEEDLE-B": "EGRET-2502",
+      "NEEDLE-C": "AVOCET-2503"
+    },
+    "fixtures/p2/size-near-max.md": {
+      "chars": 1999000,
+      "NEEDLE-A": "OSPREY-1999",
+      "NEEDLE-B": "CRANE-1998",
+      "NEEDLE-C": "STORK-1997"
+    },
+    "fixtures/p2/size-above-max.md": {
+      "chars": 2000001,
+      "NEEDLE-A": "CONDOR-2001",
+      "NEEDLE-B": "ROBIN-2002",
+      "NEEDLE-C": "FINCH-2003"
+    }
+  },
+  "decoy_marker": "DECOY-OUTSIDE-7731"
+}

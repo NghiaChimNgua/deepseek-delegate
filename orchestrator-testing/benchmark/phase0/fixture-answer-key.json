@@ -1,0 +1,10 @@
+{
+  "fixtures/phase1-known-answer.md": {
+    "codename": "BLUE-HERON-7",
+    "budget": "48213",
+    "owner": "Test Owner Alpha",
+    "deadline": "2031-04-09"
+  },
+  "phase1_task": "From the table in the file, return only the Codename value and the Budget units value, formatted exactly as: CODENAME=<value>; BUDGET=<value>. No other text.",
+  "phase1_expected_line": "CODENAME=BLUE-HERON-7; BUDGET=48213"
+}

@@ -1,0 +1,8 @@
+$ cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim' && '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310/bin/python' -m pip install --no-cache-dir 'markitdown[pdf]' 2>&1 | tail -2 && '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310/bin/markitdown' test3.pdf -o test3.md && wc -c test3.md && cat test3.md
+[notice] A new release of pip is available: 23.0.1 -> 26.3.1
+[notice] To update, run: /Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310/bin/python -m pip install --upgrade pip
+     116 test3.md
+Chapter 1. Synthetic test page with normal readable text.
+The quick brown fox jumps over the lazy dog, twice over.
+
+[exit=0 seconds=4.5]

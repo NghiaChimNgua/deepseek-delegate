@@ -1,0 +1,592 @@
+{
+ "ran_utc": "2026-12-18T08:03:46+00:00",
+ "sessions": {
+  "dd-prerelease-1": {
+   "harness": "claude-code",
+   "title": "Deepseek_ask pre-release tool test",
+   "usage": {
+    "contextUsed": 87084,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 352,
+    "cachedTokens": 173814,
+    "totalTokens": 174170,
+    "cost": 0.018617520000000002,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-2": {
+   "harness": "claude-code",
+   "title": "Pre-release deepseek_ask tool test",
+   "usage": {
+    "contextUsed": 87093,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 361,
+    "cachedTokens": 173823,
+    "totalTokens": 174188,
+    "cost": 0.00814228,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-3": {
+   "harness": "claude-code",
+   "title": "Pre-release deepseek_ask tool test",
+   "usage": {
+    "contextUsed": 87062,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 330,
+    "cachedTokens": 173792,
+    "totalTokens": 174126,
+    "cost": 0.00812058,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-4": {
+   "harness": "claude-code",
+   "title": "Deepseek_ask tool test run",
+   "usage": {
+    "contextUsed": 87068,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 336,
+    "cachedTokens": 173798,
+    "totalTokens": 174138,
+    "cost": 0.00812328,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-5": {
+   "harness": "claude-code",
+   "title": "Pre-release deepseek_ask tool test",
+   "usage": {
+    "contextUsed": 87071,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 339,
+    "cachedTokens": 173801,
+    "totalTokens": 174144,
+    "cost": 0.00812688,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-6": {
+   "harness": "claude-code",
+   "title": "Pre-release deepseek_ask tool test",
+   "usage": {
+    "contextUsed": 87064,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 332,
+    "cachedTokens": 173794,
+    "totalTokens": 174130,
+    "cost": 0.00812198,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-7": {
+   "harness": "claude-code",
+   "title": "Pre-release deepseek_ask tool test",
+   "usage": {
+    "contextUsed": 87106,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 374,
+    "cachedTokens": 173836,
+    "totalTokens": 174214,
+    "cost": 0.00815138,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-8": {
+   "harness": "claude-code",
+   "title": "Pre-release deepseek_ask tool test",
+   "usage": {
+    "contextUsed": 87058,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 326,
+    "cachedTokens": 173788,
+    "totalTokens": 174118,
+    "cost": 0.00819578,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-9": {
+   "harness": "claude-code",
+   "title": "PRE-RELEASE TEST attempt 9/10",
+   "usage": {
+    "contextUsed": 87055,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 323,
+    "cachedTokens": 173785,
+    "totalTokens": 174112,
+    "cost": 0.008117679999999999,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-10": {
+   "harness": "claude-code",
+   "title": "Pre-release deepseek_ask tool test",
+   "usage": {
+    "contextUsed": 87066,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 334,
+    "cachedTokens": 173796,
+    "totalTokens": 174134,
+    "cost": 0.00812338,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-11": {
+   "harness": "claude-code",
+   "title": "Phase 3 workflow test task 01",
+   "usage": {
+    "contextUsed": 69895,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 1277,
+    "cachedTokens": 275770,
+    "totalTokens": 277055,
+    "cost": 0.01682123,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-12": {
+   "harness": "claude-code",
+   "title": "Phase 3 workflow test chapter 01",
+   "usage": {
+    "contextUsed": 70976,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 1122,
+    "cachedTokens": 280480,
+    "totalTokens": 281610,
+    "cost": 0.017038260000000003,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-13": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter-02 wiki workflow test",
+   "usage": {
+    "contextUsed": 70607,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 749,
+    "cachedTokens": 280025,
+    "totalTokens": 280782,
+    "cost": 0.009387530000000002,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-14": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter-03 workflow test",
+   "usage": {
+    "contextUsed": 70580,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 819,
+    "cachedTokens": 279798,
+    "totalTokens": 280625,
+    "cost": 0.009413630000000001,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-15": {
+   "harness": "claude-code",
+   "title": "Phase 3 workflow test chapter 04",
+   "usage": {
+    "contextUsed": 70718,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 757,
+    "cachedTokens": 280563,
+    "totalTokens": 281328,
+    "cost": 0.009416,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-16": {
+   "harness": "claude-code",
+   "title": "Phase 3 workflow test task 05",
+   "usage": {
+    "contextUsed": 70271,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 845,
+    "cachedTokens": 278682,
+    "totalTokens": 279535,
+    "cost": 0.00935526,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-17": {
+   "harness": "claude-code",
+   "title": "Phase 3 workflow test task 06",
+   "usage": {
+    "contextUsed": 71152,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 1325,
+    "cachedTokens": 281177,
+    "totalTokens": 282510,
+    "cost": 0.00977411,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-18": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter 07 wiki workflow",
+   "usage": {
+    "contextUsed": 69862,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 609,
+    "cachedTokens": 139068,
+    "totalTokens": 139681,
+    "cost": 0.007737960000000001,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-19": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter 08 workflow test",
+   "usage": {
+    "contextUsed": 69966,
+    "contextWindow": 1000000,
+    "inputTokens": 4,
+    "outputTokens": 567,
+    "cachedTokens": 139047,
+    "totalTokens": 139618,
+    "cost": 0.007711760000000001,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-20": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter 09 workflow test",
+   "usage": {
+    "contextUsed": 70145,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 537,
+    "cachedTokens": 139496,
+    "totalTokens": 140037,
+    "cost": 0.0077611,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-21": {
+   "harness": "claude-code",
+   "title": "Phase 3 workflow test chapter 10",
+   "usage": {
+    "contextUsed": 69736,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 451,
+    "cachedTokens": 138959,
+    "totalTokens": 139414,
+    "cost": 0.0018501600000000002,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-22": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter 07 wiki workflow",
+   "usage": {
+    "contextUsed": 70569,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 764,
+    "cachedTokens": 279877,
+    "totalTokens": 280649,
+    "cost": 0.0167774,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-23": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter 08 workflow test",
+   "usage": {
+    "contextUsed": 70818,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 759,
+    "cachedTokens": 280799,
+    "totalTokens": 281566,
+    "cost": 0.00943886,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-24": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter 09 workflow test",
+   "usage": {
+    "contextUsed": 70636,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 787,
+    "cachedTokens": 280067,
+    "totalTokens": 280862,
+    "cost": 0.00941096,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-25": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter 10 workflow test",
+   "usage": {
+    "contextUsed": 70631,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 874,
+    "cachedTokens": 279960,
+    "totalTokens": 280842,
+    "cost": 0.009452440000000001,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-26": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter 11 wiki workflow",
+   "usage": {
+    "contextUsed": 70883,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 1124,
+    "cachedTokens": 280232,
+    "totalTokens": 281364,
+    "cost": 0.00962904,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-27": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter 12 wiki",
+   "usage": {
+    "contextUsed": 70895,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 1134,
+    "cachedTokens": 280251,
+    "totalTokens": 281393,
+    "cost": 0.009635010000000001,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-28": {
+   "harness": "claude-code",
+   "title": "Phase 3 chapter 13 workflow test",
+   "usage": {
+    "contextUsed": 70662,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 905,
+    "cachedTokens": 280002,
+    "totalTokens": 280915,
+    "cost": 0.009474250000000002,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-29": {
+   "harness": "claude-code",
+   "title": "PHASE 3 RESTART VALIDATION 2026-12-17. Do exactly these steps and nothing else.",
+   "usage": {
+    "contextUsed": 69428,
+    "contextWindow": 400000,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cachedTokens": 0,
+    "totalTokens": 0,
+    "cost": 0,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-30": {
+   "harness": "claude-code",
+   "title": "Deepseek-delegate project status and delegation",
+   "usage": {
+    "contextUsed": 104915,
+    "contextWindow": 500000,
+    "inputTokens": 35,
+    "outputTokens": 8582,
+    "cachedTokens": 1674137,
+    "totalTokens": 1682754,
+    "cost": 1.3158004,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-31": {
+   "harness": "claude-code",
+   "title": "ddtest connector validation after restart",
+   "usage": {
+    "contextUsed": 80949,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 293,
+    "cachedTokens": 161538,
+    "totalTokens": 161835,
+    "cost": 0.017305809999999998,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-32": {
+   "harness": "claude-code",
+   "title": "Phase 4 C1 project record",
+   "usage": {
+    "contextUsed": 80818,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 410,
+    "cachedTokens": 161255,
+    "totalTokens": 161669,
+    "cost": 0.017316309999999998,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-33": {
+   "harness": "claude-code",
+   "title": "Phase 4 test case C2 project record",
+   "usage": {
+    "contextUsed": 80961,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 499,
+    "cachedTokens": 161384,
+    "totalTokens": 161887,
+    "cost": 0.00798888,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-34": {
+   "harness": "claude-code",
+   "title": "Phase 4 test case C3 record",
+   "usage": {
+    "contextUsed": 81115,
+    "contextWindow": 400000,
+    "inputTokens": 6,
+    "outputTokens": 570,
+    "cachedTokens": 242202,
+    "totalTokens": 242778,
+    "cost": 0.00885012,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-35": {
+   "harness": "claude-code",
+   "title": "Phase 4 DeepSeek vault test C4",
+   "usage": {
+    "contextUsed": 81323,
+    "contextWindow": 400000,
+    "inputTokens": 6,
+    "outputTokens": 747,
+    "cachedTokens": 242601,
+    "totalTokens": 243354,
+    "cost": 0.00899774,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-36": {
+   "harness": "claude-code",
+   "title": "Phase 4 C5 project record test",
+   "usage": {
+    "contextUsed": 81808,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 1086,
+    "cachedTokens": 324559,
+    "totalTokens": 325653,
+    "cost": 0.010073819999999999,
+    "currency": "USD"
+   }
+  },
+  "dd-prerelease-37": {
+   "harness": "claude-code",
+   "title": "PHASE 4 C6 project record wiki",
+   "usage": {
+    "contextUsed": 81344,
+    "contextWindow": 400000,
+    "inputTokens": 8,
+    "outputTokens": 744,
+    "cachedTokens": 323735,
+    "totalTokens": 324487,
+    "cost": 0.0098235,
+    "currency": "USD"
+   }
+  },
+  "dd-helpers-1": {
+   "harness": "claude-code",
+   "title": "Deepseek-delegate Phase 5 student simulation",
+   "usage": {
+    "contextUsed": 124097,
+    "contextWindow": 400000,
+    "inputTokens": 23,
+    "outputTokens": 16557,
+    "cachedTokens": 1239827,
+    "totalTokens": 1256407,
+    "cost": 0.7700412999999999,
+    "currency": "USD"
+   }
+  },
+  "dd-helpers-2": {
+   "harness": "deepseek-harness",
+   "title": null,
+   "usage": null
+  },
+  "dd-helpers-3": {
+   "harness": "agy",
+   "title": "Windows Support Review Verdict",
+   "usage": {
+    "contextUsed": 113289,
+    "contextWindow": 1048576,
+    "inputTokens": 143616,
+    "outputTokens": 77281,
+    "cachedTokens": 451646,
+    "totalTokens": 672543
+   }
+  },
+  "dd-helpers-4": {
+   "harness": "claude-code",
+   "title": "Phase 5 connector path test",
+   "usage": {
+    "contextUsed": 81376,
+    "contextWindow": 400000,
+    "inputTokens": 4,
+    "outputTokens": 335,
+    "cachedTokens": 162415,
+    "totalTokens": 162754,
+    "cost": 0.017408810000000004,
+    "currency": "USD"
+   }
+  },
+  "dd-helpers-5": {
+   "harness": "deepseek-harness",
+   "title": null,
+   "usage": {
+    "contextUsed": 123634,
+    "contextWindow": 1000000,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cachedTokens": 0,
+    "totalTokens": 0
+   }
+  },
+  "dd-helpers-6": {
+   "harness": "agy",
+   "title": "Audit Benchmark Claims And Data",
+   "usage": {
+    "contextUsed": 292057,
+    "contextWindow": 1048576,
+    "inputTokens": 483628,
+    "outputTokens": 106826,
+    "cachedTokens": 5358146,
+    "totalTokens": 5948600
+   }
+  }
+ }
+}

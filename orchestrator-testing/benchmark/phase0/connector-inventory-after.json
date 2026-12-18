@@ -1,0 +1,118 @@
+{
+ "captured_after_phase1": true,
+ "connectors": [
+  {
+   "key": "agent-desktop",
+   "transport": "stdio",
+   "command": "/opt/homebrew/bin/agent-desktop",
+   "args": [
+    "mcp"
+   ],
+   "projectId": null,
+   "enabled": true,
+   "status": "connected",
+   "envKeyCount": 0,
+   "tools": "67 tools"
+  },
+  {
+   "key": "caveman",
+   "transport": "stdio",
+   "command": "/Users/<user>/.caveman/bin/caveman-mcp",
+   "args": [],
+   "projectId": null,
+   "enabled": true,
+   "status": "connected",
+   "envKeyCount": 0,
+   "tools": [
+    "caveman_compress",
+    "caveman_retrieve",
+    "caveman_stats",
+    "caveman_toon_encode",
+    "caveman_toon_decode"
+   ]
+  },
+  {
+   "key": "computer-use",
+   "transport": "stdio",
+   "command": "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient",
+   "args": [
+    "mcp"
+   ],
+   "projectId": null,
+   "enabled": false,
+   "status": "unavailable",
+   "envKeyCount": 0,
+   "tools": []
+  },
+  {
+   "key": "ddtest",
+   "transport": "stdio",
+   "command": "python3",
+   "args": [
+    "-B",
+    "/Users/<user>/deepseek-delegate-prerelease/repo/scripts/deepseek_mcp.py"
+   ],
+   "projectId": "dd-prerelease",
+   "enabled": true,
+   "status": "connected",
+   "envKeyCount": 1,
+   "tools": [
+    "deepseek_ask"
+   ]
+  },
+  {
+   "key": "deepseek",
+   "transport": "stdio",
+   "command": "/Users/<user>/.pyenv/shims/python3",
+   "args": [
+    "-B",
+    "/Users/<user>/.deepseek-school/deepseek_mcp.py"
+   ],
+   "projectId": "school",
+   "enabled": true,
+   "status": "connected",
+   "envKeyCount": 0,
+   "tools": [
+    "deepseek_ask"
+   ]
+  },
+  {
+   "key": "node-repl",
+   "transport": "stdio",
+   "command": "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl",
+   "args": [],
+   "projectId": null,
+   "enabled": true,
+   "status": "connected",
+   "envKeyCount": 13,
+   "tools": [
+    "js",
+    "js_add_node_module_dir",
+    "js_reset",
+    "turn_ended"
+   ]
+  },
+  {
+   "key": "obsidian",
+   "transport": "stdio",
+   "command": "npx",
+   "args": [
+    "-y",
+    "-p",
+    "mcp-obsidian@1.0.0",
+    "-p",
+    "zod@3",
+    "mcp-obsidian",
+    "<real-vault-path-redacted>"
+   ],
+   "projectId": null,
+   "enabled": true,
+   "status": "connected",
+   "envKeyCount": 0,
+   "tools": [
+    "read_notes",
+    "search_notes"
+   ]
+  }
+ ]
+}

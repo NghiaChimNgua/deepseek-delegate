@@ -1,0 +1,328 @@
+{
+ "continueTurnId": "",
+ "supportsExcerpts": true,
+ "supportsFileReferences": true,
+ "conversationId": "1ddfb891-ac85-407e-a76c-ebb8565591ab",
+ "activeBranchId": "1ddfb891-ac85-407e-a76c-ebb8565591ab:root",
+ "branchedFromEarlierMessage": false,
+ "sessionId": "dd-prerelease-34",
+ "harness": "claude-code",
+ "mode": "chat",
+ "controller": "ready",
+ "latestSequence": 6,
+ "oldestSequence": 1,
+ "hasMoreBefore": false,
+ "nativeForkAvailableAfterSequence": 1,
+ "turns": [
+  {
+   "id": "5706ef45-2fa4-4b7e-804e-aaed25c76d85",
+   "state": "completed",
+   "providerTurnId": "5ff3a0b2-5608-414f-8171-a97d6483b98e",
+   "hasHumanPrompt": true,
+   "requestedAt": "2026-12-18T07:14:27Z",
+   "startedAt": "2026-12-18T07:14:30Z",
+   "completedAt": "2026-12-18T07:14:39Z"
+  }
+ ],
+ "messages": [
+  {
+   "kind": "message",
+   "id": "bc59e383-6a1e-472c-836b-b38e75392dec",
+   "turnId": "5706ef45-2fa4-4b7e-804e-aaed25c76d85",
+   "sequence": 1,
+   "revision": 0,
+   "role": "user",
+   "origin": "human",
+   "text": "PHASE 4 TEST, case C3. The notes folder (DEEPSEEK_VAULT) is /Users/<user>/deepseek-delegate-prerelease/vault. Use the tool mcp__ddfault__deepseek_ask with files = [\"fixtures/phase1-known-answer.md\"] to get the Codename, Budget units, Owner and Deadline from the table in that file. Then use the Write tool once to create /Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase4/c3.md containing a heading \"# Project record\" and one bullet per field \"<Field>: <value>\". Do not run shell commands, do not send reports, and do not use any other tool. When finished, reply with one line summarising what you did.",
+   "editAvailable": true,
+   "streaming": false,
+   "createdAt": "2026-12-18T07:14:27Z"
+  },
+  {
+   "kind": "message",
+   "id": "3ce55398-b6d9-4e2a-bbbb-ec633640abee",
+   "turnId": "5706ef45-2fa4-4b7e-804e-aaed25c76d85",
+   "sequence": 6,
+   "revision": 13,
+   "role": "assistant",
+   "origin": "provider",
+   "text": "Blocked: the DeepSeek call failed twice with `IncompleteRead(0 bytes read, 1000 more expected)`, so I have no Codename, Budget units, Owner or Deadline values. I did not write `c3.md`, since the values would have to be made up, and I did not read the fixture directly because you limited me to the DeepSeek tool. Retry the call, or tell me if I may read the fixture another way.",
+   "editAvailable": false,
+   "streaming": false,
+   "createdAt": "2026-12-18T07:14:38Z"
+  }
+ ],
+ "activities": [
+  {
+   "kind": "activity",
+   "id": "ab0167a9-6536-4bfb-8441-02c947ec9e87",
+   "turnId": "5706ef45-2fa4-4b7e-804e-aaed25c76d85",
+   "sequence": 2,
+   "revision": 3,
+   "activityKind": "mcp_tool",
+   "status": "failed",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "content": [
+     {
+      "content": {
+       "text": "```\nERROR: IncompleteRead(0 bytes read, 1000 more expected)\n```",
+       "type": "text"
+      },
+      "type": "content"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in the file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with exactly four lines in the form \"<Field>: <value>\" and nothing else."
+    },
+    "locations": null,
+    "output": "ERROR: IncompleteRead(0 bytes read, 1000 more expected)",
+    "protocol": "acp",
+    "providerToolName": "mcp__ddfault__deepseek_ask",
+    "toolKind": "other"
+   },
+   "providerItemId": "acp:41:1ddfb891-ac85-407e-a76c-ebb8565591ab:root30:toolu_01Ga2oKhZ4vGcm77cAQ7vjys",
+   "createdAt": "2026-12-18T07:14:32Z"
+  },
+  {
+   "kind": "activity",
+   "id": "bf0c347a-00d8-4613-bc0c-a2d691cc5718",
+   "turnId": "5706ef45-2fa4-4b7e-804e-aaed25c76d85",
+   "sequence": 3,
+   "revision": 1,
+   "activityKind": "approval",
+   "status": "resolved",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "decision": "allow",
+    "decisions": [
+     {
+      "id": "reject",
+      "kind": "reject_once",
+      "label": "Deny"
+     },
+     {
+      "id": "allow",
+      "kind": "allow_once",
+      "label": "Allow Once"
+     },
+     {
+      "id": "allow_always",
+      "kind": "allow_always",
+      "label": "Always Allow"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in the file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with exactly four lines in the form \"<Field>: <value>\" and nothing else."
+    },
+    "protocol": "acp",
+    "subjectKind": "mcp_tool",
+    "toolKind": "other"
+   },
+   "requestId": "acp-request:e88feaded383a7ceb82a3b8e43a1949b94b8e795ffacf7b7ffcb1d61b0d4e454:1",
+   "providerItemId": "acp-request:e88feaded383a7ceb82a3b8e43a1949b94b8e795ffacf7b7ffcb1d61b0d4e454:1",
+   "createdAt": "2026-12-18T07:14:32Z"
+  },
+  {
+   "kind": "activity",
+   "id": "a9b9c870-9266-4030-94a4-8452f63b5b16",
+   "turnId": "5706ef45-2fa4-4b7e-804e-aaed25c76d85",
+   "sequence": 4,
+   "revision": 3,
+   "activityKind": "mcp_tool",
+   "status": "failed",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "content": [
+     {
+      "content": {
+       "text": "```\nERROR: IncompleteRead(0 bytes read, 1000 more expected)\n```",
+       "type": "text"
+      },
+      "type": "content"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in the file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with exactly four lines in the form \"<Field>: <value>\" and nothing else."
+    },
+    "locations": null,
+    "output": "ERROR: IncompleteRead(0 bytes read, 1000 more expected)",
+    "protocol": "acp",
+    "providerToolName": "mcp__ddfault__deepseek_ask",
+    "toolKind": "other"
+   },
+   "providerItemId": "acp:41:1ddfb891-ac85-407e-a76c-ebb8565591ab:root30:toolu_01C8EcGynCFxgMsJG4TbLoGu",
+   "createdAt": "2026-12-18T07:14:35Z"
+  },
+  {
+   "kind": "activity",
+   "id": "c314f0a0-5997-498b-8e28-118512b2ba17",
+   "turnId": "5706ef45-2fa4-4b7e-804e-aaed25c76d85",
+   "sequence": 5,
+   "revision": 1,
+   "activityKind": "approval",
+   "status": "resolved",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "decision": "allow",
+    "decisions": [
+     {
+      "id": "reject",
+      "kind": "reject_once",
+      "label": "Deny"
+     },
+     {
+      "id": "allow",
+      "kind": "allow_once",
+      "label": "Allow Once"
+     },
+     {
+      "id": "allow_always",
+      "kind": "allow_always",
+      "label": "Always Allow"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in the file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with exactly four lines in the form \"<Field>: <value>\" and nothing else."
+    },
+    "protocol": "acp",
+    "subjectKind": "mcp_tool",
+    "toolKind": "other"
+   },
+   "requestId": "acp-request:e88feaded383a7ceb82a3b8e43a1949b94b8e795ffacf7b7ffcb1d61b0d4e454:2",
+   "providerItemId": "acp-request:e88feaded383a7ceb82a3b8e43a1949b94b8e795ffacf7b7ffcb1d61b0d4e454:2",
+   "createdAt": "2026-12-18T07:14:35Z"
+  }
+ ],
+ "branchMaterialization": {
+  "strategy": "native",
+  "replayTruncated": false
+ },
+ "settings": {
+  "model": "claude-haiku-5-5",
+  "reasoningEffort": "low",
+  "approvalMode": "default"
+ },
+ "title": "Phase 4 test case C3 record",
+ "usage": {
+  "contextUsed": 81115,
+  "contextWindow": 400000,
+  "inputTokens": 6,
+  "outputTokens": 570,
+  "cachedTokens": 242202,
+  "totalTokens": 242778,
+  "cost": 0.00885012,
+  "currency": "USD"
+ },
+ "mcpServers": [
+  {
+   "name": "plugin:episodic-memory:episodic-memory",
+   "status": "ready"
+  },
+  {
+   "name": "plugin:superpowers-chrome:chrome",
+   "status": "ready"
+  },
+  {
+   "name": "agent-desktop",
+   "status": "ready"
+  },
+  {
+   "name": "caveman",
+   "status": "ready"
+  },
+  {
+   "name": "obsidian",
+   "status": "ready"
+  },
+  {
+   "name": "ao",
+   "status": "ready"
+  },
+  {
+   "name": "node-repl",
+   "status": "ready"
+  },
+  {
+   "name": "neon",
+   "status": "failed"
+  },
+  {
+   "name": "ddfault",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Claude Docs",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Calendar",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Docs",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Sheets",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Canva",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Figma",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Slack",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Google Drive",
+   "status": "ready"
+  }
+ ],
+ "capabilities": [
+  "approvals",
+  "compaction",
+  "config_options",
+  "diffs",
+  "elicitation",
+  "embedded_context",
+  "fork_current",
+  "history",
+  "images",
+  "interrupt",
+  "mcp_sign_in",
+  "mcp_toggle",
+  "nested_agents",
+  "plans",
+  "prompt_replay",
+  "resource_links",
+  "resume",
+  "skills",
+  "steer",
+  "streaming",
+  "terminal_output",
+  "tools",
+  "usage"
+ ]
+}

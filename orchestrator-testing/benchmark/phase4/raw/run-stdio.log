@@ -1,0 +1,20 @@
+P4-01 PASS ERROR: DeepSeek HTTP 401: {"error":{"message":"Authentication Fails, Your api key: ****0000 is invalid (reques
+P4-03 PASS ERROR: DeepSeek HTTP 429: {"error": {"message": "Rate limit reached for requests", "type": "rate_limit_error",
+P4-04 PASS ERROR: DeepSeek HTTP 503: {"error": {"message": "Server overloaded, please try again later", "type": "service_
+P4-05 PASS ERROR: The read operation timed out
+P4-06 PASS ERROR: <urlopen error Remote end closed connection without response>
+P4-07 PASS ERROR: <urlopen error Tunnel connection failed: 502 Bad Gateway>
+P4-08 PASS ERROR: IncompleteRead(0 bytes read, 1000 more expected)
+P4-09 PASS ERROR: Remote end closed connection without response
+P4-10 PASS ERROR: DeepSeek returned an empty answer (finish_reason stop).  --- [deepseek deepseek-flash | in 266 / out 0 
+P4-11 PASS ERROR: DeepSeek returned an empty answer (finish_reason length).  --- [deepseek deepseek-flash | in 266 / out 
+P4-12 PASS ERROR: DeepSeek returned an empty answer (finish_reason stop).  --- [deepseek deepseek-flash | in 266 / out 0 
+P4-13 PASS ERROR: unexpected DeepSeek reply: {"id": "mock-p4", "object": "chat.completion"}
+P4-14 PASS ERROR: Expecting value: line 1 column 1 (char 0)
+P4-15 PASS ERROR: DeepSeek HTTP 400: {"error": {"message": "Model Not Exist", "type": "invalid_request_error", "param": n
+P4-16 PASS ERROR: DeepSeek HTTP 400: {"error":{"message":"The supported API model names are deepseek-flash, deepseek-v4-p
+P4-17 PASS CODENAME=BLUE-HERON-7; BUDGET=48213  --- [deepseek deepseek-flash | in 266 / out 20 tokens | finish stop]
+P4-18 PASS ERROR: DeepSeek rejected max_tokens twice; set API_MAX_TOKENS in /Users/<user>/deepseek-delegate-prerelea
+P4-19 PASS ERROR: DeepSeek HTTP 400: {"error": {"message": "Invalid max_tokens value, the valid range of max_tokens is [1
+P4-20 PASS CODENAME=BLUE-HERON-7; BUD  --- [deepseek deepseek-flash | in 266 / out 8192 tokens (reasoning 8180) | finish 
+{"started": "2026-12-18T07:12:09+00:00", "finished": "2026-12-18T07:12:42+00:00", "repo_unchanged": true, "vault_unchanged": true, "spent_cumulative": 0.291436, "paid_stopped": false}

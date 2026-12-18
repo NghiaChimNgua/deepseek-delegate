@@ -1,0 +1,59 @@
+{
+  "row": {
+    "test_id": "P2-T2",
+    "group": "format",
+    "description": "txt fixture, 5 fields",
+    "files": "fixtures/p2/format.txt",
+    "fixture_sha256_16": "fixtures/p2/format.txt:539b25516f4c8c86",
+    "chars": 120,
+    "network": "live",
+    "expected": "codename=LYNX-TXT-22;budget=61808;owner=Synthetic Owner Txt;deadline=2032-02-16;ratio=0.125",
+    "actual": "codename=LYNX-TXT-22\\nbudget=61808\\nowner=Synthetic Owner Txt\\ndeadline=2032-02-16\\nratio=0.125\\n\\n---\\n[deepseek deepseek-flash | in 232 / out 108 tokens (reasoning 69) | finish stop]",
+    "is_error": false,
+    "status": "PASS",
+    "detail": "all 5 fields exact, in order, nothing extra",
+    "tools_listed": "deepseek_ask",
+    "init_s": 0.038,
+    "call_latency_s": 1.19,
+    "exit_code": 0,
+    "model": "deepseek-flash",
+    "prompt_tokens": 232,
+    "completion_tokens": 108,
+    "reasoning_tokens": "69",
+    "finish": "stop",
+    "expected_cost_usd": 0.000822,
+    "worst_case_usd": 0.471964,
+    "cost_conservative_usd": 0.000199,
+    "cost_period_rate_usd": 0.0001,
+    "cumulative_conservative_usd": 0.000426,
+    "started_utc": "2026-12-17T04:23:14.513+00:00",
+    "integrity": "repo+vault unchanged"
+  },
+  "request": {
+    "task": "List every field name and its value from the file, one per line, formatted exactly as field=value, in the order they appear in the file. Use the field names exactly as written. Do not include header rows. No other text.",
+    "files": [
+      "fixtures/p2/format.txt"
+    ]
+  },
+  "estimate": {
+    "expected_usd": 0.000822,
+    "worst_case_usd": 0.471964,
+    "expected_input_tokens": 340
+  },
+  "mcp": {
+    "init_ok": true,
+    "init_s": 0.038,
+    "tools": [
+      "deepseek_ask"
+    ],
+    "call_started_utc": "2026-12-17T04:23:14.554+00:00",
+    "call_latency_s": 1.19,
+    "call_finished_utc": "2026-12-17T04:23:15.744+00:00",
+    "exit_code": 0,
+    "stderr": "",
+    "is_error": false,
+    "text": "codename=LYNX-TXT-22\nbudget=61808\nowner=Synthetic Owner Txt\ndeadline=2032-02-16\nratio=0.125\n\n---\n[deepseek deepseek-flash | in 232 / out 108 tokens (reasoning 69) | finish stop]",
+    "rpc_error": null,
+    "timed_out": false
+  }
+}

@@ -1,0 +1,4 @@
+[P2-S1] before call: expected $0.0131, worst case $0.4899, spent $0.0014, remaining $0.9986
+[P2-S1] PASS: all three needles exact (start, middle, end) | latency 1.398 s | tokens (25898, 87) | cost $0.007874 | cumulative $0.009255
+[P2-S2] before call: expected $0.0206, worst case $0.5019, spent $0.0093, remaining $0.9907
+[P2-S2] PASS: all three needles exact (start, middle, end) | latency 1.743 s | tokens (42841, 100) | cost $0.012972 | cumulative $0.022227

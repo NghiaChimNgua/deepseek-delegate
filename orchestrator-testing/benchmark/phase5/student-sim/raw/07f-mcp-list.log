@@ -1,0 +1,5 @@
+$ cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault' && export HOME='/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home' && perl -e 'alarm 60; exec @ARGV' claude mcp list
+Checking MCP server health…
+
+deepseek: python3 -B /Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/.deepseek-mcp/deepseek_mcp.py - ✔ Connected
+[exit=0 seconds=0.7]

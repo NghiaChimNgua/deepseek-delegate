@@ -1,0 +1,14 @@
+[P2-T1] before call: expected $0.0008, worst case $0.4720, spent $0.0000, remaining $1.0000
+[P2-T1] PASS: all 5 fields exact, in order, nothing extra | latency 1.082 s | tokens (240, 129) | cost $0.000227 | cumulative $0.000227
+[P2-T2] before call: expected $0.0008, worst case $0.4720, spent $0.0002, remaining $0.9998
+[P2-T2] PASS: all 5 fields exact, in order, nothing extra | latency 1.19 s | tokens (232, 108) | cost $0.000199 | cumulative $0.000426
+[P2-T3] before call: expected $0.0008, worst case $0.4720, spent $0.0004, remaining $0.9996
+[P2-T3] PASS: all 5 fields exact, in order, nothing extra | latency 1.122 s | tokens (226, 101) | cost $0.000189 | cumulative $0.000615
+[P2-T4] before call: expected $0.0008, worst case $0.4720, spent $0.0006, remaining $0.9994
+[P2-T4] PASS: all 5 fields exact, in order, nothing extra | latency 0.941 s | tokens (227, 137) | cost $0.000232 | cumulative $0.000847
+[P2-T5] before call: expected $0.0008, worst case $0.4720, spent $0.0008, remaining $0.9992
+[P2-T5] PASS: all 5 fields exact, in order, nothing extra | latency 0.924 s | tokens (240, 86) | cost $0.000175 | cumulative $0.001022
+[P2-T6] before call: expected $0.0008, worst case $0.4720, spent $0.0010, remaining $0.9990
+[P2-T6] PASS: all 5 fields exact, in order, nothing extra | latency 1.124 s | tokens (267, 117) | cost $0.00022 | cumulative $0.001242
+[P2-T7] before call: expected $0.0008, worst case $0.4720, spent $0.0012, remaining $0.9988
+[P2-T7] PASS: all 5 fields exact, in order, nothing extra | latency 0.623 s | tokens (310, 38) | cost $0.000139 | cumulative $0.001381

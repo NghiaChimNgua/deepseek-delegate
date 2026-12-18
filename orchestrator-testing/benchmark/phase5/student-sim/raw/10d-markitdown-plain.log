@@ -1,0 +1,17 @@
+$ cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim' && '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310/bin/markitdown' test3.pdf -o test3.md 2>&1 | tail -15; rc=${PIPESTATUS[0]}; ls -l test3.md 2>/dev/null; exit $rc
+    return self.convert_local(source, stream_info=stream_info, **kwargs)
+  File "/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310/lib/python3.10/site-packages/markitdown/_markitdown.py", line 432, in convert_local
+    return self._convert(file_stream=fh, stream_info_guesses=guesses, **kwargs)
+  File "/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310/lib/python3.10/site-packages/markitdown/_markitdown.py", line 662, in _convert
+    return self._convert_with_context(
+  File "/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310/lib/python3.10/site-packages/markitdown/_markitdown.py", line 758, in _convert_with_context
+    raise FileConversionException(attempts=failed_attempts)
+markitdown._exceptions.FileConversionException: File conversion failed after 1 attempts:
+ - PdfConverter threw MissingDependencyException with message: PdfConverter recognized the input as a potential .pdf file, but the dependencies needed to read .pdf files have not been installed. To resolve this error, include the optional dependency [pdf] or [all] when installing MarkItDown. For example:
+
+* pip install 'markitdown[pdf]'
+* pip install 'markitdown[all]'
+* pip install 'markitdown[pdf, ...]'
+* etc.
+
+[exit=1 seconds=0.3]

@@ -1,0 +1,5 @@
+$ cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/Code/deepseek-delegate' && export HOME='/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home' && mkdir -p '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault'/.claude/skills/deepseek-delegate && cp -r SKILL.md scripts '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault'/.claude/skills/deepseek-delegate/ && find '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault/.claude' -type f
+/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault/.claude/skills/deepseek-delegate/scripts/contact_sheet.py
+/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault/.claude/skills/deepseek-delegate/scripts/deepseek_mcp.py
+/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault/.claude/skills/deepseek-delegate/SKILL.md
+[exit=0 seconds=0.0]

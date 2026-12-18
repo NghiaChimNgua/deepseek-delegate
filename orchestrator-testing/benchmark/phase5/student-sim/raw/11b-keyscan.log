@@ -1,0 +1,6 @@
+$ echo 'files containing sk-:'; grep -rIl 'sk-' '/Users/<user>/deepseek-delegate-prerelease/benchmark/phase5/student-sim' '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim' --exclude-dir=venv39 --exclude-dir=venv310 | wc -l; echo 'files containing a key-shaped string (sk- plus 20 or more alphanumerics):'; grep -rIlE 'sk-[A-Za-z0-9]{20,}' '/Users/<user>/deepseek-delegate-prerelease/benchmark/phase5/student-sim' '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim' --exclude-dir=venv39 --exclude-dir=venv310 | wc -l
+files containing sk-:
+       1
+files containing a key-shaped string (sk- plus 20 or more alphanumerics):
+       0
+[exit=0 seconds=0.0]

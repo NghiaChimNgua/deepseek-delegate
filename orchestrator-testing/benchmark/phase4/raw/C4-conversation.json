@@ -1,0 +1,330 @@
+{
+ "continueTurnId": "",
+ "supportsExcerpts": true,
+ "supportsFileReferences": true,
+ "conversationId": "58bbb4c3-7151-48bb-904e-ee4f2a15eeb9",
+ "activeBranchId": "58bbb4c3-7151-48bb-904e-ee4f2a15eeb9:root",
+ "branchedFromEarlierMessage": false,
+ "sessionId": "dd-prerelease-35",
+ "harness": "claude-code",
+ "mode": "chat",
+ "controller": "ready",
+ "latestSequence": 6,
+ "oldestSequence": 1,
+ "hasMoreBefore": false,
+ "nativeForkAvailableAfterSequence": 1,
+ "turns": [
+  {
+   "id": "176d6dc0-ee20-4f10-8fae-31ad3cf36762",
+   "state": "completed",
+   "providerTurnId": "7451b3c1-a2e5-4163-988a-ba74982b860b",
+   "hasHumanPrompt": true,
+   "requestedAt": "2026-12-18T07:14:43Z",
+   "startedAt": "2026-12-18T07:14:45Z",
+   "completedAt": "2026-12-18T07:14:53Z"
+  }
+ ],
+ "messages": [
+  {
+   "kind": "message",
+   "id": "2d463ae0-6f59-49dc-80eb-fb23de91fca7",
+   "turnId": "176d6dc0-ee20-4f10-8fae-31ad3cf36762",
+   "sequence": 1,
+   "revision": 0,
+   "role": "user",
+   "origin": "human",
+   "text": "PHASE 4 TEST, case C4. The notes folder (DEEPSEEK_VAULT) is /Users/<user>/deepseek-delegate-prerelease/vault. Use the tool mcp__ddfault__deepseek_ask with files = [\"fixtures/phase1-known-answer.md\"] to get the Codename, Budget units, Owner and Deadline from the table in that file. Then use the Write tool once to create /Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase4/c4.md containing a heading \"# Project record\" and one bullet per field \"<Field>: <value>\". Do not run shell commands, do not send reports, and do not use any other tool. When finished, reply with one line summarising what you did.",
+   "editAvailable": true,
+   "streaming": false,
+   "createdAt": "2026-12-18T07:14:43Z"
+  },
+  {
+   "kind": "message",
+   "id": "5ae8a405-debd-4cdc-a6e8-803f999075bc",
+   "turnId": "176d6dc0-ee20-4f10-8fae-31ad3cf36762",
+   "sequence": 6,
+   "revision": 7,
+   "role": "assistant",
+   "origin": "provider",
+   "text": "Did not write `c4.md`: DeepSeek returned empty answers on both `deepseek-flash` and `deepseek-v4-pro` (reasoning ran to the token limit), so I have no field values to write.",
+   "editAvailable": false,
+   "streaming": false,
+   "createdAt": "2026-12-18T07:14:53Z"
+  }
+ ],
+ "activities": [
+  {
+   "kind": "activity",
+   "id": "555ce0be-c667-41d6-9c57-748902a51e98",
+   "turnId": "176d6dc0-ee20-4f10-8fae-31ad3cf36762",
+   "sequence": 2,
+   "revision": 3,
+   "activityKind": "mcp_tool",
+   "status": "failed",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "content": [
+     {
+      "content": {
+       "text": "```\nERROR: DeepSeek returned an empty answer (finish_reason length).\n\n---\n[deepseek deepseek-flash | in 266 / out 393216 tokens (reasoning 393216) | finish length]\n```",
+       "type": "text"
+      },
+      "type": "content"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in the file, return the values for these fields: Codename, Budget units, Owner, Deadline. Reply only with lines in the form \"<Field>: <value>\", one per field, nothing else."
+    },
+    "locations": null,
+    "output": "ERROR: DeepSeek returned an empty answer (finish_reason length).\n\n---\n[deepseek deepseek-flash | in 266 / out 393216 tokens (reasoning 393216) | finish length]",
+    "protocol": "acp",
+    "providerToolName": "mcp__ddfault__deepseek_ask",
+    "toolKind": "other"
+   },
+   "providerItemId": "acp:41:58bbb4c3-7151-48bb-904e-ee4f2a15eeb9:root30:toolu_01F4hBiahsmf6SN37CLg6XHs",
+   "createdAt": "2026-12-18T07:14:47Z"
+  },
+  {
+   "kind": "activity",
+   "id": "6d21bd57-68b6-42e0-8cf7-71646268f26d",
+   "turnId": "176d6dc0-ee20-4f10-8fae-31ad3cf36762",
+   "sequence": 3,
+   "revision": 1,
+   "activityKind": "approval",
+   "status": "resolved",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "decision": "allow",
+    "decisions": [
+     {
+      "id": "reject",
+      "kind": "reject_once",
+      "label": "Deny"
+     },
+     {
+      "id": "allow",
+      "kind": "allow_once",
+      "label": "Allow Once"
+     },
+     {
+      "id": "allow_always",
+      "kind": "allow_always",
+      "label": "Always Allow"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in the file, return the values for these fields: Codename, Budget units, Owner, Deadline. Reply only with lines in the form \"<Field>: <value>\", one per field, nothing else."
+    },
+    "protocol": "acp",
+    "subjectKind": "mcp_tool",
+    "toolKind": "other"
+   },
+   "requestId": "acp-request:5839247a4195ee47292f617e222d6c5f5c655eae99ad407fc70a4ff03bd034cd:1",
+   "providerItemId": "acp-request:5839247a4195ee47292f617e222d6c5f5c655eae99ad407fc70a4ff03bd034cd:1",
+   "createdAt": "2026-12-18T07:14:48Z"
+  },
+  {
+   "kind": "activity",
+   "id": "9b74c742-aa9c-4184-955c-75951f698f77",
+   "turnId": "176d6dc0-ee20-4f10-8fae-31ad3cf36762",
+   "sequence": 4,
+   "revision": 4,
+   "activityKind": "mcp_tool",
+   "status": "failed",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "content": [
+     {
+      "content": {
+       "text": "```\nERROR: DeepSeek returned an empty answer (finish_reason length).\n\n---\n[deepseek deepseek-v4-pro | in 266 / out 393216 tokens (reasoning 393216) | finish length]\n```",
+       "type": "text"
+      },
+      "type": "content"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "model": "deepseek-v4-pro",
+     "task": "From the table in the file, return the values for these fields: Codename, Budget units, Owner, Deadline. Reply only with lines in the form \"<Field>: <value>\", one per field, nothing else."
+    },
+    "locations": null,
+    "output": "ERROR: DeepSeek returned an empty answer (finish_reason length).\n\n---\n[deepseek deepseek-v4-pro | in 266 / out 393216 tokens (reasoning 393216) | finish length]",
+    "protocol": "acp",
+    "providerToolName": "mcp__ddfault__deepseek_ask",
+    "toolKind": "other"
+   },
+   "providerItemId": "acp:41:58bbb4c3-7151-48bb-904e-ee4f2a15eeb9:root30:toolu_01TzkLRVFf8jGxKEBFMP9pZA",
+   "createdAt": "2026-12-18T07:14:50Z"
+  },
+  {
+   "kind": "activity",
+   "id": "e399d9a9-a95a-499e-a586-7c1465b25bd2",
+   "turnId": "176d6dc0-ee20-4f10-8fae-31ad3cf36762",
+   "sequence": 5,
+   "revision": 1,
+   "activityKind": "approval",
+   "status": "resolved",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "decision": "allow",
+    "decisions": [
+     {
+      "id": "reject",
+      "kind": "reject_once",
+      "label": "Deny"
+     },
+     {
+      "id": "allow",
+      "kind": "allow_once",
+      "label": "Allow Once"
+     },
+     {
+      "id": "allow_always",
+      "kind": "allow_always",
+      "label": "Always Allow"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "model": "deepseek-v4-pro",
+     "task": "From the table in the file, return the values for these fields: Codename, Budget units, Owner, Deadline. Reply only with lines in the form \"<Field>: <value>\", one per field, nothing else."
+    },
+    "protocol": "acp",
+    "subjectKind": "mcp_tool",
+    "toolKind": "other"
+   },
+   "requestId": "acp-request:5839247a4195ee47292f617e222d6c5f5c655eae99ad407fc70a4ff03bd034cd:2",
+   "providerItemId": "acp-request:5839247a4195ee47292f617e222d6c5f5c655eae99ad407fc70a4ff03bd034cd:2",
+   "createdAt": "2026-12-18T07:14:50Z"
+  }
+ ],
+ "branchMaterialization": {
+  "strategy": "native",
+  "replayTruncated": false
+ },
+ "settings": {
+  "model": "claude-haiku-5-5",
+  "reasoningEffort": "low",
+  "approvalMode": "default"
+ },
+ "title": "Phase 4 DeepSeek vault test C4",
+ "usage": {
+  "contextUsed": 81323,
+  "contextWindow": 400000,
+  "inputTokens": 6,
+  "outputTokens": 747,
+  "cachedTokens": 242601,
+  "totalTokens": 243354,
+  "cost": 0.00899774,
+  "currency": "USD"
+ },
+ "mcpServers": [
+  {
+   "name": "plugin:episodic-memory:episodic-memory",
+   "status": "ready"
+  },
+  {
+   "name": "plugin:superpowers-chrome:chrome",
+   "status": "ready"
+  },
+  {
+   "name": "agent-desktop",
+   "status": "ready"
+  },
+  {
+   "name": "caveman",
+   "status": "ready"
+  },
+  {
+   "name": "obsidian",
+   "status": "ready"
+  },
+  {
+   "name": "ao",
+   "status": "ready"
+  },
+  {
+   "name": "node-repl",
+   "status": "ready"
+  },
+  {
+   "name": "neon",
+   "status": "failed"
+  },
+  {
+   "name": "ddfault",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Claude Docs",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Calendar",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Docs",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Sheets",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Canva",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Figma",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Slack",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Google Drive",
+   "status": "ready"
+  }
+ ],
+ "capabilities": [
+  "approvals",
+  "compaction",
+  "config_options",
+  "diffs",
+  "elicitation",
+  "embedded_context",
+  "fork_current",
+  "history",
+  "images",
+  "interrupt",
+  "mcp_sign_in",
+  "mcp_toggle",
+  "nested_agents",
+  "plans",
+  "prompt_replay",
+  "resource_links",
+  "resume",
+  "skills",
+  "steer",
+  "streaming",
+  "terminal_output",
+  "tools",
+  "usage"
+ ]
+}

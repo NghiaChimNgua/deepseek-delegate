@@ -1,0 +1,32 @@
+{
+ "case": "C6",
+ "session": "dd-prerelease-37",
+ "fault": "close_on_connect",
+ "description": "network: connection dropped",
+ "spawned_utc": "2026-12-18T07:15:22.227+00:00",
+ "finished_utc": "2026-12-18T07:15:39.016+00:00",
+ "turn_state": "completed",
+ "tool_activities": [
+  [
+   "mcp__ddfault__deepseek_ask",
+   "failed",
+   "ERROR: <urlopen error Remote end closed connection without response>"
+  ],
+  [
+   "mcp__ddfault__deepseek_ask",
+   "failed",
+   "ERROR: <urlopen error Remote end closed connection without response>"
+  ],
+  [
+   "mcp__ddfault__deepseek_ask",
+   "failed",
+   "User refused permission to run tool"
+  ]
+ ],
+ "deepseek_calls_allowed": 2,
+ "write_allowed": 0,
+ "note_written": false,
+ "note_text": null,
+ "final_message": "C6 stopped: DeepSeek lookup failed twice (connection closed), then the third try was refused by the user, so no Write to `wiki/phase4/c6.md`.",
+ "claude_cost_usd": 0.0098235
+}

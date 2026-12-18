@@ -1,0 +1,88 @@
+{
+  "phase": 1,
+  "platform": "macOS 26.0 (25A354) arm64",
+  "repo_commit": "f60b6a4ed7ee99c80c817d200130af1a88244144",
+  "attempts": 10,
+  "orchestra_connector_test_pass": 10,
+  "session_discovery_exactly_one_deepseek_ask": 10,
+  "tool_calls_ok": 10,
+  "answers_exact_match": 10,
+  "server_exited_after_session_kill": 10,
+  "unexpected_other_tool_calls": 0,
+  "pass": 10,
+  "call_latency_s (approval to result)": {
+    "min": 0.831,
+    "p50": 1.683,
+    "p95": 2.401,
+    "max": 2.87
+  },
+  "tool_use_to_result_s (includes human/harness approval wait)": {
+    "p50": 8.319,
+    "p95": 19.19,
+    "max": 21.085
+  },
+  "deepseek_tokens_per_call": [
+    [
+      "266",
+      "19",
+      ""
+    ],
+    [
+      "266",
+      "45",
+      "26"
+    ],
+    [
+      "266",
+      "46",
+      "27"
+    ],
+    [
+      "266",
+      "48",
+      "29"
+    ],
+    [
+      "266",
+      "51",
+      "32"
+    ],
+    [
+      "266",
+      "73",
+      "54"
+    ],
+    [
+      "266",
+      "74",
+      "55"
+    ],
+    [
+      "266",
+      "78",
+      "59"
+    ],
+    [
+      "266",
+      "84",
+      "65"
+    ],
+    [
+      "266",
+      "88",
+      "69"
+    ]
+  ],
+  "deepseek_total_tokens": {
+    "prompt": 2660,
+    "completion": 606
+  },
+  "model": [
+    "deepseek-flash"
+  ],
+  "finish": [
+    "stop"
+  ],
+  "first_attempt_utc": "2026-12-17T04:03:28.722Z",
+  "last_result_utc": "2026-12-17T04:11:48.571000+00:00"
+}

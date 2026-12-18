@@ -1,0 +1,11 @@
+{
+  "session": {
+    "id": "dd-prerelease-4",
+    "url": "https://orchestrator.inc/open/session/dd-prerelease/dd-prerelease-4?host=h_76c269a6-1641-499f-be88-eeff25eef73f",
+    "status": "working",
+    "displayName": "ddtest P1 attempt 04",
+    "provisionState": "ready"
+  },
+  "promptBytes": 699,
+  "systemPromptBytes": 10988
+}

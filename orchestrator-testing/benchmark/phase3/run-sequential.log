@@ -1,0 +1,22 @@
+04:34:32 task 1 -> dd-prerelease-12
+{"task": "01", "result": "PASS", "problems": "", "deepseek_latency_s": 2.567, "prompt_tokens": "37649", "completion_tokens": "388", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 952, "claude_cost_usd": 0.017038260000000003, "server_exited_after_kill": true}
+04:35:06 task 2 -> dd-prerelease-13
+{"task": "02", "result": "PASS", "problems": "", "deepseek_latency_s": 3.757, "prompt_tokens": "37655", "completion_tokens": "371", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 879, "claude_cost_usd": 0.009387530000000002, "server_exited_after_kill": true}
+04:35:31 task 3 -> dd-prerelease-14
+{"task": "03", "result": "PASS", "problems": "", "deepseek_latency_s": 2.947, "prompt_tokens": "37584", "completion_tokens": "231", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 682, "claude_cost_usd": 0.009413630000000001, "server_exited_after_kill": true}
+04:36:14 task 4 -> dd-prerelease-15
+{"task": "04", "result": "PASS", "problems": "", "deepseek_latency_s": 5.218, "prompt_tokens": "37649", "completion_tokens": "243", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 678, "claude_cost_usd": 0.009416, "server_exited_after_kill": true}
+04:48:36 task 5 -> dd-prerelease-16
+{"task": "05", "result": "PASS", "problems": "", "deepseek_latency_s": 19.268, "prompt_tokens": "37628", "completion_tokens": "230", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 678, "claude_cost_usd": 0.00935526, "server_exited_after_kill": true}
+04:50:31 task 6 -> dd-prerelease-17
+{"task": "06", "result": "PASS", "problems": "", "deepseek_latency_s": 5.419, "prompt_tokens": "37568", "completion_tokens": "364", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 673, "claude_cost_usd": 0.00977411, "server_exited_after_kill": true}
+04:51:43 task 7 -> dd-prerelease-18
+{"task": "07", "result": "FAIL", "problems": "deepseek result error or no usage footer; spot-check grep missing or wrong path; note write missing/wrong path/failed; title wrong; facts missing: weekly demand (units),unit cost (USD),lead time (days),service level (%),order cost (USD),safety stock (units); sections/source path missing", "deepseek_latency_s": 32.568, "prompt_tokens": "", "completion_tokens": "", "facts_ok": "0/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 35, "claude_cost_usd": 0.007737960000000001, "server_exited_after_kill": true}
+04:52:29 task 8 -> dd-prerelease-19
+{"task": "08", "result": "FAIL", "problems": "deepseek result error or no usage footer; spot-check grep missing or wrong path; note write missing/wrong path/failed; title wrong; facts missing: weekly demand (units),unit cost (USD),lead time (days),service level (%),order cost (USD),safety stock (units); sections/source path missing", "deepseek_latency_s": "", "prompt_tokens": "", "completion_tokens": "", "facts_ok": "0/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 35, "claude_cost_usd": "", "server_exited_after_kill": true}
+04:52:48 task 9 -> dd-prerelease-20
+{"task": "09", "result": "FAIL", "problems": "deepseek result error or no usage footer; spot-check grep missing or wrong path; note write missing/wrong path/failed; title wrong; facts missing: weekly demand (units),unit cost (USD),lead time (days),service level (%),order cost (USD),safety stock (units); sections/source path missing", "deepseek_latency_s": "", "prompt_tokens": "", "completion_tokens": "", "facts_ok": "0/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 35, "claude_cost_usd": 0.0077611, "server_exited_after_kill": true}
+04:56:39 task 10 -> dd-prerelease-21
+dd-prerelease-21 timeout
+{"task": "10", "result": "FAIL", "problems": "deepseek result error or no usage footer; spot-check grep missing or wrong path; note write missing/wrong path/failed; title wrong; facts missing: weekly demand (units),unit cost (USD),lead time (days),service level (%),order cost (USD),safety stock (units); sections/source path missing", "deepseek_latency_s": "", "prompt_tokens": "", "completion_tokens": "", "facts_ok": "0/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 35, "claude_cost_usd": "", "server_exited_after_kill": true}
+05:11:55 sequential done

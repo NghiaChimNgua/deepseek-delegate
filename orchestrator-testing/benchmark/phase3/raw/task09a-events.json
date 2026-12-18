@@ -1,0 +1,53 @@
+{
+  "row": {
+    "task": "09",
+    "mode": "sequential",
+    "session": "dd-prerelease-20",
+    "source": "fixtures/p3/chapter-09.md",
+    "source_sha256_16": "4248fbe37af6e2ac",
+    "deepseek_calls": 1,
+    "deepseek_args_files": "[\"fixtures/p3/chapter-09.md\"]",
+    "deepseek_task_chars": 297,
+    "deepseek_latency_s": "",
+    "prompt_tokens": "",
+    "completion_tokens": "",
+    "finish": "",
+    "deepseek_result_chars": 35,
+    "grep_calls": 0,
+    "grep_keyfact_lines": 0,
+    "write_calls": 0,
+    "other_tool_uses": "",
+    "denied_or_failed_tools": "mcp__ddtest__deepseek_ask: User refused permission to run tool",
+    "source_chars": 220000,
+    "tool_result_chars_in_transcript": 35,
+    "source_sentences_checked": 2119,
+    "source_sentences_in_transcript": 0,
+    "note_written": false,
+    "title_ok": false,
+    "facts_ok": "0/6",
+    "sections_ok": false,
+    "contamination": "",
+    "claude_cost_usd": 0.0077611,
+    "claude_tokens_total": 140037,
+    "server_exited_after_kill": true,
+    "result": "FAIL",
+    "problems": "deepseek result error or no usage footer; spot-check grep missing or wrong path; note write missing/wrong path/failed; title wrong; facts missing: weekly demand (units),unit cost (USD),lead time (days),service level (%),order cost (USD),safety stock (units); sections/source path missing"
+  },
+  "tool_uses": [
+    {
+      "id": "toolu_01XfNE3q79bqYLhrEGbxprA3",
+      "name": "mcp__ddtest__deepseek_ask",
+      "input": {
+        "files": [
+          "fixtures/p3/chapter-09.md"
+        ],
+        "task": "From this chapter, give: (1) the chapter number and title, (2) every line that starts with \"Key fact\". Copy each Key fact line's label and value exactly as written. Output a short Markdown list. Format: first line \"Chapter <number>: <title>\", then one bullet per Key fact line, exactly as written."
+      },
+      "ts": "2026-12-17T04:56:24.512Z",
+      "result": "User refused permission to run tool",
+      "result_is_error": true
+    }
+  ],
+  "note": "",
+  "leaked_examples": []
+}

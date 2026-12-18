@@ -1,0 +1,250 @@
+{
+ "continueTurnId": "",
+ "supportsExcerpts": true,
+ "supportsFileReferences": true,
+ "conversationId": "2ea89a8a-e619-4271-9f12-186262ae6929",
+ "activeBranchId": "2ea89a8a-e619-4271-9f12-186262ae6929:root",
+ "branchedFromEarlierMessage": false,
+ "sessionId": "dd-prerelease-33",
+ "harness": "claude-code",
+ "mode": "chat",
+ "controller": "ready",
+ "latestSequence": 4,
+ "oldestSequence": 1,
+ "hasMoreBefore": false,
+ "nativeForkAvailableAfterSequence": 1,
+ "turns": [
+  {
+   "id": "fa9f5bd2-9f3b-48e1-8f96-d476a1c09cfc",
+   "state": "completed",
+   "providerTurnId": "95a22841-8f58-4cdd-a111-dc125c1e87d2",
+   "hasHumanPrompt": true,
+   "requestedAt": "2026-12-18T07:14:12Z",
+   "startedAt": "2026-12-18T07:14:17Z",
+   "completedAt": "2026-12-18T07:14:23Z"
+  }
+ ],
+ "messages": [
+  {
+   "kind": "message",
+   "id": "ad9d0082-fc6a-47e6-ac98-29772605e1dd",
+   "turnId": "fa9f5bd2-9f3b-48e1-8f96-d476a1c09cfc",
+   "sequence": 1,
+   "revision": 0,
+   "role": "user",
+   "origin": "human",
+   "text": "PHASE 4 TEST, case C2. The notes folder (DEEPSEEK_VAULT) is /Users/<user>/deepseek-delegate-prerelease/vault. Use the tool mcp__ddfault__deepseek_ask with files = [\"fixtures/phase1-known-answer.md\"] to get the Codename, Budget units, Owner and Deadline from the table in that file. Then use the Write tool once to create /Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase4/c2.md containing a heading \"# Project record\" and one bullet per field \"<Field>: <value>\". Do not run shell commands, do not send reports, and do not use any other tool. When finished, reply with one line summarising what you did.",
+   "editAvailable": true,
+   "streaming": false,
+   "createdAt": "2026-12-18T07:14:12Z"
+  },
+  {
+   "kind": "message",
+   "id": "d9d62384-b1dc-4c0c-b087-c6014626f98e",
+   "turnId": "fa9f5bd2-9f3b-48e1-8f96-d476a1c09cfc",
+   "sequence": 4,
+   "revision": 9,
+   "role": "assistant",
+   "origin": "provider",
+   "text": "Stopped: DeepSeek call failed with HTTP 401 (invalid API key), so no values extracted and `wiki/phase4/c2.md` not written. Needs valid key in vault DeepSeek config, then rerun C2.",
+   "editAvailable": false,
+   "streaming": false,
+   "createdAt": "2026-12-18T07:14:22Z"
+  }
+ ],
+ "activities": [
+  {
+   "kind": "activity",
+   "id": "01ca4c39-e017-4fd1-9052-ea8e15754da1",
+   "turnId": "fa9f5bd2-9f3b-48e1-8f96-d476a1c09cfc",
+   "sequence": 2,
+   "revision": 3,
+   "activityKind": "mcp_tool",
+   "status": "failed",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "content": [
+     {
+      "content": {
+       "text": "```\nERROR: DeepSeek HTTP 401: {\"error\": {\"message\": \"Authentication Fails, Your api key: ****0000 is invalid\", \"type\": \"authentication_error\", \"param\": null, \"code\": \"invalid_request_error\"}}\n```",
+       "type": "text"
+      },
+      "type": "content"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in the file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with exactly four lines in the form \"<Field>: <value>\", in that order, with no other text."
+    },
+    "locations": null,
+    "output": "ERROR: DeepSeek HTTP 401: {\"error\": {\"message\": \"Authentication Fails, Your api key: ****0000 is invalid\", \"type\": \"authentication_error\", \"param\": null, \"code\": \"invalid_request_error\"}}",
+    "protocol": "acp",
+    "providerToolName": "mcp__ddfault__deepseek_ask",
+    "toolKind": "other"
+   },
+   "providerItemId": "acp:41:2ea89a8a-e619-4271-9f12-186262ae6929:root30:toolu_014PmLWDjkfzkmWoCtFuvyNN",
+   "createdAt": "2026-12-18T07:14:19Z"
+  },
+  {
+   "kind": "activity",
+   "id": "82e9a493-7b11-4559-b44f-572c2f1b8080",
+   "turnId": "fa9f5bd2-9f3b-48e1-8f96-d476a1c09cfc",
+   "sequence": 3,
+   "revision": 1,
+   "activityKind": "approval",
+   "status": "resolved",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "decision": "allow",
+    "decisions": [
+     {
+      "id": "reject",
+      "kind": "reject_once",
+      "label": "Deny"
+     },
+     {
+      "id": "allow",
+      "kind": "allow_once",
+      "label": "Allow Once"
+     },
+     {
+      "id": "allow_always",
+      "kind": "allow_always",
+      "label": "Always Allow"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in the file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with exactly four lines in the form \"<Field>: <value>\", in that order, with no other text."
+    },
+    "protocol": "acp",
+    "subjectKind": "mcp_tool",
+    "toolKind": "other"
+   },
+   "requestId": "acp-request:58ac3c83ba2a6187e60524435a59cea0b75906ed068bfac59eb887bcf433c26f:1",
+   "providerItemId": "acp-request:58ac3c83ba2a6187e60524435a59cea0b75906ed068bfac59eb887bcf433c26f:1",
+   "createdAt": "2026-12-18T07:14:20Z"
+  }
+ ],
+ "branchMaterialization": {
+  "strategy": "native",
+  "replayTruncated": false
+ },
+ "settings": {
+  "model": "claude-haiku-5-5",
+  "reasoningEffort": "low",
+  "approvalMode": "default"
+ },
+ "title": "Phase 4 test case C2 project record",
+ "usage": {
+  "contextUsed": 81116,
+  "contextWindow": 400000,
+  "inputTokens": 4,
+  "outputTokens": 499,
+  "cachedTokens": 161384,
+  "totalTokens": 161887
+ },
+ "mcpServers": [
+  {
+   "name": "plugin:episodic-memory:episodic-memory",
+   "status": "ready"
+  },
+  {
+   "name": "plugin:superpowers-chrome:chrome",
+   "status": "ready"
+  },
+  {
+   "name": "agent-desktop",
+   "status": "ready"
+  },
+  {
+   "name": "caveman",
+   "status": "ready"
+  },
+  {
+   "name": "obsidian",
+   "status": "ready"
+  },
+  {
+   "name": "ao",
+   "status": "ready"
+  },
+  {
+   "name": "node-repl",
+   "status": "ready"
+  },
+  {
+   "name": "neon",
+   "status": "failed"
+  },
+  {
+   "name": "ddfault",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Claude Docs",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Calendar",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Docs",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Sheets",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Canva",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Figma",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Slack",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Google Drive",
+   "status": "ready"
+  }
+ ],
+ "capabilities": [
+  "approvals",
+  "compaction",
+  "config_options",
+  "diffs",
+  "elicitation",
+  "embedded_context",
+  "fork_current",
+  "history",
+  "images",
+  "interrupt",
+  "mcp_sign_in",
+  "mcp_toggle",
+  "nested_agents",
+  "plans",
+  "prompt_replay",
+  "resource_links",
+  "resume",
+  "skills",
+  "steer",
+  "streaming",
+  "terminal_output",
+  "tools",
+  "usage"
+ ]
+}

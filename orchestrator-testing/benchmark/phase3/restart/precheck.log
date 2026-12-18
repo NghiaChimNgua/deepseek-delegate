@@ -1,0 +1,43 @@
+# Restart precondition check 2026-12-17T06:25:08Z
+
+## ao status
+Orchestrator daemon: ready
+  pid: 65841
+  port: 3001
+  started: 2026-12-16T15:48:51Z
+  uptime: 14h36m16s
+  run file: /Users/<user>/.ao/running.json
+  data dir: /Users/<user>/.ao/data
+  healthz: ok
+  readyz: ready
+
+## process start times
+23623 23614 Sat Dec 12 12:41:29 2026     05-00:43:39 /Applications/DeepSeek Harness.app/Contents/Frameworks/DeepSeek Harness Helper (Renderer).app/Contents/MacOS/DeepSeek
+48450 65773 Thu Dec 17 13:24:20 2026           00:48 /Applications/Agent Orchestrator.app/Contents/Frameworks/Agent Orchestrator Helper (Renderer).app/Contents/MacOS/Agen
+49617 49607 Sat Dec 12 23:09:19 2026     04-14:15:49 /Applications/Zalo.app/Contents/Frameworks/Zalo Helper (Renderer).app/Contents/MacOS/Zalo Helper (Renderer) --type=re
+49623 49607 Sat Dec 12 23:09:19 2026     04-14:15:49 /Applications/Zalo.app/Contents/Frameworks/Zalo Helper (Renderer).app/Contents/MacOS/Zalo Helper (Renderer) --type=re
+54421 54394 Wed Dec 16 22:07:07 2026        15:18:01 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer) --t
+55603 55590 Sun Dec 13 00:58:01 2026     04-12:27:07 /Applications/GitHub Desktop.app/Contents/Frameworks/GitHub Desktop Helper (Renderer).app/Contents/MacOS/GitHub Deskt
+65773     1 Wed Dec 16 22:48:42 2026        14:36:26 /Applications/Agent Orchestrator.app/Contents/MacOS/agent-orchestrator
+65841 65773 Wed Dec 16 22:48:49 2026        14:36:19 /Applications/Agent Orchestrator.app/Contents/Resources/daemon/ao daemon
+90886 90839 Thu Dec 17 09:07:22 2026        04:17:46 /Applications/Obsidian.app/Contents/Frameworks/Obsidian Helper (Renderer).app/Contents/MacOS/Obsidian Helper (Rendere
+
+## daemon parent
+65773 /Applications/Agent Orchestrator.app/Contents/MacOS/agent-orchestrator
+
+## ao connector list (ddtest)
+{"key": "ddtest", "projectId": "dd-prerelease", "transport": "stdio", "command": "python3", "args": ["-B", "/Users/<user>/deepseek-delegate-prerelease/repo/scripts/deepseek_mcp.py"], "enabled": true, "status": "connected", "tools": ["deepseek_ask"]}
+
+## ao connector test ddtest (init + tools/list, no API call)
+ddtest: connected, 1 tools
+exit=0 elapsed_s=0.694
+
+## repository
+f60b6a4ed7ee99c80c817d200130af1a88244144
+status:[]
+.gitignore: OK
+LICENSE: OK
+README.md: OK
+SKILL.md: OK
+scripts/contact_sheet.py: OK
+scripts/deepseek_mcp.py: OK

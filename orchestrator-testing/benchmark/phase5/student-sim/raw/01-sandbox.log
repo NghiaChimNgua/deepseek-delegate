@@ -1,0 +1,13 @@
+$ cp '/Users/<user>/deepseek-delegate-prerelease/vault/fixtures/phase1-known-answer.md' '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault/fixtures/' && cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim' && find 'Student Home' | sort
+Student Home
+Student Home/Code
+Student Home/My Vault
+Student Home/My Vault/.fulltext
+Student Home/My Vault/.fulltext/test-course
+Student Home/My Vault/fixtures
+Student Home/My Vault/fixtures/phase1-known-answer.md
+Student Home/My Vault/output
+Student Home/My Vault/output/test-course
+Student Home/My Vault/raw
+Student Home/My Vault/wiki
+[exit=0 seconds=0.0]

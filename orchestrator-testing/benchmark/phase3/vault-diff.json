@@ -1,0 +1,20 @@
+{
+ "added": [
+  "vault/wiki/phase3/chapter-01.md",
+  "vault/wiki/phase3/chapter-02.md",
+  "vault/wiki/phase3/chapter-03.md",
+  "vault/wiki/phase3/chapter-04.md",
+  "vault/wiki/phase3/chapter-05.md",
+  "vault/wiki/phase3/chapter-06.md",
+  "vault/wiki/phase3/chapter-07.md",
+  "vault/wiki/phase3/chapter-08.md",
+  "vault/wiki/phase3/chapter-09.md",
+  "vault/wiki/phase3/chapter-10.md",
+  "vault/wiki/phase3/chapter-11.md",
+  "vault/wiki/phase3/chapter-12.md",
+  "vault/wiki/phase3/chapter-13.md"
+ ],
+ "removed": [],
+ "changed": [],
+ "only_expected_notes_added": true
+}

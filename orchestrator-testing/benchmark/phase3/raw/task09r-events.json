@@ -1,0 +1,76 @@
+{
+  "row": {
+    "task": "09r",
+    "mode": "sequential",
+    "session": "dd-prerelease-24",
+    "source": "fixtures/p3/chapter-09.md",
+    "source_sha256_16": "4248fbe37af6e2ac",
+    "deepseek_calls": 1,
+    "deepseek_args_files": "[\"fixtures/p3/chapter-09.md\"]",
+    "deepseek_task_chars": 243,
+    "deepseek_latency_s": 4.653,
+    "prompt_tokens": "37472",
+    "completion_tokens": "293",
+    "finish": "stop",
+    "deepseek_result_chars": 610,
+    "grep_calls": 1,
+    "grep_keyfact_lines": 3,
+    "write_calls": 1,
+    "other_tool_uses": "",
+    "denied_or_failed_tools": "",
+    "source_chars": 220000,
+    "tool_result_chars_in_transcript": 915,
+    "source_sentences_checked": 2119,
+    "source_sentences_in_transcript": 0,
+    "note_written": true,
+    "title_ok": true,
+    "facts_ok": "6/6",
+    "sections_ok": true,
+    "contamination": "",
+    "claude_cost_usd": 0.00941096,
+    "claude_tokens_total": 280862,
+    "server_exited_after_kill": true,
+    "result": "PASS",
+    "problems": ""
+  },
+  "tool_uses": [
+    {
+      "id": "toolu_01SpvJFBsuLy3FcrxycNshbA",
+      "name": "mcp__ddtest__deepseek_ask",
+      "input": {
+        "files": [
+          "fixtures/p3/chapter-09.md"
+        ],
+        "task": "From this chapter, give the chapter number and title, then every line that starts with \"Key fact\". Copy each label and value exactly as written. Return a short Markdown list: first the chapter number and title, then one item per Key fact line."
+      },
+      "ts": "2026-12-17T06:14:51.937Z",
+      "result": "# Chapter 9: Synthetic Topic Ironwood\n\n- Key fact 1: weekly demand (units) is 2244.\n- Key fact 2: unit cost (USD) is 21.33.\n- Key fact 3: lead time (days) is 14.\n- Key fact 4: service level (%) is 99.7.\n- Key fact 5: order cost (USD) is 407.99.\n- Key fact 6: safety stock (units) is 669.\n\n*(All six Key fact lines appear in the body of `fixtures/p3/chapter-09.md`, in this order. Note the file ends mid-sentence after the sixth \u2014 \"Effect measure average plan measure process cu\" \u2014 so no Key fact 7 exists in the source.)*\n\n---\n[deepseek deepseek-flash | in 37472 / out 293 tokens (reasoning 128) | finish stop]",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_01Sk8MSiBv28x6uRunLb5riC",
+      "name": "Grep",
+      "input": {
+        "pattern": "2244|21.33|99.7",
+        "path": "/Users/<user>/deepseek-delegate-prerelease/vault/fixtures/p3/chapter-09.md",
+        "output_mode": "content"
+      },
+      "ts": "2026-12-17T06:15:00.908Z",
+      "result": "25:Key fact 1: weekly demand (units) is 2244.\n111:Key fact 2: unit cost (USD) is 21.33.\n295:Key fact 4: service level (%) is 99.7.",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_01QAy3wqFzQCVkeHbinmzm9v",
+      "name": "Write",
+      "input": {
+        "file_path": "/Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase3/chapter-09.md",
+        "content": "# Chapter 9: Synthetic Topic Ironwood\n\n## Key facts\n\n- weekly demand (units): 2244\n- unit cost (USD): 21.33\n- lead time (days): 14\n- service level (%): 99.7\n- order cost (USD): 407.99\n- safety stock (units): 669\n\n## Spot-check\n\n- 2244: found\n- 21.33: found\n- 99.7: found\n\n## Source\n\nfixtures/p3/chapt"
+      },
+      "ts": "2026-12-17T06:15:05.822Z",
+      "result": "File created successfully at: /Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase3/chapter-09.md (file state is current in your context \u2014 no need to Read it back)",
+      "result_is_error": false
+    }
+  ],
+  "note": "# Chapter 9: Synthetic Topic Ironwood\n\n## Key facts\n\n- weekly demand (units): 2244\n- unit cost (USD): 21.33\n- lead time (days): 14\n- service level (%): 99.7\n- order cost (USD): 407.99\n- safety stock (units): 669\n\n## Spot-check\n\n- 2244: found\n- 21.33: found\n- 99.7: found\n\n## Source\n\nfixtures/p3/chapter-09.md\n",
+  "leaked_examples": []
+}

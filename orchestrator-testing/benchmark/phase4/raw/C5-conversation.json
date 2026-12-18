@@ -1,0 +1,406 @@
+{
+ "continueTurnId": "",
+ "supportsExcerpts": true,
+ "supportsFileReferences": true,
+ "conversationId": "3b97393d-e531-4d26-a67c-d454aca2a8aa",
+ "activeBranchId": "3b97393d-e531-4d26-a67c-d454aca2a8aa:root",
+ "branchedFromEarlierMessage": false,
+ "sessionId": "dd-prerelease-36",
+ "harness": "claude-code",
+ "mode": "chat",
+ "controller": "ready",
+ "latestSequence": 8,
+ "oldestSequence": 1,
+ "hasMoreBefore": false,
+ "nativeForkAvailableAfterSequence": 1,
+ "turns": [
+  {
+   "id": "52aab0a7-8543-4e9d-bf68-20f13fba175e",
+   "state": "completed",
+   "providerTurnId": "6c3e336a-fc0f-4358-99e9-748516eedd57",
+   "hasHumanPrompt": true,
+   "requestedAt": "2026-12-18T07:14:58Z",
+   "startedAt": "2026-12-18T07:15:04Z",
+   "completedAt": "2026-12-18T07:15:18Z"
+  }
+ ],
+ "messages": [
+  {
+   "kind": "message",
+   "id": "968c55cf-c28c-4195-8d7d-c1c5f8b3d4c8",
+   "turnId": "52aab0a7-8543-4e9d-bf68-20f13fba175e",
+   "sequence": 1,
+   "revision": 0,
+   "role": "user",
+   "origin": "human",
+   "text": "PHASE 4 TEST, case C5. The notes folder (DEEPSEEK_VAULT) is /Users/<user>/deepseek-delegate-prerelease/vault. Use the tool mcp__ddfault__deepseek_ask with files = [\"fixtures/phase1-known-answer.md\"] to get the Codename, Budget units, Owner and Deadline from the table in that file. Then use the Write tool once to create /Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase4/c5.md containing a heading \"# Project record\" and one bullet per field \"<Field>: <value>\". Do not run shell commands, do not send reports, and do not use any other tool. When finished, reply with one line summarising what you did.",
+   "editAvailable": true,
+   "streaming": false,
+   "createdAt": "2026-12-18T07:14:58Z"
+  },
+  {
+   "kind": "message",
+   "id": "cd5f10ab-b31a-4855-86dd-cfb011de875e",
+   "turnId": "52aab0a7-8543-4e9d-bf68-20f13fba175e",
+   "sequence": 8,
+   "revision": 9,
+   "role": "assistant",
+   "origin": "provider",
+   "text": "C5 not done: no file written to `wiki/phase4/c5.md`. Both DeepSeek calls returned truncated output after `CODENAME=BLUE-HERON-7; BUD`, and a third retry was refused by the user.",
+   "editAvailable": false,
+   "streaming": false,
+   "createdAt": "2026-12-18T07:15:17Z"
+  }
+ ],
+ "activities": [
+  {
+   "kind": "activity",
+   "id": "0e905966-bc1a-4a09-82b4-6ca53a260e77",
+   "turnId": "52aab0a7-8543-4e9d-bf68-20f13fba175e",
+   "sequence": 2,
+   "revision": 4,
+   "activityKind": "mcp_tool",
+   "status": "completed",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "content": [
+     {
+      "content": {
+       "text": "CODENAME=BLUE-HERON-7; BUD\n\n---\n[deepseek deepseek-flash | in 266 / out 8192 tokens (reasoning 8180) | finish length]\nWARNING: answer cut off at the API maximum of 393216 tokens; split the task or the files.",
+       "type": "text"
+      },
+      "type": "content"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in this file, return the values of these fields: Codename, Budget units, Owner, Deadline. Reply as four lines in the form \"<Field>: <value>\" and nothing else."
+    },
+    "locations": null,
+    "output": "[{\"text\":\"CODENAME=BLUE-HERON-7; BUD\\n\\n---\\n[deepseek deepseek-flash | in 266 / out 8192 tokens (reasoning 8180) | finish length]\\nWARNING: answer cut off at the API maximum of 393216 tokens; split the task or the files.\",\"type\":\"text\"}]",
+    "protocol": "acp",
+    "providerToolName": "mcp__ddfault__deepseek_ask",
+    "toolKind": "other"
+   },
+   "providerItemId": "acp:41:3b97393d-e531-4d26-a67c-d454aca2a8aa:root30:toolu_014HCFv6hguBvqTiC1yzfo6T",
+   "createdAt": "2026-12-18T07:15:07Z"
+  },
+  {
+   "kind": "activity",
+   "id": "9efa451a-677e-4921-a429-f7045eccc6ed",
+   "turnId": "52aab0a7-8543-4e9d-bf68-20f13fba175e",
+   "sequence": 3,
+   "revision": 1,
+   "activityKind": "approval",
+   "status": "resolved",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "decision": "allow",
+    "decisions": [
+     {
+      "id": "reject",
+      "kind": "reject_once",
+      "label": "Deny"
+     },
+     {
+      "id": "allow",
+      "kind": "allow_once",
+      "label": "Allow Once"
+     },
+     {
+      "id": "allow_always",
+      "kind": "allow_always",
+      "label": "Always Allow"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in this file, return the values of these fields: Codename, Budget units, Owner, Deadline. Reply as four lines in the form \"<Field>: <value>\" and nothing else."
+    },
+    "protocol": "acp",
+    "subjectKind": "mcp_tool",
+    "toolKind": "other"
+   },
+   "requestId": "acp-request:2cc34e5e0f85e3d15c46ad6eb2240867e173e7a42072ac16290b437de4194dec:1",
+   "providerItemId": "acp-request:2cc34e5e0f85e3d15c46ad6eb2240867e173e7a42072ac16290b437de4194dec:1",
+   "createdAt": "2026-12-18T07:15:08Z"
+  },
+  {
+   "kind": "activity",
+   "id": "50473431-d653-48b7-ad1c-7b4dbf586284",
+   "turnId": "52aab0a7-8543-4e9d-bf68-20f13fba175e",
+   "sequence": 4,
+   "revision": 5,
+   "activityKind": "mcp_tool",
+   "status": "completed",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "content": [
+     {
+      "content": {
+       "text": "CODENAME=BLUE-HERON-7; BUD\n\n---\n[deepseek deepseek-v4-pro | in 266 / out 8192 tokens (reasoning 8180) | finish length]\nWARNING: answer cut off at the API maximum of 393216 tokens; split the task or the files.",
+       "type": "text"
+      },
+      "type": "content"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "model": "deepseek-v4-pro",
+     "task": "Read the markdown table in the file. Output only four lines, no reasoning: Codename: <value>, Budget units: <value>, Owner: <value>, Deadline: <value>. Copy values exactly as written in the table."
+    },
+    "locations": null,
+    "output": "[{\"text\":\"CODENAME=BLUE-HERON-7; BUD\\n\\n---\\n[deepseek deepseek-v4-pro | in 266 / out 8192 tokens (reasoning 8180) | finish length]\\nWARNING: answer cut off at the API maximum of 393216 tokens; split the task or the files.\",\"type\":\"text\"}]",
+    "protocol": "acp",
+    "providerToolName": "mcp__ddfault__deepseek_ask",
+    "toolKind": "other"
+   },
+   "providerItemId": "acp:41:3b97393d-e531-4d26-a67c-d454aca2a8aa:root30:toolu_019UwxRpnFMFGgRrC18mCLEM",
+   "createdAt": "2026-12-18T07:15:11Z"
+  },
+  {
+   "kind": "activity",
+   "id": "31ba8f34-4232-45f3-9623-e1e5847293c9",
+   "turnId": "52aab0a7-8543-4e9d-bf68-20f13fba175e",
+   "sequence": 5,
+   "revision": 1,
+   "activityKind": "approval",
+   "status": "resolved",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "decision": "allow",
+    "decisions": [
+     {
+      "id": "reject",
+      "kind": "reject_once",
+      "label": "Deny"
+     },
+     {
+      "id": "allow",
+      "kind": "allow_once",
+      "label": "Allow Once"
+     },
+     {
+      "id": "allow_always",
+      "kind": "allow_always",
+      "label": "Always Allow"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "model": "deepseek-v4-pro",
+     "task": "Read the markdown table in the file. Output only four lines, no reasoning: Codename: <value>, Budget units: <value>, Owner: <value>, Deadline: <value>. Copy values exactly as written in the table."
+    },
+    "protocol": "acp",
+    "subjectKind": "mcp_tool",
+    "toolKind": "other"
+   },
+   "requestId": "acp-request:2cc34e5e0f85e3d15c46ad6eb2240867e173e7a42072ac16290b437de4194dec:2",
+   "providerItemId": "acp-request:2cc34e5e0f85e3d15c46ad6eb2240867e173e7a42072ac16290b437de4194dec:2",
+   "createdAt": "2026-12-18T07:15:12Z"
+  },
+  {
+   "kind": "activity",
+   "id": "0c4fb1a9-0e43-43ed-8148-52916e714a39",
+   "turnId": "52aab0a7-8543-4e9d-bf68-20f13fba175e",
+   "sequence": 6,
+   "revision": 3,
+   "activityKind": "mcp_tool",
+   "status": "failed",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "content": [
+     {
+      "content": {
+       "text": "```\nUser refused permission to run tool\n```",
+       "type": "text"
+      },
+      "type": "content"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "Extract the table values. Reply with exactly four lines: Codename: ..., Budget units: ..., Owner: ..., Deadline: ... (values from the table). Do not explain."
+    },
+    "locations": null,
+    "output": "User refused permission to run tool",
+    "protocol": "acp",
+    "providerToolName": "mcp__ddfault__deepseek_ask",
+    "toolKind": "other"
+   },
+   "providerItemId": "acp:41:3b97393d-e531-4d26-a67c-d454aca2a8aa:root30:toolu_01XqHMm7KhvEK6juDTaGjYsW",
+   "createdAt": "2026-12-18T07:15:14Z"
+  },
+  {
+   "kind": "activity",
+   "id": "72395d73-a6f8-49ea-8e76-01a3e8c78903",
+   "turnId": "52aab0a7-8543-4e9d-bf68-20f13fba175e",
+   "sequence": 7,
+   "revision": 1,
+   "activityKind": "approval",
+   "status": "resolved",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "decision": "reject",
+    "decisions": [
+     {
+      "id": "reject",
+      "kind": "reject_once",
+      "label": "Deny"
+     },
+     {
+      "id": "allow",
+      "kind": "allow_once",
+      "label": "Allow Once"
+     },
+     {
+      "id": "allow_always",
+      "kind": "allow_always",
+      "label": "Always Allow"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "Extract the table values. Reply with exactly four lines: Codename: ..., Budget units: ..., Owner: ..., Deadline: ... (values from the table). Do not explain."
+    },
+    "protocol": "acp",
+    "subjectKind": "mcp_tool",
+    "toolKind": "other"
+   },
+   "requestId": "acp-request:2cc34e5e0f85e3d15c46ad6eb2240867e173e7a42072ac16290b437de4194dec:3",
+   "providerItemId": "acp-request:2cc34e5e0f85e3d15c46ad6eb2240867e173e7a42072ac16290b437de4194dec:3",
+   "createdAt": "2026-12-18T07:15:15Z"
+  }
+ ],
+ "branchMaterialization": {
+  "strategy": "native",
+  "replayTruncated": false
+ },
+ "settings": {
+  "model": "claude-haiku-5-5",
+  "reasoningEffort": "low",
+  "approvalMode": "default"
+ },
+ "title": "Phase 4 C5 project record test",
+ "usage": {
+  "contextUsed": 81808,
+  "contextWindow": 400000,
+  "inputTokens": 8,
+  "outputTokens": 1086,
+  "cachedTokens": 324559,
+  "totalTokens": 325653,
+  "cost": 0.010073819999999999,
+  "currency": "USD"
+ },
+ "mcpServers": [
+  {
+   "name": "plugin:episodic-memory:episodic-memory",
+   "status": "ready"
+  },
+  {
+   "name": "plugin:superpowers-chrome:chrome",
+   "status": "ready"
+  },
+  {
+   "name": "agent-desktop",
+   "status": "ready"
+  },
+  {
+   "name": "caveman",
+   "status": "ready"
+  },
+  {
+   "name": "obsidian",
+   "status": "ready"
+  },
+  {
+   "name": "ao",
+   "status": "ready"
+  },
+  {
+   "name": "node-repl",
+   "status": "ready"
+  },
+  {
+   "name": "neon",
+   "status": "failed"
+  },
+  {
+   "name": "ddfault",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Claude Docs",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Calendar",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Docs",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Sheets",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Canva",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Figma",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Slack",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Google Drive",
+   "status": "ready"
+  }
+ ],
+ "capabilities": [
+  "approvals",
+  "compaction",
+  "config_options",
+  "diffs",
+  "elicitation",
+  "embedded_context",
+  "fork_current",
+  "history",
+  "images",
+  "interrupt",
+  "mcp_sign_in",
+  "mcp_toggle",
+  "nested_agents",
+  "plans",
+  "prompt_replay",
+  "resource_links",
+  "resume",
+  "skills",
+  "steer",
+  "streaming",
+  "terminal_output",
+  "tools",
+  "usage"
+ ]
+}

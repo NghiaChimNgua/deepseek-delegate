@@ -1,0 +1,10 @@
+$ /usr/bin/python3 -m venv '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv39' && '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv39/bin/python' -m pip install --no-cache-dir markitdown pymupdf 2>&1 | tail -15
+Collecting markitdown
+  Downloading markitdown-0.0.1a1-py3-none-any.whl (2.6 kB)
+Collecting pymupdf
+  Downloading pymupdf-1.26.5-cp39-abi3-macosx_11_0_arm64.whl (22.4 MB)
+Installing collected packages: pymupdf, markitdown
+Successfully installed markitdown-0.0.1a1 pymupdf-1.26.5
+WARNING: You are using pip version 21.2.4; however, version 26.0.1 is available.
+You should consider upgrading via the '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv39/bin/python -m pip install --upgrade pip' command.
+[exit=0 seconds=4.7]

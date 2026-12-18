@@ -1,0 +1,9 @@
+06:13:07 task 7 -> dd-prerelease-22
+{"task": "07r", "result": "PASS", "problems": "", "deepseek_latency_s": 13.58, "prompt_tokens": "37585", "completion_tokens": "284", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 786, "claude_cost_usd": 0.0167774, "server_exited_after_kill": true}
+06:13:46 task 8 -> dd-prerelease-23
+{"task": "08r", "result": "PASS", "problems": "", "deepseek_latency_s": 5.855, "prompt_tokens": "37629", "completion_tokens": "334", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 912, "claude_cost_usd": 0.00943886, "server_exited_after_kill": true}
+06:14:45 task 9 -> dd-prerelease-24
+{"task": "09r", "result": "PASS", "problems": "", "deepseek_latency_s": 4.653, "prompt_tokens": "37472", "completion_tokens": "293", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 915, "claude_cost_usd": 0.00941096, "server_exited_after_kill": true}
+06:15:15 task 10 -> dd-prerelease-25
+{"task": "10r", "result": "PASS", "problems": "", "deepseek_latency_s": 2.728, "prompt_tokens": "37626", "completion_tokens": "242", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 681, "claude_cost_usd": 0.009452440000000001, "server_exited_after_kill": true}
+06:15:40 sequential done

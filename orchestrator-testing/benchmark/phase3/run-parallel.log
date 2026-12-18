@@ -1,0 +1,7 @@
+06:19:57 task 11 -> dd-prerelease-26
+06:20:00 task 12 -> dd-prerelease-27
+06:20:05 task 13 -> dd-prerelease-28
+{"task": "11", "result": "PASS", "problems": "", "deepseek_latency_s": 2.8, "prompt_tokens": "37650", "completion_tokens": "374", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 677, "claude_cost_usd": 0.00962904, "server_exited_after_kill": true}
+{"task": "12", "result": "PASS", "problems": "", "deepseek_latency_s": 2.986, "prompt_tokens": "37607", "completion_tokens": "351", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 679, "claude_cost_usd": 0.009635010000000001, "server_exited_after_kill": true}
+{"task": "13", "result": "PASS", "problems": "", "deepseek_latency_s": 2.779, "prompt_tokens": "37587", "completion_tokens": "312", "facts_ok": "6/6", "source_sentences_in_transcript": 0, "tool_result_chars_in_transcript": 676, "claude_cost_usd": 0.009474250000000002, "server_exited_after_kill": true}
+06:20:42 parallel done

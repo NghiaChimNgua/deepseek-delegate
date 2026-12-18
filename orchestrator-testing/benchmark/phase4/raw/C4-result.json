@@ -1,0 +1,27 @@
+{
+ "case": "C4",
+ "session": "dd-prerelease-35",
+ "fault": "emptylength200",
+ "description": "empty answer, finish length",
+ "spawned_utc": "2026-12-18T07:14:43.211+00:00",
+ "finished_utc": "2026-12-18T07:14:54.822+00:00",
+ "turn_state": "completed",
+ "tool_activities": [
+  [
+   "mcp__ddfault__deepseek_ask",
+   "failed",
+   "ERROR: DeepSeek returned an empty answer (finish_reason length).\n\n---\n[deepseek deepseek-flash | in 266 / out 393216 tokens (reasoning 393216) | finish length]"
+  ],
+  [
+   "mcp__ddfault__deepseek_ask",
+   "failed",
+   "ERROR: DeepSeek returned an empty answer (finish_reason length).\n\n---\n[deepseek deepseek-v4-pro | in 266 / out 393216 tokens (reasoning 393216) | finish length]"
+  ]
+ ],
+ "deepseek_calls_allowed": 2,
+ "write_allowed": 0,
+ "note_written": false,
+ "note_text": null,
+ "final_message": "Did not write `c4.md`: DeepSeek returned empty answers on both `deepseek-flash` and `deepseek-v4-pro` (reasoning ran to the token limit), so I have no field values to write.",
+ "claude_cost_usd": 0.00899774
+}

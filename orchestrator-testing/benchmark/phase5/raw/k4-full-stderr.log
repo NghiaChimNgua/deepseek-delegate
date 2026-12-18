@@ -1,0 +1,29 @@
+=== PYTHONIOENCODING=cp1258 (simulated Windows ANSI code page), network blocked ===
+exit=1
+stdout:
+
+stderr:
+Traceback (most recent call last):
+  File "/Users/<user>/deepseek-delegate-prerelease/repo/scripts/deepseek_mcp.py", line 230, in <module>
+    main()
+  File "/Users/<user>/deepseek-delegate-prerelease/repo/scripts/deepseek_mcp.py", line 175, in main
+    for line in sys.stdin:
+  File "/Users/<user>/.pyenv/versions/3.10.14/lib/python3.10/encodings/cp1258.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 287: character maps to <undefined>
+
+
+=== PYTHONIOENCODING=cp1252 (simulated Windows ANSI code page), network blocked ===
+exit=1
+stdout:
+
+stderr:
+Traceback (most recent call last):
+  File "/Users/<user>/deepseek-delegate-prerelease/repo/scripts/deepseek_mcp.py", line 230, in <module>
+    main()
+  File "/Users/<user>/deepseek-delegate-prerelease/repo/scripts/deepseek_mcp.py", line 175, in main
+    for line in sys.stdin:
+  File "/Users/<user>/.pyenv/versions/3.10.14/lib/python3.10/encodings/cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 287: character maps to <undefined>
+

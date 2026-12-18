@@ -1,0 +1,12 @@
+$ cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault' && export HOME='/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home' && perl -e 'alarm 60; exec @ARGV' claude mcp get deepseek
+deepseek:
+  Scope: Local config (private to you in this project)
+  Status: ✔ Connected
+  Type: stdio
+  Command: python3
+  Args: -B /Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/.deepseek-mcp/deepseek_mcp.py
+  Environment:
+    DEEPSEEK_VAULT=/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault
+
+To remove this server, run: claude mcp remove deepseek -s local
+[exit=0 seconds=0.6]

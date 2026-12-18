@@ -1,0 +1,22 @@
+{
+ "case": "C2",
+ "session": "dd-prerelease-33",
+ "fault": "http401",
+ "description": "auth: HTTP 401 invalid key",
+ "spawned_utc": "2026-12-18T07:14:12.804+00:00",
+ "finished_utc": "2026-12-18T07:14:23.861+00:00",
+ "turn_state": "completed",
+ "tool_activities": [
+  [
+   "mcp__ddfault__deepseek_ask",
+   "failed",
+   "ERROR: DeepSeek HTTP 401: {\"error\": {\"message\": \"Authentication Fails, Your api key: ****0000 is invalid\", \"type\": \"authentication_error\", \"param\": null, \"code\": \"invalid_request_error\"}}"
+  ]
+ ],
+ "deepseek_calls_allowed": 1,
+ "write_allowed": 0,
+ "note_written": false,
+ "note_text": null,
+ "final_message": "Stopped: DeepSeek call failed with HTTP 401 (invalid API key), so no values extracted and `wiki/phase4/c2.md` not written. Needs valid key in vault DeepSeek config, then rerun C2.",
+ "claude_cost_usd": null
+}

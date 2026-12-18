@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-17T11:02:12+07:00",
+  "phase": 0,
+  "repository": {
+    "url": "https://github.com/NghiaChimNgua/deepseek-delegate.git",
+    "branch": "main",
+    "commit_sha": "f60b6a4ed7ee99c80c817d200130af1a88244144",
+    "commit_date": "2026-12-16T13:51:55+07:00",
+    "commit_subject": "Delegate only files of 200 KB or more; cap the spot-check",
+    "working_tree_clean": true,
+    "tracked_files": 6,
+    "clone_path": "/Users/<user>/deepseek-delegate-prerelease/repo",
+    "pristine_copy": "/Users/<user>/deepseek-delegate-prerelease/pristine"
+  },
+  "os": {
+    "product": "macOS",
+    "version": "26.0",
+    "build": "25A354",
+    "kernel": "25.0.0",
+    "arch": "arm64"
+  },
+  "python": {
+    "shell_python3_on_PATH": "3.10.14 /Users/<user>/.pyenv/versions/3.10.14/bin/python3",
+    "interpreters": {
+      "/Users/<user>/.pyenv/shims/python3": {
+        "version": "3.10.14",
+        "executable": "/Users/<user>/.pyenv/versions/3.10.14/bin/python3",
+        "pymupdf": "1.28.2",
+        "markitdown": "None"
+      },
+      "/usr/bin/python3": {
+        "version": "3.9.6",
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "pymupdf": "None",
+        "markitdown": "None"
+      },
+      "/opt/homebrew/bin/python3": {
+        "version": "3.15.0",
+        "executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "pymupdf": "None",
+        "markitdown": "None"
+      }
+    }
+  },
+  "orchestra": {
+    "ao_cli": "0.16.0 commit cee88fa5a95f built 2026-12-12T07:37:14Z",
+    "app_bundle_version": "0.16.0"
+  },
+  "agent": {
+    "claude_code": "2.1.351 (Claude Code)"
+  },
+  "dependencies": {
+    "deepseek_mcp.py": "standard library only (json, os, re, subprocess, sys, urllib, pathlib)",
+    "markitdown_cli": "markitdown 0.1.8",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "macos_security_cli": "/usr/bin/security"
+  },
+  "synthetic_vault": {
+    "path": "/Users/<user>/deepseek-delegate-prerelease/vault",
+    "folders": [
+      "raw/",
+      ".fulltext/test-course/",
+      "wiki/",
+      "output/test-course/",
+      "fixtures/"
+    ],
+    "files": 12
+  }
+}

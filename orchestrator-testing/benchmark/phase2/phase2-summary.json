@@ -1,0 +1,48 @@
+{
+  "phase": 2,
+  "repo_commit": "f60b6a4ed7ee99c80c817d200130af1a88244144",
+  "transport": "direct stdio MCP client -> unmodified server, same interpreter/script/DEEPSEEK_VAULT as connector ddtest",
+  "tests": 20,
+  "pass": 20,
+  "fail": 0,
+  "by_group": {
+    "free-security": "9/9",
+    "format": "7/7",
+    "size": "4/4"
+  },
+  "paid_requests": 10,
+  "deepseek_tokens": {
+    "prompt": 412541,
+    "completion": 977
+  },
+  "spend_usd_conservative_peak_all_cache_miss": 0.124934,
+  "spend_usd_at_actual_period_rate_all_cache_miss": 0.062466,
+  "all_paid_calls_period": [
+    "off-peak"
+  ],
+  "cap_usd": 1.0,
+  "remaining_usd_conservative": 0.875066,
+  "latency_paid_s": {
+    "n": 10,
+    "min": 0.623,
+    "p50": 1.123,
+    "p95": 4.112,
+    "max": 6.051
+  },
+  "latency_paid_small_s": {
+    "p50": 1.082,
+    "max": 1.19
+  },
+  "latency_free_refusals_s": {
+    "n": 10,
+    "min": 0.014,
+    "p50": 0.016,
+    "max": 0.027
+  },
+  "server_init_s": {
+    "max": 0.057
+  },
+  "integrity_after_every_test": [
+    "repo+vault unchanged"
+  ]
+}

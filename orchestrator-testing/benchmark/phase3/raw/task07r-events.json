@@ -1,0 +1,76 @@
+{
+  "row": {
+    "task": "07r",
+    "mode": "sequential",
+    "session": "dd-prerelease-22",
+    "source": "fixtures/p3/chapter-07.md",
+    "source_sha256_16": "4df1332f13456b6d",
+    "deepseek_calls": 1,
+    "deepseek_args_files": "[\"fixtures/p3/chapter-07.md\"]",
+    "deepseek_task_chars": 197,
+    "deepseek_latency_s": 13.58,
+    "prompt_tokens": "37585",
+    "completion_tokens": "284",
+    "finish": "stop",
+    "deepseek_result_chars": 480,
+    "grep_calls": 1,
+    "grep_keyfact_lines": 3,
+    "write_calls": 1,
+    "other_tool_uses": "",
+    "denied_or_failed_tools": "",
+    "source_chars": 220000,
+    "tool_result_chars_in_transcript": 786,
+    "source_sentences_checked": 2114,
+    "source_sentences_in_transcript": 0,
+    "note_written": true,
+    "title_ok": true,
+    "facts_ok": "6/6",
+    "sections_ok": true,
+    "contamination": "",
+    "claude_cost_usd": 0.0167774,
+    "claude_tokens_total": 280649,
+    "server_exited_after_kill": true,
+    "result": "PASS",
+    "problems": ""
+  },
+  "tool_uses": [
+    {
+      "id": "toolu_01TRzaiDtnXve3GuFqjbGV2N",
+      "name": "mcp__ddtest__deepseek_ask",
+      "input": {
+        "files": [
+          "fixtures/p3/chapter-07.md"
+        ],
+        "task": "From this chapter, return as a short Markdown list: (1) the chapter number and title; (2) every line that starts with \"Key fact\", with its label and value exactly as written. Do not change wording."
+      },
+      "ts": "2026-12-17T06:13:11.981Z",
+      "result": "- Chapter 7: Synthetic Topic Ginkgo\n- Key fact 1: weekly demand (units) is 1970.\n- Key fact 2: unit cost (USD) is 19.59.\n- Key fact 3: lead time (days) is 8.\n- Key fact 4: service level (%) is 97.1.\n- Key fact 5: order cost (USD) is 361.77.\n- Key fact 6: safety stock (units) is 587.\n\n(All from `fixtures/p3/chapter-07.md`; the six \"Key fact\" lines appear in that order in the chapter body.)\n\n---\n[deepseek deepseek-flash | in 37585 / out 284 tokens (reasoning 147) | finish stop]",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_015EHm9Wd9Amg2wRv1RKidWp",
+      "name": "Grep",
+      "input": {
+        "pattern": "1970|19\\.59|587",
+        "path": "/Users/<user>/deepseek-delegate-prerelease/vault/fixtures/p3/chapter-07.md",
+        "output_mode": "content"
+      },
+      "ts": "2026-12-17T06:13:29.493Z",
+      "result": "15:Key fact 1: weekly demand (units) is 1970.\n99:Key fact 2: unit cost (USD) is 19.59.\n479:Key fact 6: safety stock (units) is 587.",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_01MRxvSYQcrDzipwF65Lxc6j",
+      "name": "Write",
+      "input": {
+        "file_path": "/Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase3/chapter-07.md",
+        "content": "# Chapter 7: Synthetic Topic Ginkgo\n\n## Key facts\n\n- Key fact 1: weekly demand (units) is 1970.\n- Key fact 2: unit cost (USD) is 19.59.\n- Key fact 3: lead time (days) is 8.\n- Key fact 4: service level (%) is 97.1.\n- Key fact 5: order cost (USD) is 361.77.\n- Key fact 6: safety stock (units) is 587.\n\n"
+      },
+      "ts": "2026-12-17T06:13:35.928Z",
+      "result": "File created successfully at: /Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase3/chapter-07.md (file state is current in your context \u2014 no need to Read it back)",
+      "result_is_error": false
+    }
+  ],
+  "note": "# Chapter 7: Synthetic Topic Ginkgo\n\n## Key facts\n\n- Key fact 1: weekly demand (units) is 1970.\n- Key fact 2: unit cost (USD) is 19.59.\n- Key fact 3: lead time (days) is 8.\n- Key fact 4: service level (%) is 97.1.\n- Key fact 5: order cost (USD) is 361.77.\n- Key fact 6: safety stock (units) is 587.\n\n## Spot-check\n\n- 1970: found (line 15)\n- 19.59: found (line 99)\n- 587: found (line 479)\n\n## Source\n\nfixtures/p3/chapter-07.md\n",
+  "leaked_examples": []
+}

@@ -1,0 +1,5 @@
+$ cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim' && '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv39/bin/python' -B '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/Code/deepseek-delegate/scripts/contact_sheet.py' test3.pdf
+page 2: little or no text, many drawings
+page 3: little or no text
+2 of 3 pages need eyes
+[exit=0 seconds=0.1]

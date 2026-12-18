@@ -1,0 +1,214 @@
+{
+ "steps": [
+  {
+   "id": "01-sandbox",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "02a-clone",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 1.4
+  },
+  {
+   "id": "02b-head",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 1.0
+  },
+  {
+   "id": "02c-hashes",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "03a-python",
+   "result": "FRICTION",
+   "exit": 0,
+   "seconds": 1.2
+  },
+  {
+   "id": "03b-venv39",
+   "result": "FAIL",
+   "exit": 0,
+   "seconds": 4.7
+  },
+  {
+   "id": "03c-venv39-check",
+   "result": "FAIL",
+   "exit": 127,
+   "seconds": 1.6
+  },
+  {
+   "id": "03d-venv310",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 16.7
+  },
+  {
+   "id": "04-step1",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "05a-step2",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "05b-unquoted",
+   "result": "FRICTION",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "05c-unquoted-evidence",
+   "result": "FRICTION",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "05d-unquoted-cleanup",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "06-step3-check",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "id": "07a-mcp-add",
+   "result": "FAIL",
+   "exit": 1,
+   "seconds": 0.5
+  },
+  {
+   "id": "07b-mcp-list",
+   "result": "FAIL",
+   "exit": 0,
+   "seconds": 0.5
+  },
+  {
+   "id": "07c-mcp-get",
+   "result": "FAIL",
+   "exit": 1,
+   "seconds": 0.4
+  },
+  {
+   "id": "07d-help",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "07e-mcp-add-reordered",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "id": "07f-mcp-list",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": "07g-mcp-get",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.6
+  },
+  {
+   "id": "08a-stdio39",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "08b-stdio310",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "08c-nokey-message",
+   "result": "FRICTION",
+   "exit": 1,
+   "seconds": 0.5
+  },
+  {
+   "id": "09-live",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.8
+  },
+  {
+   "id": "10a-mkpdf",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "10b-report",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "10c-render",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "10d-markitdown-plain",
+   "result": "FAIL",
+   "exit": 1,
+   "seconds": 0.3
+  },
+  {
+   "id": "10e-markitdown-pdfextra",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 4.5
+  },
+  {
+   "id": "10f-system-python-pymupdf",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.2
+  },
+  {
+   "id": "10g-pymupdf-origin",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "11a-clone",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.1
+  },
+  {
+   "id": "11b-keyscan",
+   "result": "PASS",
+   "exit": 0,
+   "seconds": 0.0
+  }
+ ],
+ "live_calls": 1,
+ "deepseek_tokens_in": 266,
+ "deepseek_tokens_out": 46,
+ "answer_ok": true,
+ "clone_unchanged": true,
+ "key_strings_found": 0
+}

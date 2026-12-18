@@ -1,0 +1,61 @@
+{
+  "phase": 3,
+  "status": "complete except the Orchestra restart rediscovery check (needs user go-ahead)",
+  "sequential_pass": "10/10",
+  "first_attempt_failures": {
+    "01x": "harness settings (Read deny blocked Write)",
+    "07": "upstream transient IncompleteRead(0 bytes read), usage unverifiable",
+    "08": "refused by spend-safety stop",
+    "09": "refused by spend-safety stop",
+    "10": "refused by spend-safety stop"
+  },
+  "retry": "user said 'retry'; 07-10 rerun once each as 07r-10r: 4/4 PASS",
+  "first_attempt_success_rate_upstream_calls": "14 of 15 DeepSeek calls that ran returned a valid answer (first task 07 failed: IncompleteRead)",
+  "deepseek_paid_calls_billed": 14,
+  "deepseek_tokens_verified": {
+    "prompt": 526539,
+    "completion": 4306
+  },
+  "spend_phase3_verified_usd": 0.163127,
+  "spend_cumulative_verified_usd_incl_phase2": 0.288061,
+  "task07_first_run_unverified_usd": {
+    "expected": 0.0117,
+    "worst_case": 0.4983
+  },
+  "spend_cumulative_with_task07_expected_usd": 0.299761,
+  "spend_cumulative_with_task07_worst_usd": 0.786361,
+  "remaining_of_1usd_with_task07_expected": 0.700239,
+  "deepseek_latency_successful_s": {
+    "n": 13,
+    "min": 2.567,
+    "p50": 3.757,
+    "p95": 15.855,
+    "max": 19.268
+  },
+  "claude_cost_usd_total_all_sessions": 0.1705,
+  "source_sentences_leaked_total": 0,
+  "load_average_1m": {
+    "n": 18,
+    "min": 4.27,
+    "max": 338.89
+  },
+  "parallel_tasks": "3/3 PASS (tasks 11-13): 3 concurrent sessions; DeepSeek calls serialized by the strict worst-case gate (11, then 13, then 12; no overlap)",
+  "orchestra_restart": "not run (needs user go-ahead)",
+  "workflow_tasks_final": {
+    "01": "PASS",
+    "02": "PASS",
+    "03": "PASS",
+    "04": "PASS",
+    "05": "PASS",
+    "06": "PASS",
+    "07r": "PASS",
+    "08r": "PASS",
+    "09r": "PASS",
+    "10r": "PASS",
+    "11": "PASS",
+    "12": "PASS",
+    "13": "PASS"
+  },
+  "workflow_pass": "13/13",
+  "vault_diff": "exactly the 13 expected notes added; nothing removed or changed"
+}

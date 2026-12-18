@@ -1,0 +1,10 @@
+$ cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/Code/deepseek-delegate' && git status --porcelain --ignored; echo ---; git rev-parse HEAD; shasum -a 256 -c /Users/<user>/deepseek-delegate-prerelease/benchmark/phase0/repo-file-hashes.sha256
+---
+f60b6a4ed7ee99c80c817d200130af1a88244144
+.gitignore: OK
+LICENSE: OK
+README.md: OK
+SKILL.md: OK
+scripts/contact_sheet.py: OK
+scripts/deepseek_mcp.py: OK
+[exit=0 seconds=0.1]

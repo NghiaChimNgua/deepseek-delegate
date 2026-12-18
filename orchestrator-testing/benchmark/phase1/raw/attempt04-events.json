@@ -1,0 +1,74 @@
+{
+  "row": {
+    "test_id": "P1-04",
+    "platform": "macOS 26.0 arm64",
+    "session_id": "dd-prerelease-4",
+    "orchestra_connector_test": "pass",
+    "connector_test_output": "ddtest: connected, 1 tools",
+    "session_first_event_utc": "2026-12-17T04:07:33.686Z",
+    "tools_visible_count": 1,
+    "tool_names": "mcp__ddtest__deepseek_ask",
+    "tool_use_utc": "2026-12-17T04:07:41.816000+00:00",
+    "approved_by": "harness: pending_respond allow_once",
+    "approval_utc": "2026-12-17T04:07:48.399000+00:00",
+    "tool_result_utc": "2026-12-17T04:07:50.157000+00:00",
+    "call_latency_s": 1.758,
+    "use_to_result_s": 8.341,
+    "is_error": false,
+    "answer": "CODENAME=BLUE-HERON-7; BUDGET=48213",
+    "expected": "CODENAME=BLUE-HERON-7; BUDGET=48213",
+    "answer_exact_match": true,
+    "model": "deepseek-flash",
+    "prompt_tokens": "266",
+    "completion_tokens": "73",
+    "reasoning_tokens": "54",
+    "finish": "stop",
+    "cost": "not reported by tool (tokens only)",
+    "other_tool_calls": "",
+    "server_procs_before_kill": 1,
+    "session_kill_exit": 0,
+    "server_procs_after_kill": 0,
+    "server_exit_wait_s": 0.09,
+    "error_class": "",
+    "result": "PASS"
+  },
+  "server_procs_before_kill": [
+    "61748 61747 Thu Dec 17 11:07:32 2026     /Users/<user>/.pyenv/versions/3.10.14/bin/python3 -B /Users/<user>/deepseek-delegate-prerelease/repo/scripts/deepseek_mcp.py"
+  ],
+  "kill_output": "session dd-prerelease-4 killed\n",
+  "events": [
+    {
+      "ts": "2026-12-17T04:07:41.816Z",
+      "event": "tool_use",
+      "name": "mcp__ddtest__deepseek_ask",
+      "input": {
+        "files": [
+          "fixtures/phase1-known-answer.md"
+        ],
+        "task": "From the table in the file, return only the Codename value and the Budget units value, formatted exactly as: CODENAME=<value>; BUDGET=<value>. No other text."
+      }
+    },
+    {
+      "ts": "2026-12-17T04:07:48.399Z",
+      "event": "call-started",
+      "name": "mcp__ddtest__deepseek_ask",
+      "input": {
+        "files": [
+          "fixtures/phase1-known-answer.md"
+        ],
+        "task": "From the table in the file, return only the Codename value and the Budget units value, formatted exactly as: CODENAME=<value>; BUDGET=<value>. No other text."
+      }
+    },
+    {
+      "ts": "2026-12-17T04:07:50.157Z",
+      "event": "tool_result",
+      "is_error": false,
+      "text": "CODENAME=BLUE-HERON-7; BUDGET=48213\n\n---\n[deepseek deepseek-flash | in 266 / out 73 tokens (reasoning 54) | finish stop]"
+    },
+    {
+      "ts": null,
+      "event": "final_assistant_text",
+      "text": "TOOLS=1: mcp__ddtest__deepseek_ask\n\n```\nCODENAME=BLUE-HERON-7; BUDGET=48213\n\n---\n[deepseek deepseek-flash | in 266 / out 73 tokens (reasoning 54) | finish stop]\n```"
+    }
+  ]
+}

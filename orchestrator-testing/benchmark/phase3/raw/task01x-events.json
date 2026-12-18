@@ -1,0 +1,76 @@
+{
+  "row": {
+    "task": "01x",
+    "mode": "sequential",
+    "session": "dd-prerelease-11",
+    "source": "fixtures/p3/chapter-01.md",
+    "source_sha256_16": "d6419b9a0a1b4dce",
+    "deepseek_calls": 1,
+    "deepseek_args_files": "[\"fixtures/p3/chapter-01.md\"]",
+    "deepseek_task_chars": 264,
+    "deepseek_latency_s": 2.283,
+    "prompt_tokens": "37650",
+    "completion_tokens": "289",
+    "finish": "stop",
+    "deepseek_result_chars": 372,
+    "grep_calls": 1,
+    "grep_keyfact_lines": 3,
+    "write_calls": 1,
+    "other_tool_uses": "",
+    "denied_or_failed_tools": "Write: <tool_use_error>File is covered by a Read deny rule in your permission settings and cannot be written.</tool_use_error>",
+    "source_chars": 220000,
+    "tool_result_chars_in_transcript": 621,
+    "source_sentences_checked": 2151,
+    "source_sentences_in_transcript": 0,
+    "note_written": false,
+    "title_ok": false,
+    "facts_ok": "0/6",
+    "sections_ok": false,
+    "contamination": "",
+    "claude_cost_usd": 0.01682123,
+    "claude_tokens_total": 277055,
+    "server_exited_after_kill": true,
+    "result": "FAIL",
+    "problems": "note write missing/wrong path/failed; title wrong; facts missing: weekly demand (units),unit cost (USD),lead time (days),service level (%),order cost (USD),safety stock (units); sections/source path missing"
+  },
+  "tool_uses": [
+    {
+      "id": "toolu_01MtXGQK5iAbWn8uvnRqy4fd",
+      "name": "mcp__ddtest__deepseek_ask",
+      "input": {
+        "files": [
+          "fixtures/p3/chapter-01.md"
+        ],
+        "task": "From this chapter, give the chapter number and title, then every line that starts with \"Key fact\". Copy each label and value exactly as written. Output a short Markdown list: first the chapter number and title, then one item per Key fact line. No other commentary."
+      },
+      "ts": "2026-12-17T04:31:18.533Z",
+      "result": "# Chapter 1: Synthetic Topic Alder\n\n- Key fact 1: weekly demand (units) is 1148.\n- Key fact 2: unit cost (USD) is 13.37.\n- Key fact 3: lead time (days) is 7.\n- Key fact 4: service level (%) is 91.3.\n- Key fact 5: order cost (USD) is 223.11.\n- Key fact 6: safety stock (units) is 341.\n\n---\n[deepseek deepseek-flash | in 37650 / out 289 tokens (reasoning 183) | finish stop]",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_01EFHWA2tiCVaQaiyGFTt2qU",
+      "name": "Grep",
+      "input": {
+        "pattern": "1148|13\\.37|223\\.11",
+        "path": "/Users/<user>/deepseek-delegate-prerelease/vault/fixtures/p3/chapter-01.md",
+        "output_mode": "content"
+      },
+      "ts": "2026-12-17T04:32:19.772Z",
+      "result": "13:Key fact 1: weekly demand (units) is 1148.\n91:Key fact 2: unit cost (USD) is 13.37.\n369:Key fact 5: order cost (USD) is 223.11.",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_01RgXoXcvizyjYzkezfwGgFs",
+      "name": "Write",
+      "input": {
+        "file_path": "/Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase3/chapter-01.md",
+        "content": "# Chapter 1: Synthetic Topic Alder\n\n## Key facts\n\n- Key fact 1 weekly demand (units): 1148\n- Key fact 2 unit cost (USD): 13.37\n- Key fact 3 lead time (days): 7\n- Key fact 4 service level (%): 91.3\n- Key fact 5 order cost (USD): 223.11\n- Key fact 6 safety stock (units): 341\n\n## Spot-check\n\n- 1148: fo"
+      },
+      "ts": "2026-12-17T04:32:23.166Z",
+      "result": "<tool_use_error>File is covered by a Read deny rule in your permission settings and cannot be written.</tool_use_error>",
+      "result_is_error": true
+    }
+  ],
+  "note": "",
+  "leaked_examples": []
+}

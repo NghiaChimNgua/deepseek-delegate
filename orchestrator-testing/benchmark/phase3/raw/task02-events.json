@@ -1,0 +1,76 @@
+{
+  "row": {
+    "task": "02",
+    "mode": "sequential",
+    "session": "dd-prerelease-13",
+    "source": "fixtures/p3/chapter-02.md",
+    "source_sha256_16": "6c290fd59dc2bb5c",
+    "deepseek_calls": 1,
+    "deepseek_args_files": "[\"fixtures/p3/chapter-02.md\"]",
+    "deepseek_task_chars": 208,
+    "deepseek_latency_s": 3.757,
+    "prompt_tokens": "37655",
+    "completion_tokens": "371",
+    "finish": "stop",
+    "deepseek_result_chars": 574,
+    "grep_calls": 1,
+    "grep_keyfact_lines": 3,
+    "write_calls": 1,
+    "other_tool_uses": "",
+    "denied_or_failed_tools": "",
+    "source_chars": 220000,
+    "tool_result_chars_in_transcript": 879,
+    "source_sentences_checked": 2138,
+    "source_sentences_in_transcript": 0,
+    "note_written": true,
+    "title_ok": true,
+    "facts_ok": "6/6",
+    "sections_ok": true,
+    "contamination": "",
+    "claude_cost_usd": 0.009387530000000002,
+    "claude_tokens_total": 280782,
+    "server_exited_after_kill": true,
+    "result": "PASS",
+    "problems": ""
+  },
+  "tool_uses": [
+    {
+      "id": "toolu_01KxJus8qxreXfD6kkGvWU2y",
+      "name": "mcp__ddtest__deepseek_ask",
+      "input": {
+        "files": [
+          "fixtures/p3/chapter-02.md"
+        ],
+        "task": "From this chapter, return as a short Markdown list: (1) the chapter number and title, (2) every line that starts with \"Key fact\". Keep each label and value exactly as written in the source, with no rewording."
+      },
+      "ts": "2026-12-17T04:35:09.461Z",
+      "result": "- **Chapter:** Chapter 2: Synthetic Topic Birch\n- **Key fact 1:** Key fact 1: weekly demand (units) is 1285.\n- **Key fact 2:** Key fact 2: unit cost (USD) is 14.74.\n- **Key fact 3:** Key fact 3: lead time (days) is 10.\n- **Key fact 4:** Key fact 4: service level (%) is 92.6.\n- **Key fact 5:** Key fact 5: order cost (USD) is 246.22.\n- **Key fact 6:** Key fact 6: safety stock (units) is 382.\n\n*(All six \"Key fact\" lines appear in chapter-02.md; no other lines begin with \"Key fact\".)*\n\n---\n[deepseek deepseek-flash | in 37655 / out 371 tokens (reasoning 202) | finish stop]",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_01GhKpfRHmtEzPWB9KjciiRu",
+      "name": "Grep",
+      "input": {
+        "pattern": "1285|14.74|246.22",
+        "path": "/Users/<user>/deepseek-delegate-prerelease/vault/fixtures/p3/chapter-02.md",
+        "output_mode": "content"
+      },
+      "ts": "2026-12-17T04:35:17.257Z",
+      "result": "21:Key fact 1: weekly demand (units) is 1285.\n85:Key fact 2: unit cost (USD) is 14.74.\n365:Key fact 5: order cost (USD) is 246.22.",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_01XzUomWvRmKje85jd9JW8kw",
+      "name": "Write",
+      "input": {
+        "file_path": "/Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase3/chapter-02.md",
+        "content": "# Chapter 2: Synthetic Topic Birch\n\n## Key facts\n- Key fact 1: weekly demand (units) is 1285.\n- Key fact 2: unit cost (USD) is 14.74.\n- Key fact 3: lead time (days) is 10.\n- Key fact 4: service level (%) is 92.6.\n- Key fact 5: order cost (USD) is 246.22.\n- Key fact 6: safety stock (units) is 382.\n\n#"
+      },
+      "ts": "2026-12-17T04:35:19.910Z",
+      "result": "File created successfully at: /Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase3/chapter-02.md (file state is current in your context \u2014 no need to Read it back)",
+      "result_is_error": false
+    }
+  ],
+  "note": "# Chapter 2: Synthetic Topic Birch\n\n## Key facts\n- Key fact 1: weekly demand (units) is 1285.\n- Key fact 2: unit cost (USD) is 14.74.\n- Key fact 3: lead time (days) is 10.\n- Key fact 4: service level (%) is 92.6.\n- Key fact 5: order cost (USD) is 246.22.\n- Key fact 6: safety stock (units) is 382.\n\n## Spot-check\n- 1285: found\n- 14.74: found\n- 246.22: found\n\n## Source\nfixtures/p3/chapter-02.md\n",
+  "leaked_examples": []
+}

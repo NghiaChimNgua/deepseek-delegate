@@ -1,0 +1,8 @@
+$ /usr/bin/python3 -B '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/stdio.py' /usr/bin/python3 '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/.deepseek-mcp/deepseek_mcp.py' '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault'
+init_ok: True {'name': 'deepseek', 'version': '1.0'}
+tools: ['deepseek_ask']
+ping: {'jsonrpc': '2.0', 'id': 3, 'result': {}}
+responses: 3
+server_exit: 0
+stderr: ''
+[exit=0 seconds=0.1]

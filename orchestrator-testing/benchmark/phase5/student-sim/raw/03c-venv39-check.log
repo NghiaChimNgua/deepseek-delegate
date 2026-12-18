@@ -1,0 +1,9 @@
+$ '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv39/bin/python' -m pip list 2>/dev/null | grep -iE '^(markitdown|pymupdf|pip|magika|onnxruntime) '; '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv39/bin/python' -c 'import pymupdf;print(pymupdf.__doc__)'; '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv39/bin/markitdown' --version
+markitdown 0.0.1a1
+pip        21.2.4
+PyMuPDF    1.26.5
+PyMuPDF 1.26.5: Python bindings for the MuPDF 1.26.10 library (rebased implementation).
+Python 3.9 running on darwin (64-bit).
+
+bash: /Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv39/bin/markitdown: No such file or directory
+[exit=127 seconds=1.6]

@@ -1,0 +1,177 @@
+{
+ "captured_at": "2026-12-17T10:59+07:00",
+ "source": "ao connector list --json (values never printed)",
+ "connectors": [
+  {
+   "key": "agent-desktop",
+   "transport": "stdio",
+   "command": "/opt/homebrew/bin/agent-desktop",
+   "args": [
+    "mcp"
+   ],
+   "projectId": null,
+   "enabled": true,
+   "status": "connected",
+   "auth": "none",
+   "envKeyCount": 0,
+   "tools": [
+    "desktop_snapshot",
+    "desktop_find",
+    "desktop_screenshot",
+    "desktop_get",
+    "desktop_is",
+    "desktop_click",
+    "desktop_double_click",
+    "desktop_triple_click",
+    "desktop_right_click",
+    "desktop_type",
+    "desktop_set_value",
+    "desktop_clear",
+    "desktop_focus",
+    "desktop_select",
+    "desktop_toggle",
+    "desktop_check",
+    "desktop_uncheck",
+    "desktop_expand",
+    "desktop_collapse",
+    "desktop_scroll",
+    "desktop_scroll_to",
+    "desktop_press",
+    "desktop_key_down",
+    "desktop_key_up",
+    "desktop_hover",
+    "desktop_drag",
+    "desktop_mouse_move",
+    "desktop_mouse_click",
+    "desktop_mouse_down",
+    "desktop_mouse_up",
+    "desktop_mouse_wheel",
+    "desktop_launch",
+    "desktop_close_app",
+    "desktop_list_windows",
+    "desktop_list_displays",
+    "desktop_list_apps",
+    "desktop_focus_window",
+    "desktop_resize_window",
+    "desktop_move_window",
+    "desktop_minimize",
+    "desktop_maximize",
+    "desktop_restore",
+    "desktop_list_surfaces",
+    "desktop_open_system_surface",
+    "desktop_list_notifications",
+    "desktop_dismiss_notification",
+    "desktop_dismiss_all_notifications",
+    "desktop_notification_action",
+    "desktop_clipboard_get",
+    "desktop_clipboard_set",
+    "desktop_clipboard_clear",
+    "desktop_wait",
+    "desktop_status",
+    "desktop_permissions",
+    "desktop_version",
+    "desktop_batch",
+    "desktop_skills_list",
+    "desktop_skills_get",
+    "desktop_skills_path",
+    "desktop_session_start",
+    "desktop_session_end",
+    "desktop_session_list",
+    "desktop_session_gc",
+    "desktop_cursor_overlay_enable",
+    "desktop_cursor_overlay_disable",
+    "desktop_trace_show",
+    "desktop_trace_export"
+   ]
+  },
+  {
+   "key": "caveman",
+   "transport": "stdio",
+   "command": "/Users/<user>/.caveman/bin/caveman-mcp",
+   "args": [],
+   "projectId": null,
+   "enabled": true,
+   "status": "connected",
+   "auth": "none",
+   "envKeyCount": 0,
+   "tools": [
+    "caveman_compress",
+    "caveman_retrieve",
+    "caveman_stats",
+    "caveman_toon_encode",
+    "caveman_toon_decode"
+   ]
+  },
+  {
+   "key": "computer-use",
+   "transport": "stdio",
+   "command": "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient",
+   "args": [
+    "mcp"
+   ],
+   "projectId": null,
+   "enabled": false,
+   "status": "unavailable",
+   "auth": "none",
+   "envKeyCount": 0,
+   "tools": []
+  },
+  {
+   "key": "deepseek",
+   "transport": "stdio",
+   "command": "/Users/<user>/.pyenv/shims/python3",
+   "args": [
+    "-B",
+    "/Users/<user>/.deepseek-school/deepseek_mcp.py"
+   ],
+   "projectId": "school",
+   "enabled": true,
+   "status": "connected",
+   "auth": "none",
+   "envKeyCount": 0,
+   "tools": [
+    "deepseek_ask"
+   ]
+  },
+  {
+   "key": "node-repl",
+   "transport": "stdio",
+   "command": "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl",
+   "args": [],
+   "projectId": null,
+   "enabled": true,
+   "status": "connected",
+   "auth": "none",
+   "envKeyCount": 13,
+   "tools": [
+    "js",
+    "js_add_node_module_dir",
+    "js_reset",
+    "turn_ended"
+   ]
+  },
+  {
+   "key": "obsidian",
+   "transport": "stdio",
+   "command": "npx",
+   "args": [
+    "-y",
+    "-p",
+    "mcp-obsidian@1.0.0",
+    "-p",
+    "zod@3",
+    "mcp-obsidian",
+    "<real-vault-path-redacted>"
+   ],
+   "projectId": null,
+   "enabled": true,
+   "status": "connected",
+   "auth": "none",
+   "envKeyCount": 0,
+   "tools": [
+    "read_notes",
+    "search_notes"
+   ]
+  }
+ ]
+}

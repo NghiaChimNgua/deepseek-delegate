@@ -1,0 +1,3 @@
+$ cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault' && export HOME='/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home' && perl -e 'alarm 60; exec @ARGV' claude mcp get deepseek
+No MCP server named "deepseek". Run `claude mcp add` to add one.
+[exit=1 seconds=0.4]

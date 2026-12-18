@@ -1,0 +1,15 @@
+$ cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/Code/deepseek-delegate' && shasum -a 256 -c '/Users/<user>/deepseek-delegate-prerelease/benchmark/phase0/repo-file-hashes.sha256'; echo 'tracked files:'; git ls-files
+.gitignore: OK
+LICENSE: OK
+README.md: OK
+SKILL.md: OK
+scripts/contact_sheet.py: OK
+scripts/deepseek_mcp.py: OK
+tracked files:
+.gitignore
+LICENSE
+README.md
+SKILL.md
+scripts/contact_sheet.py
+scripts/deepseek_mcp.py
+[exit=0 seconds=0.1]

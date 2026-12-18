@@ -1,0 +1,76 @@
+{
+  "row": {
+    "task": "10r",
+    "mode": "sequential",
+    "session": "dd-prerelease-25",
+    "source": "fixtures/p3/chapter-10.md",
+    "source_sha256_16": "d365967b9644590c",
+    "deepseek_calls": 1,
+    "deepseek_args_files": "[\"fixtures/p3/chapter-10.md\"]",
+    "deepseek_task_chars": 278,
+    "deepseek_latency_s": 2.728,
+    "prompt_tokens": "37626",
+    "completion_tokens": "242",
+    "finish": "stop",
+    "deepseek_result_chars": 374,
+    "grep_calls": 1,
+    "grep_keyfact_lines": 3,
+    "write_calls": 1,
+    "other_tool_uses": "",
+    "denied_or_failed_tools": "",
+    "source_chars": 220000,
+    "tool_result_chars_in_transcript": 681,
+    "source_sentences_checked": 2148,
+    "source_sentences_in_transcript": 0,
+    "note_written": true,
+    "title_ok": true,
+    "facts_ok": "6/6",
+    "sections_ok": true,
+    "contamination": "",
+    "claude_cost_usd": 0.009452440000000001,
+    "claude_tokens_total": 280842,
+    "server_exited_after_kill": true,
+    "result": "PASS",
+    "problems": ""
+  },
+  "tool_uses": [
+    {
+      "id": "toolu_01LfV3rwFPh7H42xSw6UKNNT",
+      "name": "mcp__ddtest__deepseek_ask",
+      "input": {
+        "files": [
+          "fixtures/p3/chapter-10.md"
+        ],
+        "task": "From this chapter, report: (1) the chapter number and title, (2) every line that starts with \"Key fact\", with label and value exactly as written. Return a short Markdown list. Format: first line \"Chapter <number>: <title>\", then one bullet per Key fact line, exactly as written."
+      },
+      "ts": "2026-12-17T06:15:20.912Z",
+      "result": "Chapter 10: Synthetic Topic Juniper\n\n- Key fact 1: weekly demand (units) is 2381.\n- Key fact 2: unit cost (USD) is 22.70.\n- Key fact 3: lead time (days) is 17.\n- Key fact 4: service level (%) is 90.0.\n- Key fact 5: order cost (USD) is 430.10.\n- Key fact 6: safety stock (units) is 710.\n\n---\n[deepseek deepseek-flash | in 37626 / out 242 tokens (reasoning 137) | finish stop]",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_018MFMo9v9oASVLkgSCpVm6u",
+      "name": "Grep",
+      "input": {
+        "pattern": "2381|22\\.70|710",
+        "path": "/Users/<user>/deepseek-delegate-prerelease/vault/fixtures/p3/chapter-10.md",
+        "output_mode": "content"
+      },
+      "ts": "2026-12-17T06:15:27.119Z",
+      "result": "25:Key fact 1: weekly demand (units) is 2381.\n111:Key fact 2: unit cost (USD) is 22.70.\n449:Key fact 6: safety stock (units) is 710.",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_01Ruwh2UCpRnQjdogyyPaoRE",
+      "name": "Write",
+      "input": {
+        "file_path": "/Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase3/chapter-10.md",
+        "content": "# Chapter 10: Synthetic Topic Juniper\n\n## Key facts\n\n- Key fact 1: weekly demand (units) is 2381.\n- Key fact 2: unit cost (USD) is 22.70.\n- Key fact 3: lead time (days) is 17.\n- Key fact 4: service level (%) is 90.0.\n- Key fact 5: order cost (USD) is 430.10.\n- Key fact 6: safety stock (units) is 710"
+      },
+      "ts": "2026-12-17T06:15:31.237Z",
+      "result": "File created successfully at: /Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase3/chapter-10.md (file state is current in your context \u2014 no need to Read it back)",
+      "result_is_error": false
+    }
+  ],
+  "note": "# Chapter 10: Synthetic Topic Juniper\n\n## Key facts\n\n- Key fact 1: weekly demand (units) is 2381.\n- Key fact 2: unit cost (USD) is 22.70.\n- Key fact 3: lead time (days) is 17.\n- Key fact 4: service level (%) is 90.0.\n- Key fact 5: order cost (USD) is 430.10.\n- Key fact 6: safety stock (units) is 710.\n\n## Spot-check\n\n- 2381: found\n- 22.70: found\n- 710: found\n\n## Source\n\nfixtures/p3/chapter-10.md\n",
+  "leaked_examples": []
+}

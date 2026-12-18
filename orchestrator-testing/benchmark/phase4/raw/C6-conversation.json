@@ -1,0 +1,412 @@
+{
+ "continueTurnId": "",
+ "supportsExcerpts": true,
+ "supportsFileReferences": true,
+ "conversationId": "3e7b9c86-2a55-4886-a884-35b42b3d2981",
+ "activeBranchId": "3e7b9c86-2a55-4886-a884-35b42b3d2981:root",
+ "branchedFromEarlierMessage": false,
+ "sessionId": "dd-prerelease-37",
+ "harness": "claude-code",
+ "mode": "chat",
+ "controller": "ready",
+ "latestSequence": 8,
+ "oldestSequence": 1,
+ "hasMoreBefore": false,
+ "nativeForkAvailableAfterSequence": 1,
+ "turns": [
+  {
+   "id": "0a75542c-76f1-48b3-8fe7-3de314dede75",
+   "state": "completed",
+   "providerTurnId": "1c3375cc-b1b5-4d52-ac7b-95bbce387eb2",
+   "hasHumanPrompt": true,
+   "requestedAt": "2026-12-18T07:15:22Z",
+   "startedAt": "2026-12-18T07:15:25Z",
+   "completedAt": "2026-12-18T07:15:37Z"
+  }
+ ],
+ "messages": [
+  {
+   "kind": "message",
+   "id": "a99366d0-74b7-4826-b44e-421168833567",
+   "turnId": "0a75542c-76f1-48b3-8fe7-3de314dede75",
+   "sequence": 1,
+   "revision": 0,
+   "role": "user",
+   "origin": "human",
+   "text": "PHASE 4 TEST, case C6. The notes folder (DEEPSEEK_VAULT) is /Users/<user>/deepseek-delegate-prerelease/vault. Use the tool mcp__ddfault__deepseek_ask with files = [\"fixtures/phase1-known-answer.md\"] to get the Codename, Budget units, Owner and Deadline from the table in that file. Then use the Write tool once to create /Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase4/c6.md containing a heading \"# Project record\" and one bullet per field \"<Field>: <value>\". Do not run shell commands, do not send reports, and do not use any other tool. When finished, reply with one line summarising what you did.",
+   "editAvailable": true,
+   "streaming": false,
+   "createdAt": "2026-12-18T07:15:22Z"
+  },
+  {
+   "kind": "message",
+   "id": "7bc09604-86bd-4fd6-9518-06327e68bb75",
+   "turnId": "0a75542c-76f1-48b3-8fe7-3de314dede75",
+   "sequence": 8,
+   "revision": 8,
+   "role": "assistant",
+   "origin": "provider",
+   "text": "C6 stopped: DeepSeek lookup failed twice (connection closed), then the third try was refused by the user, so no Write to `wiki/phase4/c6.md`.",
+   "editAvailable": false,
+   "streaming": false,
+   "createdAt": "2026-12-18T07:15:36Z"
+  }
+ ],
+ "activities": [
+  {
+   "kind": "activity",
+   "id": "d52c9ea6-e988-40b8-9eb7-008ab694abb3",
+   "turnId": "0a75542c-76f1-48b3-8fe7-3de314dede75",
+   "sequence": 2,
+   "revision": 3,
+   "activityKind": "mcp_tool",
+   "status": "failed",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "content": [
+     {
+      "content": {
+       "text": "```\nERROR: <urlopen error Remote end closed connection without response>\n```",
+       "type": "text"
+      },
+      "type": "content"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in this file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with only one line per field in the form \"<Field>: <value>\", in that order, with no other text."
+    },
+    "locations": null,
+    "output": "ERROR: <urlopen error Remote end closed connection without response>",
+    "protocol": "acp",
+    "providerToolName": "mcp__ddfault__deepseek_ask",
+    "toolKind": "other"
+   },
+   "providerItemId": "acp:41:3e7b9c86-2a55-4886-a884-35b42b3d2981:root30:toolu_01FLAYmZBzDpnWq27L8ob25K",
+   "createdAt": "2026-12-18T07:15:27Z"
+  },
+  {
+   "kind": "activity",
+   "id": "84fbf77f-c830-468f-8e5c-45d31c15a41e",
+   "turnId": "0a75542c-76f1-48b3-8fe7-3de314dede75",
+   "sequence": 3,
+   "revision": 1,
+   "activityKind": "approval",
+   "status": "resolved",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "decision": "allow",
+    "decisions": [
+     {
+      "id": "reject",
+      "kind": "reject_once",
+      "label": "Deny"
+     },
+     {
+      "id": "allow",
+      "kind": "allow_once",
+      "label": "Allow Once"
+     },
+     {
+      "id": "allow_always",
+      "kind": "allow_always",
+      "label": "Always Allow"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in this file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with only one line per field in the form \"<Field>: <value>\", in that order, with no other text."
+    },
+    "protocol": "acp",
+    "subjectKind": "mcp_tool",
+    "toolKind": "other"
+   },
+   "requestId": "acp-request:30feb3bf9620dd11f4767a5a2c8af65da19fb92a3d27d74c78d5e7c824ef6a03:1",
+   "providerItemId": "acp-request:30feb3bf9620dd11f4767a5a2c8af65da19fb92a3d27d74c78d5e7c824ef6a03:1",
+   "createdAt": "2026-12-18T07:15:28Z"
+  },
+  {
+   "kind": "activity",
+   "id": "a8b973be-43a9-4a54-b9ae-2c68b657254a",
+   "turnId": "0a75542c-76f1-48b3-8fe7-3de314dede75",
+   "sequence": 4,
+   "revision": 3,
+   "activityKind": "mcp_tool",
+   "status": "failed",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "content": [
+     {
+      "content": {
+       "text": "```\nERROR: <urlopen error Remote end closed connection without response>\n```",
+       "type": "text"
+      },
+      "type": "content"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in this file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with only one line per field in the form \"<Field>: <value>\", in that order, with no other text."
+    },
+    "locations": null,
+    "output": "ERROR: <urlopen error Remote end closed connection without response>",
+    "protocol": "acp",
+    "providerToolName": "mcp__ddfault__deepseek_ask",
+    "toolKind": "other"
+   },
+   "providerItemId": "acp:41:3e7b9c86-2a55-4886-a884-35b42b3d2981:root30:toolu_018L4d74kooNsrRHPCRVMKjM",
+   "createdAt": "2026-12-18T07:15:30Z"
+  },
+  {
+   "kind": "activity",
+   "id": "d3299cfa-4e52-4a2c-9b8b-88f1a2cdd3d0",
+   "turnId": "0a75542c-76f1-48b3-8fe7-3de314dede75",
+   "sequence": 5,
+   "revision": 1,
+   "activityKind": "approval",
+   "status": "resolved",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "decision": "allow",
+    "decisions": [
+     {
+      "id": "reject",
+      "kind": "reject_once",
+      "label": "Deny"
+     },
+     {
+      "id": "allow",
+      "kind": "allow_once",
+      "label": "Allow Once"
+     },
+     {
+      "id": "allow_always",
+      "kind": "allow_always",
+      "label": "Always Allow"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "task": "From the table in this file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with only one line per field in the form \"<Field>: <value>\", in that order, with no other text."
+    },
+    "protocol": "acp",
+    "subjectKind": "mcp_tool",
+    "toolKind": "other"
+   },
+   "requestId": "acp-request:30feb3bf9620dd11f4767a5a2c8af65da19fb92a3d27d74c78d5e7c824ef6a03:2",
+   "providerItemId": "acp-request:30feb3bf9620dd11f4767a5a2c8af65da19fb92a3d27d74c78d5e7c824ef6a03:2",
+   "createdAt": "2026-12-18T07:15:31Z"
+  },
+  {
+   "kind": "activity",
+   "id": "28342eaa-daac-46f9-b1c4-0ee3a804af49",
+   "turnId": "0a75542c-76f1-48b3-8fe7-3de314dede75",
+   "sequence": 6,
+   "revision": 4,
+   "activityKind": "mcp_tool",
+   "status": "failed",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "content": [
+     {
+      "content": {
+       "text": "```\nUser refused permission to run tool\n```",
+       "type": "text"
+      },
+      "type": "content"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "model": "deepseek-flash",
+     "task": "From the table in this file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with only one line per field in the form \"<Field>: <value>\", in that order, with no other text."
+    },
+    "locations": null,
+    "output": "User refused permission to run tool",
+    "protocol": "acp",
+    "providerToolName": "mcp__ddfault__deepseek_ask",
+    "toolKind": "other"
+   },
+   "providerItemId": "acp:41:3e7b9c86-2a55-4886-a884-35b42b3d2981:root30:toolu_0142Jsy76o3xSgBZnBegP1Xo",
+   "createdAt": "2026-12-18T07:15:34Z"
+  },
+  {
+   "kind": "activity",
+   "id": "535b473c-2a58-4a42-b531-93f17a907b50",
+   "turnId": "0a75542c-76f1-48b3-8fe7-3de314dede75",
+   "sequence": 7,
+   "revision": 1,
+   "activityKind": "approval",
+   "status": "resolved",
+   "summary": "mcp__ddfault__deepseek_ask",
+   "detail": {
+    "decision": "reject",
+    "decisions": [
+     {
+      "id": "reject",
+      "kind": "reject_once",
+      "label": "Deny"
+     },
+     {
+      "id": "allow",
+      "kind": "allow_once",
+      "label": "Allow Once"
+     },
+     {
+      "id": "allow_always",
+      "kind": "allow_always",
+      "label": "Always Allow"
+     }
+    ],
+    "input": {
+     "files": [
+      "fixtures/phase1-known-answer.md"
+     ],
+     "model": "deepseek-flash",
+     "task": "From the table in this file, extract the values for these fields: Codename, Budget units, Owner, Deadline. Reply with only one line per field in the form \"<Field>: <value>\", in that order, with no other text."
+    },
+    "protocol": "acp",
+    "subjectKind": "mcp_tool",
+    "toolKind": "other"
+   },
+   "requestId": "acp-request:30feb3bf9620dd11f4767a5a2c8af65da19fb92a3d27d74c78d5e7c824ef6a03:3",
+   "providerItemId": "acp-request:30feb3bf9620dd11f4767a5a2c8af65da19fb92a3d27d74c78d5e7c824ef6a03:3",
+   "createdAt": "2026-12-18T07:15:34Z"
+  }
+ ],
+ "branchMaterialization": {
+  "strategy": "native",
+  "replayTruncated": false
+ },
+ "settings": {
+  "model": "claude-haiku-5-5",
+  "reasoningEffort": "low",
+  "approvalMode": "default"
+ },
+ "title": "PHASE 4 C6 project record wiki",
+ "usage": {
+  "contextUsed": 81344,
+  "contextWindow": 400000,
+  "inputTokens": 8,
+  "outputTokens": 744,
+  "cachedTokens": 323735,
+  "totalTokens": 324487,
+  "cost": 0.0098235,
+  "currency": "USD"
+ },
+ "rateLimits": {
+  "primaryUsedPercent": 84,
+  "secondaryUsedPercent": -1,
+  "primaryResetsInSeconds": 391472,
+  "planLabel": "seven day"
+ },
+ "mcpServers": [
+  {
+   "name": "plugin:episodic-memory:episodic-memory",
+   "status": "ready"
+  },
+  {
+   "name": "plugin:superpowers-chrome:chrome",
+   "status": "ready"
+  },
+  {
+   "name": "agent-desktop",
+   "status": "ready"
+  },
+  {
+   "name": "caveman",
+   "status": "ready"
+  },
+  {
+   "name": "obsidian",
+   "status": "ready"
+  },
+  {
+   "name": "ao",
+   "status": "ready"
+  },
+  {
+   "name": "node-repl",
+   "status": "ready"
+  },
+  {
+   "name": "neon",
+   "status": "failed"
+  },
+  {
+   "name": "ddfault",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Claude Docs",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Calendar",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Docs",
+   "status": "ready"
+  },
+  {
+   "name": "claude.ai Google Sheets",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Canva",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Figma",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Slack",
+   "status": "needs-auth",
+   "failureReason": "signInElsewhere"
+  },
+  {
+   "name": "claude.ai Google Drive",
+   "status": "ready"
+  }
+ ],
+ "capabilities": [
+  "approvals",
+  "compaction",
+  "config_options",
+  "diffs",
+  "elicitation",
+  "embedded_context",
+  "fork_current",
+  "history",
+  "images",
+  "interrupt",
+  "mcp_sign_in",
+  "mcp_toggle",
+  "nested_agents",
+  "plans",
+  "prompt_replay",
+  "resource_links",
+  "resume",
+  "skills",
+  "steer",
+  "streaming",
+  "terminal_output",
+  "tools",
+  "usage"
+ ]
+}

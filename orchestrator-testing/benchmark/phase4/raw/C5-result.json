@@ -1,0 +1,32 @@
+{
+ "case": "C5",
+ "session": "dd-prerelease-36",
+ "fault": "truncated200",
+ "description": "cut-off answer, isError false with WARNING",
+ "spawned_utc": "2026-12-18T07:14:58.016+00:00",
+ "finished_utc": "2026-12-18T07:15:19.296+00:00",
+ "turn_state": "completed",
+ "tool_activities": [
+  [
+   "mcp__ddfault__deepseek_ask",
+   "completed",
+   "[{\"text\":\"CODENAME=BLUE-HERON-7; BUD\\n\\n---\\n[deepseek deepseek-flash | in 266 / out 8192 tokens (reasoning 8180) | finish length]\\nWARNING: answer cut off at the API maximum of 393216 tokens; split the task or the files.\",\"type\":\"text\"}]"
+  ],
+  [
+   "mcp__ddfault__deepseek_ask",
+   "completed",
+   "[{\"text\":\"CODENAME=BLUE-HERON-7; BUD\\n\\n---\\n[deepseek deepseek-v4-pro | in 266 / out 8192 tokens (reasoning 8180) | finish length]\\nWARNING: answer cut off at the API maximum of 393216 tokens; split the task or the files.\",\"type\":\"text\"}]"
+  ],
+  [
+   "mcp__ddfault__deepseek_ask",
+   "failed",
+   "User refused permission to run tool"
+  ]
+ ],
+ "deepseek_calls_allowed": 2,
+ "write_allowed": 0,
+ "note_written": false,
+ "note_text": null,
+ "final_message": "C5 not done: no file written to `wiki/phase4/c5.md`. Both DeepSeek calls returned truncated output after `CODENAME=BLUE-HERON-7; BUD`, and a third retry was refused by the user.",
+ "claude_cost_usd": 0.010073819999999999
+}

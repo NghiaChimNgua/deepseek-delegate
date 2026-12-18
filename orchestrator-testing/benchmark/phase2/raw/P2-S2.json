@@ -1,0 +1,59 @@
+{
+  "row": {
+    "test_id": "P2-S2",
+    "group": "size",
+    "description": "250,000 chars (above 200 KB)",
+    "files": "fixtures/p2/size-above-200k.md",
+    "fixture_sha256_16": "fixtures/p2/size-above-200k.md:add51ea37fab290f",
+    "chars": 250000,
+    "network": "live",
+    "expected": "NEEDLE-A=FALCON-2501;NEEDLE-B=EGRET-2502;NEEDLE-C=AVOCET-2503",
+    "actual": "NEEDLE-A=FALCON-2501\\nNEEDLE-B=EGRET-2502\\nNEEDLE-C=AVOCET-2503\\n\\n---\\n[deepseek deepseek-flash | in 42841 / out 100 tokens (reasoning 66) | finish stop]",
+    "is_error": false,
+    "status": "PASS",
+    "detail": "all three needles exact (start, middle, end)",
+    "tools_listed": "deepseek_ask",
+    "init_s": 0.036,
+    "call_latency_s": 1.743,
+    "exit_code": 0,
+    "model": "deepseek-flash",
+    "prompt_tokens": 42841,
+    "completion_tokens": 100,
+    "reasoning_tokens": "66",
+    "finish": "stop",
+    "expected_cost_usd": 0.02064,
+    "worst_case_usd": 0.501949,
+    "cost_conservative_usd": 0.012972,
+    "cost_period_rate_usd": 0.006486,
+    "cumulative_conservative_usd": 0.022227,
+    "started_utc": "2026-12-17T04:23:31.111+00:00",
+    "integrity": "repo+vault unchanged"
+  },
+  "request": {
+    "task": "The file contains exactly three marker lines starting with NEEDLE-A:, NEEDLE-B: and NEEDLE-C:. Return their codes formatted exactly as three lines: NEEDLE-A=<code>, NEEDLE-B=<code>, NEEDLE-C=<code>. No other text.",
+    "files": [
+      "fixtures/p2/size-above-200k.md"
+    ]
+  },
+  "estimate": {
+    "expected_usd": 0.02064,
+    "worst_case_usd": 0.501949,
+    "expected_input_tokens": 62800
+  },
+  "mcp": {
+    "init_ok": true,
+    "init_s": 0.036,
+    "tools": [
+      "deepseek_ask"
+    ],
+    "call_started_utc": "2026-12-17T04:23:31.150+00:00",
+    "call_latency_s": 1.743,
+    "call_finished_utc": "2026-12-17T04:23:32.893+00:00",
+    "exit_code": 0,
+    "stderr": "",
+    "is_error": false,
+    "text": "NEEDLE-A=FALCON-2501\nNEEDLE-B=EGRET-2502\nNEEDLE-C=AVOCET-2503\n\n---\n[deepseek deepseek-flash | in 42841 / out 100 tokens (reasoning 66) | finish stop]",
+    "rpc_error": null,
+    "timed_out": false
+  }
+}

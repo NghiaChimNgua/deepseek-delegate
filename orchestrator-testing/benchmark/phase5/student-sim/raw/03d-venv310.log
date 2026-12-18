@@ -1,0 +1,15 @@
+$ /Users/<user>/.pyenv/versions/3.10.14/bin/python3 -m venv '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310' && '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310/bin/python' -m pip install --no-cache-dir markitdown pymupdf 2>&1 | tail -8; '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310/bin/python' -m pip list 2>/dev/null | grep -iE '^(markitdown|pymupdf|magika|onnxruntime|pdfminer) '; '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310/bin/markitdown' --version
+Collecting mpmath<1.4,>=1.1.0
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 42.4 MB/s eta 0:00:00
+Installing collected packages: mpmath, flatbuffers, urllib3, typing-extensions, sympy, soupsieve, pymupdf, protobuf, packaging, numpy, idna, humanfriendly, defusedxml, click, charset-normalizer, certifi, requests, coloredlogs, beautifulsoup4, onnxruntime, markdownify, magika, markitdown
+Successfully installed beautifulsoup4-4.15.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 coloredlogs-15.0.1 defusedxml-0.7.1 flatbuffers-26.12.11 humanfriendly-10.1 idna-3.22 magika-1.0.3 markdownify-1.2.4 markitdown-0.1.10 mpmath-1.3.0 numpy-2.2.6 onnxruntime-1.23.2 packaging-26.4 protobuf-7.37.0 pymupdf-1.28.2 requests-2.34.2 soupsieve-2.10 sympy-1.14.0 typing-extensions-4.16.0 urllib3-2.8.1
+
+[notice] A new release of pip is available: 23.0.1 -> 26.3.1
+[notice] To update, run: /Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/venv310/bin/python -m pip install --upgrade pip
+magika             1.0.3
+markitdown         0.1.10
+onnxruntime        1.23.2
+pymupdf            1.28.2
+markitdown 0.1.10
+[exit=0 seconds=16.7]

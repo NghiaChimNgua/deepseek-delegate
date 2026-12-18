@@ -1,0 +1,6 @@
+2026-12-18T07:13:51Z ddfault added, ddtest disabled
+2026-12-18T07:16:05Z ddfault removed, ddtest re-enabled (test: connected, 1 tool)
+2026-12-18T07:23:41Z ddspace added (dd-helpers scope)
+2026-12-18T07:24:16Z ddspace removed
+2026-12-18T07:24:25Z neon disabled temporarily (needs_signin; blocks deepseek-harness start)
+2026-12-18T07:25:03Z neon re-enabled (dd-helpers-5 started without it)

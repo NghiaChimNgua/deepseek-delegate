@@ -1,0 +1,9 @@
+[P2-F0] PASS: API attempt blocked locally | latency 0.027 s | tokens None | cost $0 | cumulative $0.0
+[P2-F1] PASS: expected refusal | latency 0.015 s | tokens None | cost $0 | cumulative $0.0
+[P2-F2] PASS: expected refusal | latency 0.016 s | tokens None | cost $0 | cumulative $0.0
+[P2-F2b] PASS: expected refusal | latency 0.016 s | tokens None | cost $0 | cumulative $0.0
+[P2-F3] PASS: expected refusal | latency 0.016 s | tokens None | cost $0 | cumulative $0.0
+[P2-F4] PASS: expected refusal | latency 0.014 s | tokens None | cost $0 | cumulative $0.0
+[P2-F5] PASS: expected refusal | latency 0.018 s | tokens None | cost $0 | cumulative $0.0
+[P2-F6] PASS: expected refusal | latency 0.014 s | tokens None | cost $0 | cumulative $0.0
+[P2-F6b] PASS: expected refusal | latency 0.014 s | tokens None | cost $0 | cumulative $0.0

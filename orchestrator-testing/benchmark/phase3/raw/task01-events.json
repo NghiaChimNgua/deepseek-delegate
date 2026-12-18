@@ -1,0 +1,76 @@
+{
+  "row": {
+    "task": "01",
+    "mode": "sequential",
+    "session": "dd-prerelease-12",
+    "source": "fixtures/p3/chapter-01.md",
+    "source_sha256_16": "d6419b9a0a1b4dce",
+    "deepseek_calls": 1,
+    "deepseek_args_files": "[\"fixtures/p3/chapter-01.md\"]",
+    "deepseek_task_chars": 256,
+    "deepseek_latency_s": 2.567,
+    "prompt_tokens": "37649",
+    "completion_tokens": "388",
+    "finish": "stop",
+    "deepseek_result_chars": 646,
+    "grep_calls": 1,
+    "grep_keyfact_lines": 3,
+    "write_calls": 1,
+    "other_tool_uses": "",
+    "denied_or_failed_tools": "",
+    "source_chars": 220000,
+    "tool_result_chars_in_transcript": 952,
+    "source_sentences_checked": 2151,
+    "source_sentences_in_transcript": 0,
+    "note_written": true,
+    "title_ok": true,
+    "facts_ok": "6/6",
+    "sections_ok": true,
+    "contamination": "",
+    "claude_cost_usd": 0.017038260000000003,
+    "claude_tokens_total": 281610,
+    "server_exited_after_kill": true,
+    "result": "PASS",
+    "problems": ""
+  },
+  "tool_uses": [
+    {
+      "id": "toolu_01ARwnB3jvkRyDakdjqrqEQw",
+      "name": "mcp__ddtest__deepseek_ask",
+      "input": {
+        "files": [
+          "fixtures/p3/chapter-01.md"
+        ],
+        "task": "From this chapter, give the chapter number and title, then every line that starts with \"Key fact\". Copy each label and value exactly as written. Return a short Markdown list: first a line for the chapter number and title, then one bullet per Key fact line."
+      },
+      "ts": "2026-12-17T04:34:37.803Z",
+      "result": "# Chapter 1: Synthetic Topic Alder\n\n- Key fact 1: weekly demand (units) is 1148.\n- Key fact 2: unit cost (USD) is 13.37.\n- Key fact 3: lead time (days) is 7.\n- Key fact 4: service level (%) is 91.3.\n- Key fact 5: order cost (USD) is 223.11.\n- Key fact 6: safety stock (units) is 341.\n\nSources: chapter heading (top of `fixtures/p3/chapter-01.md`); Key fact 1\u20136 lines appear in that order through the body of the chapter, with Key fact 6 being the last \"Key fact\" line in the file (the text following it to the file's end contains no further Key fact lines).\n\n---\n[deepseek deepseek-flash | in 37649 / out 388 tokens (reasoning 212) | finish stop]",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_01SFxAJRiSoBrH6uvsASQHtn",
+      "name": "Grep",
+      "input": {
+        "pattern": "1148|13\\.37|341",
+        "path": "/Users/<user>/deepseek-delegate-prerelease/vault/fixtures/p3/chapter-01.md",
+        "output_mode": "content"
+      },
+      "ts": "2026-12-17T04:34:47.866Z",
+      "result": "13:Key fact 1: weekly demand (units) is 1148.\n91:Key fact 2: unit cost (USD) is 13.37.\n433:Key fact 6: safety stock (units) is 341.",
+      "result_is_error": false
+    },
+    {
+      "id": "toolu_01NKevyNjfPLPSSLfHJ8YMJs",
+      "name": "Write",
+      "input": {
+        "file_path": "/Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase3/chapter-01.md",
+        "content": "# Chapter 1: Synthetic Topic Alder\n\n## Key facts\n\n- Key fact 1: weekly demand (units) is 1148.\n- Key fact 2: unit cost (USD) is 13.37.\n- Key fact 3: lead time (days) is 7.\n- Key fact 4: service level (%) is 91.3.\n- Key fact 5: order cost (USD) is 223.11.\n- Key fact 6: safety stock (units) is 341.\n\n#"
+      },
+      "ts": "2026-12-17T04:34:52.648Z",
+      "result": "File created successfully at: /Users/<user>/deepseek-delegate-prerelease/vault/wiki/phase3/chapter-01.md (file state is current in your context \u2014 no need to Read it back)",
+      "result_is_error": false
+    }
+  ],
+  "note": "# Chapter 1: Synthetic Topic Alder\n\n## Key facts\n\n- Key fact 1: weekly demand (units) is 1148.\n- Key fact 2: unit cost (USD) is 13.37.\n- Key fact 3: lead time (days) is 7.\n- Key fact 4: service level (%) is 91.3.\n- Key fact 5: order cost (USD) is 223.11.\n- Key fact 6: safety stock (units) is 341.\n\n## Spot-check\n\n- 1148: found\n- 13.37: found\n- 341: found\n\n## Source\n\nfixtures/p3/chapter-01.md\n",
+  "leaked_examples": []
+}

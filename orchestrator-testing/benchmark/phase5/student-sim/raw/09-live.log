@@ -1,0 +1,6 @@
+$ cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault' && env -u DEEPSEEK_API_KEY DEEPSEEK_VAULT='/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/My Vault' /usr/bin/python3 -B '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/.deepseek-mcp/deepseek_mcp.py' --task 'From the table in the file, return only the Codename value and the Budget units value, formatted exactly as: CODENAME=<value>; BUDGET=<value>. No other text.' fixtures/phase1-known-answer.md
+CODENAME=BLUE-HERON-7; BUDGET=48213
+
+---
+[deepseek deepseek-flash | in 266 / out 46 tokens (reasoning 27) | finish stop]
+[exit=0 seconds=0.8]

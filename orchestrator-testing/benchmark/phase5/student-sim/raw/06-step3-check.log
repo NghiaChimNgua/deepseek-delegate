@@ -1,0 +1,4 @@
+$ security find-generic-password -s deepseek-api >/dev/null 2>&1; echo real_home=$?; HOME='/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home' security find-generic-password -s deepseek-api >/dev/null 2>&1; echo student_home=$?
+real_home=0
+student_home=44
+[exit=0 seconds=0.0]

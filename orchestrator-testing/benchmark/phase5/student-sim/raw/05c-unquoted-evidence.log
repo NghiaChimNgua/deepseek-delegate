@@ -1,0 +1,15 @@
+$ cd '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/Student Home/Code/deepseek-delegate' && git status --porcelain --ignored; find Vault; find '/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/unquoted-probe'
+?? Vault/
+Vault
+Vault/.claude
+Vault/.claude/skills
+Vault/.claude/skills/deepseek-delegate
+Vault/.claude/skills/deepseek-delegate/My
+Vault/.claude/skills/deepseek-delegate/scripts
+Vault/.claude/skills/deepseek-delegate/scripts/contact_sheet.py
+Vault/.claude/skills/deepseek-delegate/scripts/deepseek_mcp.py
+Vault/.claude/skills/deepseek-delegate/SKILL.md
+/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/unquoted-probe
+/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/unquoted-probe/My
+/Users/<user>/deepseek-delegate-prerelease/phase5/student-sim/unquoted-probe/My Vault
+[exit=0 seconds=0.0]

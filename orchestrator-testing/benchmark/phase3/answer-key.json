@@ -1,0 +1,184 @@
+{
+  "01": {
+    "file": "fixtures/p3/chapter-01.md",
+    "chapter": 1,
+    "title": "Chapter 1: Synthetic Topic Alder",
+    "facts": {
+      "weekly demand (units)": "1148",
+      "unit cost (USD)": "13.37",
+      "lead time (days)": "7",
+      "service level (%)": "91.3",
+      "order cost (USD)": "223.11",
+      "safety stock (units)": "341"
+    },
+    "note": "wiki/phase3/chapter-01.md"
+  },
+  "02": {
+    "file": "fixtures/p3/chapter-02.md",
+    "chapter": 2,
+    "title": "Chapter 2: Synthetic Topic Birch",
+    "facts": {
+      "weekly demand (units)": "1285",
+      "unit cost (USD)": "14.74",
+      "lead time (days)": "10",
+      "service level (%)": "92.6",
+      "order cost (USD)": "246.22",
+      "safety stock (units)": "382"
+    },
+    "note": "wiki/phase3/chapter-02.md"
+  },
+  "03": {
+    "file": "fixtures/p3/chapter-03.md",
+    "chapter": 3,
+    "title": "Chapter 3: Synthetic Topic Cedar",
+    "facts": {
+      "weekly demand (units)": "1422",
+      "unit cost (USD)": "15.11",
+      "lead time (days)": "13",
+      "service level (%)": "93.9",
+      "order cost (USD)": "269.33",
+      "safety stock (units)": "423"
+    },
+    "note": "wiki/phase3/chapter-03.md"
+  },
+  "04": {
+    "file": "fixtures/p3/chapter-04.md",
+    "chapter": 4,
+    "title": "Chapter 4: Synthetic Topic Dogwood",
+    "facts": {
+      "weekly demand (units)": "1559",
+      "unit cost (USD)": "16.48",
+      "lead time (days)": "16",
+      "service level (%)": "94.2",
+      "order cost (USD)": "292.44",
+      "safety stock (units)": "464"
+    },
+    "note": "wiki/phase3/chapter-04.md"
+  },
+  "05": {
+    "file": "fixtures/p3/chapter-05.md",
+    "chapter": 5,
+    "title": "Chapter 5: Synthetic Topic Elm",
+    "facts": {
+      "weekly demand (units)": "1696",
+      "unit cost (USD)": "17.85",
+      "lead time (days)": "19",
+      "service level (%)": "95.5",
+      "order cost (USD)": "315.55",
+      "safety stock (units)": "505"
+    },
+    "note": "wiki/phase3/chapter-05.md"
+  },
+  "06": {
+    "file": "fixtures/p3/chapter-06.md",
+    "chapter": 6,
+    "title": "Chapter 6: Synthetic Topic Fir",
+    "facts": {
+      "weekly demand (units)": "1833",
+      "unit cost (USD)": "18.22",
+      "lead time (days)": "5",
+      "service level (%)": "96.8",
+      "order cost (USD)": "338.66",
+      "safety stock (units)": "546"
+    },
+    "note": "wiki/phase3/chapter-06.md"
+  },
+  "07": {
+    "file": "fixtures/p3/chapter-07.md",
+    "chapter": 7,
+    "title": "Chapter 7: Synthetic Topic Ginkgo",
+    "facts": {
+      "weekly demand (units)": "1970",
+      "unit cost (USD)": "19.59",
+      "lead time (days)": "8",
+      "service level (%)": "97.1",
+      "order cost (USD)": "361.77",
+      "safety stock (units)": "587"
+    },
+    "note": "wiki/phase3/chapter-07.md"
+  },
+  "08": {
+    "file": "fixtures/p3/chapter-08.md",
+    "chapter": 8,
+    "title": "Chapter 8: Synthetic Topic Hazel",
+    "facts": {
+      "weekly demand (units)": "2107",
+      "unit cost (USD)": "20.96",
+      "lead time (days)": "11",
+      "service level (%)": "98.4",
+      "order cost (USD)": "384.88",
+      "safety stock (units)": "628"
+    },
+    "note": "wiki/phase3/chapter-08.md"
+  },
+  "09": {
+    "file": "fixtures/p3/chapter-09.md",
+    "chapter": 9,
+    "title": "Chapter 9: Synthetic Topic Ironwood",
+    "facts": {
+      "weekly demand (units)": "2244",
+      "unit cost (USD)": "21.33",
+      "lead time (days)": "14",
+      "service level (%)": "99.7",
+      "order cost (USD)": "407.99",
+      "safety stock (units)": "669"
+    },
+    "note": "wiki/phase3/chapter-09.md"
+  },
+  "10": {
+    "file": "fixtures/p3/chapter-10.md",
+    "chapter": 10,
+    "title": "Chapter 10: Synthetic Topic Juniper",
+    "facts": {
+      "weekly demand (units)": "2381",
+      "unit cost (USD)": "22.70",
+      "lead time (days)": "17",
+      "service level (%)": "90.0",
+      "order cost (USD)": "430.10",
+      "safety stock (units)": "710"
+    },
+    "note": "wiki/phase3/chapter-10.md"
+  },
+  "11": {
+    "file": "fixtures/p3/chapter-11.md",
+    "chapter": 11,
+    "title": "Chapter 11: Synthetic Topic Kauri",
+    "facts": {
+      "weekly demand (units)": "2518",
+      "unit cost (USD)": "23.07",
+      "lead time (days)": "20",
+      "service level (%)": "91.3",
+      "order cost (USD)": "453.21",
+      "safety stock (units)": "751"
+    },
+    "note": "wiki/phase3/chapter-11.md"
+  },
+  "12": {
+    "file": "fixtures/p3/chapter-12.md",
+    "chapter": 12,
+    "title": "Chapter 12: Synthetic Topic Larch",
+    "facts": {
+      "weekly demand (units)": "2655",
+      "unit cost (USD)": "24.44",
+      "lead time (days)": "6",
+      "service level (%)": "92.6",
+      "order cost (USD)": "476.32",
+      "safety stock (units)": "792"
+    },
+    "note": "wiki/phase3/chapter-12.md"
+  },
+  "13": {
+    "file": "fixtures/p3/chapter-13.md",
+    "chapter": 13,
+    "title": "Chapter 13: Synthetic Topic Maple",
+    "facts": {
+      "weekly demand (units)": "2792",
+      "unit cost (USD)": "25.81",
+      "lead time (days)": "9",
+      "service level (%)": "93.9",
+      "order cost (USD)": "499.43",
+      "safety stock (units)": "833"
+    },
+    "note": "wiki/phase3/chapter-13.md"
+  }
+}

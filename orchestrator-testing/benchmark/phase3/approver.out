@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/<user>/deepseek-delegate-prerelease/harness/p3_approver.py", line 163, in <module>
+    main()
+  File "/Users/<user>/deepseek-delegate-prerelease/harness/p3_approver.py", line 115, in main
+    task = re.search(r"task(\d+)-spawn", f).group(1)
+AttributeError: 'NoneType' object has no attribute 'group'

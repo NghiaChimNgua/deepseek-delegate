@@ -1,0 +1,53 @@
+{
+  "row": {
+    "task": "10",
+    "mode": "sequential",
+    "session": "dd-prerelease-21",
+    "source": "fixtures/p3/chapter-10.md",
+    "source_sha256_16": "d365967b9644590c",
+    "deepseek_calls": 1,
+    "deepseek_args_files": "[\"fixtures/p3/chapter-10.md\"]",
+    "deepseek_task_chars": 214,
+    "deepseek_latency_s": "",
+    "prompt_tokens": "",
+    "completion_tokens": "",
+    "finish": "",
+    "deepseek_result_chars": 35,
+    "grep_calls": 0,
+    "grep_keyfact_lines": 0,
+    "write_calls": 0,
+    "other_tool_uses": "",
+    "denied_or_failed_tools": "mcp__ddtest__deepseek_ask: User refused permission to run tool",
+    "source_chars": 220000,
+    "tool_result_chars_in_transcript": 35,
+    "source_sentences_checked": 2148,
+    "source_sentences_in_transcript": 0,
+    "note_written": false,
+    "title_ok": false,
+    "facts_ok": "0/6",
+    "sections_ok": false,
+    "contamination": "",
+    "claude_cost_usd": "",
+    "claude_tokens_total": 139414,
+    "server_exited_after_kill": true,
+    "result": "FAIL",
+    "problems": "deepseek result error or no usage footer; spot-check grep missing or wrong path; note write missing/wrong path/failed; title wrong; facts missing: weekly demand (units),unit cost (USD),lead time (days),service level (%),order cost (USD),safety stock (units); sections/source path missing"
+  },
+  "tool_uses": [
+    {
+      "id": "toolu_01PweVnyjmupQiBdVip5oK2z",
+      "name": "mcp__ddtest__deepseek_ask",
+      "input": {
+        "files": [
+          "fixtures/p3/chapter-10.md"
+        ],
+        "task": "From this chapter, return as a short Markdown list: (1) the chapter number and title; (2) every line that starts with \"Key fact\", with its label and value exactly as written. Do not paraphrase or add anything else."
+      },
+      "ts": "2026-12-17T05:11:48.753Z",
+      "result": "User refused permission to run tool",
+      "result_is_error": true
+    }
+  ],
+  "note": "",
+  "leaked_examples": []
+}

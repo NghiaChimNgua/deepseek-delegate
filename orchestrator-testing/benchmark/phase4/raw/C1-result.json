@@ -1,0 +1,22 @@
+{
+ "case": "C1",
+ "session": "dd-prerelease-32",
+ "fault": "http402",
+ "description": "billing: HTTP 402 Insufficient Balance",
+ "spawned_utc": "2026-12-18T07:13:53.944+00:00",
+ "finished_utc": "2026-12-18T07:14:03.021+00:00",
+ "turn_state": "completed",
+ "tool_activities": [
+  [
+   "mcp__ddfault__deepseek_ask",
+   "failed",
+   "ERROR: DeepSeek HTTP 402: {\"error\": {\"message\": \"Insufficient Balance\", \"type\": \"unknown_error\", \"param\": null, \"code\": \"invalid_request_error\"}}"
+  ]
+ ],
+ "deepseek_calls_allowed": 1,
+ "write_allowed": 0,
+ "note_written": false,
+ "note_text": null,
+ "final_message": "Phase 4 C1 failed: the DeepSeek call returned HTTP 402 \"Insufficient Balance\", so I got no field values and did not write `wiki/phase4/c1.md`.",
+ "claude_cost_usd": 0.017316309999999998
+}
