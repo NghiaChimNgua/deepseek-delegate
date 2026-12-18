@@ -32,11 +32,20 @@ Adapt these folder names to your own vault; the workflow only needs the four rol
 | `wiki/` | One short note per chapter, linked from `wiki/Map of Content.md` |
 | `output/<course>/` | Processed source files and deliverables |
 
+## Programs
+
+`<python>` below is the Python environment made during setup:
+
+- macOS: `~/.deepseek-mcp/venv/bin/python`
+- Windows: `~/.deepseek-mcp/venv/Scripts/python.exe`
+
+On Windows, run every command here with the Bash tool (Git Bash). It has `wc`, `grep`, `sed`, `cut` and `head`; PowerShell does not.
+
 ## Pick the job from the input
 
 | Input | Job |
 |---|---|
-| empty | Process every file in `raw/` (ignore `.DS_Store`, `~$*`) with the workflow below, one by one |
+| empty | Process every file in `raw/` (ignore `.DS_Store`, `desktop.ini`, `Thumbs.db`, `~$*`) with the workflow below, one by one |
 | a path or file name in `raw/` | Process that file with the workflow |
 | a `.md` in `.fulltext/` or a course + chapter | Find the `.md` (`ls .fulltext/<course>/`), send it with the user's task, or a summary task if none |
 | a question or task about course material | Find the matching `.md` files, send them with that task, check the answer, reply in chat. File nothing unless asked |
@@ -46,10 +55,10 @@ Adapt these folder names to your own vault; the workflow only needs the four rol
 Use the MCP tool `deepseek_ask` if it is in this session. Otherwise run the same script from Bash (identical behaviour):
 
 ```bash
-python3 -B ~/.deepseek-mcp/deepseek_mcp.py --task "<task>" [--model deepseek-v4-pro] ".fulltext/<course>/<file>.md"
+<python> -B ~/.deepseek-mcp/deepseek_mcp.py --task "<task>" [--model deepseek-v4-pro] ".fulltext/<course>/<file>.md"
 ```
 
-`deepseek-flash` by default; `deepseek-v4-pro` for dense math, research papers, or chapters over ~40 pages. Paths relative to the vault work from any folder. The Bash form needs `DEEPSEEK_VAULT` set in the shell.
+`deepseek-flash` by default; `deepseek-v4-pro` for dense math, research papers, or chapters over ~40 pages. Paths relative to the vault work from any folder. The Bash form needs `DEEPSEEK_VAULT` set in the shell: from the vault folder, put `DEEPSEEK_VAULT="$PWD"` in front of the command.
 
 - **Wait time.** A long answer takes minutes: about 7 minutes for 22,000 output tokens on `deepseek-v4-pro`. The Bash tool stops a command after 2 minutes unless told otherwise, so run the Bash form with `run_in_background: true` and wait for the notification (or set `timeout: 600000` for a short task).
 - **Several files.** Send independent files as separate calls in the same message, so they run at the same time.
@@ -58,18 +67,26 @@ python3 -B ~/.deepseek-mcp/deepseek_mcp.py --task "<task>" [--model deepseek-v4-
 
 ## Hard limits
 
-- Local only: script `~/.deepseek-mcp/deepseek_mcp.py`, key in macOS Keychain service `deepseek-api`, MCP server registered at local scope for the vault folder.
-- Never use it in cloud sessions, Remote Control sessions, artifacts, connectors or other projects. Never copy the key anywhere.
-- Never read, print or log the API key. If the user pastes a key in chat, do not use it; tell them to revoke it and save a new one in Terminal.
+**The script enforces these.** Settings cannot turn them off:
+
 - DeepSeek is text-only. The script accepts `.md`, `.txt`, `.csv`, `.tsv`, `.json`, `.tex` and `.html` inside `DEEPSEEK_VAULT` and refuses everything else, including PDFs and images.
+- It refuses a drive, the home folder, or a folder above it as the vault.
+- It sends only to the DeepSeek API and refuses redirects.
+
+**Nothing enforces these. You must follow them:**
+
+- Local only: script `~/.deepseek-mcp/deepseek_mcp.py`, key in macOS Keychain service `deepseek-api` or, on Windows, in the `DEEPSEEK_API_KEY` user variable, MCP server registered at local scope for the vault folder.
+- Never use it in cloud sessions, Remote Control sessions, artifacts, connectors or other projects. Never copy the key anywhere.
+- Never read, print or log the API key. If the user pastes a key in chat, do not use it; tell them to revoke it and save a new one themselves (README step 4).
+- When the script refuses a file, tell the user. Never get around it by changing `DEEPSEEK_VAULT` or copying the file.
 - Graded work (homework calculations, exam answers) stays with Claude. DeepSeek may only summarise the source material for it.
 
 ## Workflow for one file
 
 Follows the vault's own rules; this only changes who reads the long text.
 
-1. **Convert.** `markitdown "<file>" -o ".fulltext/<course>/<name>.md"` (reuse it if it exists and is newer). Do not read the whole .md.
-2. **Scan what DeepSeek cannot see.** For a PDF, run `python3 .claude/skills/deepseek-delegate/scripts/contact_sheet.py "<file>.pdf"`. It lists pages with garbled text (unmapped fonts), little or no text (scans, handwriting), images, or many drawings (charts, tables, typeset formulas). Then add `--render <scratchpad folder>` to get those pages as 2 × 2 contact sheets at 60 dpi, and read the sheets: one image read costs far less than four, and slide text stays legible (raise `--dpi` for small print). Write a transcription or description into the .md at the right place. When the script reports unmapped fonts across the file, the whole .md is unreliable even where it looks fine: it renders every page; type the full text from the sheets and replace the .md.
+1. **Convert.** `<python> -m markitdown "<file>" -o ".fulltext/<course>/<name>.md"` (reuse it if it exists and is newer). Do not read the whole .md.
+2. **Scan what DeepSeek cannot see.** For a PDF, run `<python> .claude/skills/deepseek-delegate/scripts/contact_sheet.py "<file>.pdf"`. It lists pages with garbled text (unmapped fonts), little or no text (scans, handwriting), images, or many drawings (charts, tables, typeset formulas). Then add `--render <scratchpad folder>` to get those pages as 2 × 2 contact sheets at 60 dpi, and read the sheets: one image read costs far less than four, and slide text stays legible (raise `--dpi` for small print). Write a transcription or description into the .md at the right place. When the script reports unmapped fonts across the file, the whole .md is unreliable even where it looks fine: it renders every page; type the full text from the sheets and replace the .md.
 3. **Delegate.** Send the .md with a precise task that asks for the final text in the note's structure, under the hard cap above, for example:
    - Lecture or chapter: "Summarise for a wiki note: chapter number and title, main sections, key definitions, every formula exactly, lists/frameworks exactly, numbers and statistics, worked examples. Cite the slide/page for every point."
    - Exam prep: "List every exam-style problem type with its method and the slide it is on."
@@ -80,7 +97,7 @@ Follows the vault's own rules; this only changes who reads the long text.
 
 ## When the tool fails
 
-- `no DeepSeek API key`: tell the user to save it in the macOS Terminal app with `security add-generic-password -a "$USER" -s deepseek-api -w` (paste twice, nothing shows), then fall back to the normal workflow.
+- `no DeepSeek API key`: tell the user to save it themselves, never in chat. macOS: in the Terminal app, `security add-generic-password -a "$USER" -s deepseek-api -w` (paste twice, nothing shows). Windows: README step 4 in PowerShell, then restart Claude Code. Then fall back to the normal workflow.
 - `DEEPSEEK_VAULT is not set`: the MCP server or shell was started without it; see the README for registration.
 - HTTP 401/402: bad key or no credit; tell the user. HTTP 400 about the model: check current names at api-docs.deepseek.com and update `MODELS` in the script.
 - HTTP 400 about `max_tokens`: the script already retries once with the range the error states. If it still fails, set `API_MAX_TOKENS` in the script to the new maximum.

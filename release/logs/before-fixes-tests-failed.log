@@ -1,0 +1,191 @@
+##### red-final.log
+test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) ...
+  test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) (encoding='cp1252') ... FAIL
+  test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) (encoding='cp1258') ... FAIL
+test_cli_error_exit_code (test_deepseek_mcp.Errors.test_cli_error_exit_code) ... ok
+test_connection_refused (test_deepseek_mcp.Errors.test_connection_refused) ... ok
+test_http_errors (test_deepseek_mcp.Errors.test_http_errors) ... ok
+test_invalid_replies (test_deepseek_mcp.Errors.test_invalid_replies) ... ok
+test_keychain_program_runs_on_macos_only (test_deepseek_mcp.Errors.test_keychain_program_runs_on_macos_only) ... ok
+test_missing_key_names_the_environment_variable (test_deepseek_mcp.Errors.test_missing_key_names_the_environment_variable) ... FAIL
+test_timeout (test_deepseek_mcp.Errors.test_timeout) ... ok
+test_script_starts_as_registered (test_deepseek_mcp.Protocol.test_script_starts_as_registered) ... ok
+test_certificates_are_found_and_checked (test_deepseek_mcp.TLS.test_certificates_are_found_and_checked) ... FAIL
+test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) ...
+  test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) (encoding='cp1252') ... FAIL
+  test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) (encoding='cp1258') ... FAIL
+test_cli_survives_text_that_utf8_cannot_encode (test_deepseek_mcp.Unicode.test_cli_survives_text_that_utf8_cannot_encode) ... FAIL
+test_invalid_bytes_do_not_kill_the_server (test_deepseek_mcp.Unicode.test_invalid_bytes_do_not_kill_the_server) ... ok
+test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) ...
+  test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) (encoding='cp1252') ... FAIL
+  test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) (encoding='cp1258') ... FAIL
+test_messages_end_with_lf_only (test_deepseek_mcp.Unicode.test_messages_end_with_lf_only) ... ok
+test_files_outside_the_vault_are_refused_before_any_request (test_deepseek_mcp.Vault.test_files_outside_the_vault_are_refused_before_any_request) ... ok
+test_no_vault_refuses_files (test_deepseek_mcp.Vault.test_no_vault_refuses_files) ... ok
+test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault.test_relative_nested_and_absolute_paths) ... ok
+
+======================================================================
+FAIL: test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) (encoding='cp1252')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/old/tests/test_contact_sheet.py", line 33, in test_render_to_non_ascii_folder_on_any_code_page
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : n
+    print(name)
+    ~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/encodings/cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ec5' in position 65: character maps to <undefined>
+
+
+======================================================================
+FAIL: test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) (encoding='cp1258')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/old/tests/test_contact_sheet.py", line 33, in test_render_to_non_ascii_folder_on_any_code_page
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : n
+    print(name)
+    ~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/encodings/cp1258.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ec5' in position 65: character maps to <undefined>
+
+
+======================================================================
+FAIL: test_missing_key_names_the_environment_variable (test_deepseek_mcp.Errors.test_missing_key_names_the_environment_variable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/old/tests/test_deepseek_mcp.py", line 175, in test_missing_key_names_the_environment_variable
+    self.assertIn("DEEPSEEK_API_KEY", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEEPSEEK_API_KEY' not found in 'ERROR: no DeepSeek API key. Add it with: security add-generic-password -a "$USER" -s deepseek-api -w'
+
+======================================================================
+FAIL: test_certificates_are_found_and_checked (test_deepseek_mcp.TLS.test_certificates_are_found_and_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/old/tests/test_deepseek_mcp.py", line 219, in test_certificates_are_found_and_checked
+    self.assertEqual(p.stdout.split(), ["True"] * 3, p.stderr[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['True', 'True', 'True']
+
+Second list contains 3 additional elements.
+First extra element 0:
+'True'
+
+- []
++ ['True', 'True', 'True'] : Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import runpy, ssl, sys; c = runpy.run_path(sys.argv[1])['tls_context']();print(c.cert_store_stats()['x509_ca'] > 0, c.verify_mode == ssl.CERT_REQUIRED, c.check_hostname)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'tls_context'
+
+
+======================================================================
+FAIL: test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) (encoding='cp1252')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/old/tests/test_deepseek_mcp.py", line 130, in test_cli_prints_the_paid_answer_on_any_code_page
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : li
+    print(text)
+    ~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/encodings/cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ea5' in position 8: character maps to <undefined>
+
+
+======================================================================
+FAIL: test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) (encoding='cp1258')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/old/tests/test_deepseek_mcp.py", line 130, in test_cli_prints_the_paid_answer_on_any_code_page
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : li
+    print(text)
+    ~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/encodings/cp1258.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ea5' in position 8: character maps to <undefined>
+
+
+======================================================================
+FAIL: test_cli_survives_text_that_utf8_cannot_encode (test_deepseek_mcp.Unicode.test_cli_survives_text_that_utf8_cannot_encode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/old/tests/test_deepseek_mcp.py", line 136, in test_cli_survives_text_that_utf8_cannot_encode
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 12, in <module>
+    m.cli(sys.argv[4:]) if len(sys.argv) > 4 else m.main()
+    ~~~~~^^^^^^^^^^^^^^
+  File "<work>/old/scripts/deepseek_mcp.py", line 222, in cli
+    print(text)
+    ~~~~~^^^^^^
+UnicodeEncodeError: 'utf-8' codec can't encode character '\ud83d' in position 7: surrogates not allowed
+
+
+======================================================================
+FAIL: test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) (encoding='cp1252')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/old/tests/test_deepseek_mcp.py", line 119, in test_mcp_task_file_and_answer_survive_any_code_page
+    result, _ = self.call({"task": TEXT, "files": [self.note]}, encoding=enc)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/old/tests/test_deepseek_mcp.py", line 105, in call
+    self.assertEqual([r["id"] for r in replies], [1, 2], f"server died: {p.stderr.decode(errors='replace')[-400:]}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [1, 2]
+
+Second list contains 2 additional elements.
+First extra element 0:
+1
+
+- []
++ [1, 2] : server died: e in sys.stdin:
+                ^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/encodings/cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x90 in position 125: character maps to <undefined>
+
+
+======================================================================
+FAIL: test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) (encoding='cp1258')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/old/tests/test_deepseek_mcp.py", line 119, in test_mcp_task_file_and_answer_survive_any_code_page
+    result, _ = self.call({"task": TEXT, "files": [self.note]}, encoding=enc)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/old/tests/test_deepseek_mcp.py", line 105, in call
+    self.assertEqual([r["id"] for r in replies], [1, 2], f"server died: {p.stderr.decode(errors='replace')[-400:]}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [1, 2]
+
+Second list contains 2 additional elements.
+First extra element 0:
+1
+
+- []
++ [1, 2] : server died: e in sys.stdin:
+                ^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/encodings/cp1258.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x90 in position 125: character maps to <undefined>
+
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.859s
+
+FAILED (failures=9)

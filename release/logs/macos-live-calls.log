@@ -1,0 +1,14 @@
+##### ddrel-live-pro.log
+--- deepseek-v4-pro, file with non-ASCII path
+Mã số: XANH-482. Ngân sách: 1.250 triệu đồng.
+
+---
+[deepseek deepseek-v4-pro | in 249 / out 225 tokens (reasoning 201) | finish stop]
+exit 0
+##### ddrel-live-err.log
+--- invalid key
+ERROR: DeepSeek HTTP 401: {"error":{"message":"Authentication Fails, Your api key: ****-key is invalid (request_id: <id>)","type":"authentication_error","param":null,"code":"authentication_error"}}
+exit 1
+--- file outside the vault
+ERROR: ../transcript.jsonl: outside DEEPSEEK_VAULT, refused
+exit 1

@@ -5,7 +5,7 @@ No third-party packages. Speaks MCP over stdio (newline-delimited JSON-RPC).
 
 API key lookup order:
   1. DEEPSEEK_API_KEY environment variable
-  2. macOS Keychain item with service name "deepseek-api"
+  2. macOS only: Keychain item with service name "deepseek-api"
      (add it with:  security add-generic-password -a "$USER" -s deepseek-api -w)
 
 Files are read here, inside this script, so their full text never enters Claude's context.
@@ -15,6 +15,7 @@ Keep this script outside any cloud-synced folder, so it stays local to your mach
 import json
 import os
 import re
+import ssl
 import subprocess
 import sys
 import urllib.error
@@ -75,6 +76,8 @@ def get_key():
     key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if key:
         return key
+    if sys.platform != "darwin":
+        return ""  # no Keychain; on Windows a bare "security" could run a file from the current folder
     try:
         out = subprocess.run(
             ["security", "find-generic-password", "-s", "deepseek-api", "-w"],
@@ -88,6 +91,9 @@ def get_key():
 def load_file(p):
     if VAULT is None:
         raise ValueError("DEEPSEEK_VAULT is not set; point it at your notes folder")
+    home = Path.home().resolve()
+    if VAULT == VAULT.parent or any(VAULT.samefile(p) for p in (home, *home.parents)):  # samefile: ignores letter case
+        raise ValueError("DEEPSEEK_VAULT is a drive, your home folder or above it; point it at one project folder")
     path = Path(p).expanduser()
     if not path.is_absolute():
         path = VAULT / path
@@ -105,7 +111,10 @@ def load_file(p):
 def ask(args):
     key = get_key()
     if not key:
-        return "ERROR: no DeepSeek API key. Add it with: security add-generic-password -a \"$USER\" -s deepseek-api -w", True
+        if sys.platform == "darwin":
+            return ("ERROR: no DeepSeek API key. Add it with: security add-generic-password -a \"$USER\" -s deepseek-api -w"
+                    " (or set DEEPSEEK_API_KEY and restart Claude Code)"), True
+        return "ERROR: no DeepSeek API key. Set the DEEPSEEK_API_KEY environment variable, then restart Claude Code.", True
     task = (args.get("task") or "").strip()
     if not task:
         return "ERROR: no task given; say what DeepSeek should do with the files.", True
@@ -152,12 +161,27 @@ def ask(args):
     return answer + footer, False
 
 
+def tls_context():
+    ctx = ssl.create_default_context()
+    if sys.platform == "darwin" and not ctx.cert_store_stats()["x509_ca"]:
+        # Python from python.org has no CA list until "Install Certificates.command" is run. Use the macOS one.
+        ctx.load_verify_locations("/etc/ssl/cert.pem")
+    return ctx
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect would send the API key to another address."""
+    def redirect_request(self, *args):
+        return None
+
+
 def post(key, payload):
     req = urllib.request.Request(
         API_URL, data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
     )
-    with urllib.request.urlopen(req, timeout=API_TIMEOUT_S) as r:
+    opener = urllib.request.build_opener(NoRedirect, urllib.request.HTTPSHandler(context=tls_context()))
+    with opener.open(req, timeout=API_TIMEOUT_S) as r:
         return json.load(r)
 
 
@@ -172,13 +196,15 @@ def reply(id_, result=None, error=None):
 
 
 def main():
-    for line in sys.stdin:
+    sys.stdout.reconfigure(newline="\n")  # Windows would write CRLF
+    # Read bytes: before Python 3.15, Windows decodes text-mode pipes with the ANSI code page, not UTF-8.
+    for line in sys.stdin.buffer:
         line = line.strip()
         if not line:
             continue
         try:
             msg = json.loads(line)
-        except json.JSONDecodeError:
+        except ValueError:  # not JSON, or not UTF-8
             continue
         method, id_ = msg.get("method"), msg.get("id")
         if id_ is None:
@@ -215,6 +241,8 @@ def cli(argv):
     ap.add_argument("--model", choices=MODELS)
     ap.add_argument("files", nargs="*")
     a = ap.parse_args(argv)
+    # The answer is already paid for: never lose it to a Windows code page or an unpaired surrogate.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try:
         text, is_err = ask({"task": a.task, "files": a.files, "model": a.model})
     except Exception as e:
