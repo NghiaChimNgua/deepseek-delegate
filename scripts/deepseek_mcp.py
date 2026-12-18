@@ -172,13 +172,15 @@ def reply(id_, result=None, error=None):
 
 
 def main():
-    for line in sys.stdin:
+    sys.stdout.reconfigure(newline="\n")  # Windows would write CRLF
+    # Read bytes: before Python 3.15, Windows decodes text-mode pipes with the ANSI code page, not UTF-8.
+    for line in sys.stdin.buffer:
         line = line.strip()
         if not line:
             continue
         try:
             msg = json.loads(line)
-        except json.JSONDecodeError:
+        except ValueError:  # not JSON, or not UTF-8
             continue
         method, id_ = msg.get("method"), msg.get("id")
         if id_ is None:
@@ -215,6 +217,8 @@ def cli(argv):
     ap.add_argument("--model", choices=MODELS)
     ap.add_argument("files", nargs="*")
     a = ap.parse_args(argv)
+    # The answer is already paid for: never lose it to a Windows code page or an unpaired surrogate.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try:
         text, is_err = ask({"task": a.task, "files": a.files, "model": a.model})
     except Exception as e:

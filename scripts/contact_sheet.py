@@ -58,6 +58,7 @@ def main():
     ap.add_argument("--all", action="store_true", help="render every page, not only flagged ones")
     ap.add_argument("--dpi", type=int, default=60, help="sheet resolution (default 60; raise for small print)")
     a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # paths may not fit a Windows code page
 
     doc = pymupdf.open(a.pdf)
     flagged = []
