@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 (not released — documented 18 December 2026)
+## 0.1.0 — 19 December 2026
 
-First versioned release candidate (not yet publicly released). Intended for macOS, with Windows listed as **Preview** (automated CI passes on hosted Windows 11 ARM64 and Windows Server 2025 x64; physical Windows 11 x64 testing and real Claude → MCP → DeepSeek → Claude end-to-end delegation on Windows remain unverified). Agent Orchestra integration is **unsupported** in v0.1.0.
+First versioned release. Official target: **macOS** (Apple Silicon fully tested including real-model end-to-end delegation; Intel verified on native CI with regression tests, setup walkthrough, and scripted Claude Code MCP calls — independent full real-model end-to-end delegation not established). **Windows** is listed as **Preview** (automated CI passes on hosted Windows 11 ARM64 and Windows Server 2025 x64; physical Windows 11 x64 testing and real Claude → MCP → DeepSeek → Claude end-to-end delegation on Windows remain unverified). **Agent Orchestra** integration is **unsupported** in v0.1.0.
 
 ### Fixed
 
@@ -17,7 +17,7 @@ First versioned release candidate (not yet publicly released). Intended for macO
 
 ### Changed
 
-- Setup uses one Python 3.13 environment and `requirements.txt`, with PDF support included (ISS-03, ISS-05).
+- Setup uses a single Python environment and `requirements.txt`, with PDF support included (README commands use Python 3.13; CI tests Python 3.11 and 3.13; ISS-03, ISS-05).
 - The README quotes vault paths and has download, check, settings, removal and troubleshooting steps (ISS-08, ISS-09, ISS-10).
 - The skill runs its programs from that environment, so they no longer need to be on `PATH`.
 
