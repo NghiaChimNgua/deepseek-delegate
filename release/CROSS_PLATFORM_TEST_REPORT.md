@@ -15,7 +15,7 @@
 | PDF | PASS | PASS |
 | End-to-end delegation | PASS | **OPEN.** Passes with a scripted model and a false key. No real DeepSeek answer or Claude model yet |
 | Documentation verified | PASS, except `git clone` and the Keychain prompt | PASS, except `git clone` and the last step with a real key |
-| Security review | No unresolved critical issue. ISS-11 needs a decision | Same. Junctions out of the vault are refused |
+| Security review | No unresolved critical issue. | Same. Junctions out of the vault are refused. **The newest script checks have not run on Windows yet** ([CI history](CI_HISTORY.md)) |
 
 Windows means Windows 11 ARM64 and Windows Server 2025 x64. macOS means Apple Silicon and Intel.
 
@@ -31,7 +31,7 @@ Details: [MACOS_REGRESSION.md](MACOS_REGRESSION.md), [WINDOWS_VALIDATION.md](WIN
 | ISS-05 PDF support | `markitdown[pdf]` in `requirements.txt` | README walkthrough converts a PDF | Fixed on both |
 | ISS-06 key message | Names `DEEPSEEK_API_KEY`; Keychain on macOS only | `Errors` tests | Fixed on both |
 | ISS-08 spaces in paths | Quoted paths | README walkthrough uses spaces, Vietnamese and Japanese | Fixed on both |
-| ISS-11 connector policy | [Proposal](ISS-11-POLICY-PROPOSAL.md) | - | **Open.** Approved in principle; the diff needs approval |
+| ISS-11 connector policy | [Proposal](ISS-11-POLICY-PROPOSAL.md) | - | Script checks applied. Connector ban kept; Agent Orchestra not supported |
 | ISS-15 Windows setup | PowerShell steps, Git Bash commands in the skill | README walkthrough on Windows | Fixed |
 | ISS-16 contact sheet path | UTF-8 output | `test_contact_sheet.py` | Fixed on both |
 | ISS-18 command line and file names | UTF-8 output; see ISS-01 | `Unicode` tests | Fixed on both |
@@ -45,7 +45,7 @@ ISS-09 and ISS-10 are also fixed in the README. ISS-04, 07, 12, 13, 14 and 17 ar
 
 ## Proof that the tests detect the bugs
 
-On the scripts from `f60b6a4`, 17 checks fail on Windows and 9 or 10 on macOS ([log](logs/before-fixes-tests-failed.log); the Windows logs are in [WINDOWS_VALIDATION.md](WINDOWS_VALIDATION.md)). On this branch, all 18 tests pass on every system.
+On the scripts from `f60b6a4`, 17 checks fail on Windows and 9 or 10 on macOS before ISS-11 ([log](logs/before-fixes-tests-failed.log); the Windows logs are in [WINDOWS_VALIDATION.md](WINDOWS_VALIDATION.md)), plus 7 ISS-11 subtests fail on both `f60b6a4` and `69139fd` scripts (14 subtest failures in `test_deepseek_mcp.py` on `f60b6a4`). On commit `69139fd`, all 18 tests pass on every system. On the ISS-11 commits, all 21 tests pass on macOS (Python 3.9, 3.10 and 3.13, plus 20 server tests under Rosetta Intel Python 3.13) and the README walkthrough passes 10 of 10; native Windows and Intel Mac CI have not run yet.
 
 ## Package availability
 

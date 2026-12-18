@@ -9,7 +9,7 @@
 
 ## Agent Orchestra
 
-`SKILL.md` forbids connectors, and Agent Orchestra registers MCP servers as connectors. Using the skill there is not supported until [ISS-11](ISS-11-POLICY-PROPOSAL.md) is decided.
+Not supported. `SKILL.md` forbids connectors, and Agent Orchestra uses connectors. The tool works there technically, but every agent of the project gets it, and a session in bypass mode does not ask before a call. See [ISS-11](ISS-11-POLICY-PROPOSAL.md).
 
 ## Behaviour
 

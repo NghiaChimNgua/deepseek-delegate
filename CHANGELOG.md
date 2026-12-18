@@ -28,4 +28,7 @@ First versioned release.
 
 ### Security
 
+- A drive, the home folder, or a folder above it is refused as the vault. **If `DEEPSEEK_VAULT` points at your home folder, choose a smaller folder.**
+- HTTP redirects are refused. Python would have sent the API key to the new address.
+- `SECURITY.md` and `SKILL.md` separate what the script enforces from settings and rules.
 - The macOS `security` program is no longer started on other systems. On Windows, a file named `security.exe` in the current folder could have run.

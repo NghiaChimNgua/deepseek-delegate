@@ -18,7 +18,8 @@
 
 ## Needed for any release
 
-- [ ] Decide the [ISS-11 diff](ISS-11-POLICY-PROPOSAL.md), or keep Agent Orchestra listed as unsupported
+- [ ] Native CI on the commit with the ISS-11 script checks (needs a push)
+- [ ] Confirm that Agent Orchestra stays unsupported in v0.1.0 ([ISS-11](ISS-11-POLICY-PROPOSAL.md))
 - [ ] Set the release date in `CHANGELOG.md`
 - [ ] Authorise merge, tag and publication
 - [ ] After the merge: run README steps 1 and 4 once by hand on macOS
