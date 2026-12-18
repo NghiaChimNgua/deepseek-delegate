@@ -2,8 +2,7 @@
 
 ## Platforms
 
-- **Windows is not tested on a real computer.** See [WINDOWS_VALIDATION.md](WINDOWS_VALIDATION.md).
-- **Intel Macs** were tested only with Intel Python under Rosetta.
+- **Windows:** a full delegation with a real Claude model has not been tested. Windows 10 and Windows 11 on x64 have not been tested. See [WINDOWS_VALIDATION.md](WINDOWS_VALIDATION.md).
 - **Python:** use 3.11, 3.12 or 3.13. Other versions lack packages on at least one system.
 - **Windows paths of about 260 characters or more** may be refused as "outside DEEPSEEK_VAULT". No file is sent in that case.
 - **Windows PowerShell 5.1** can show wrong accents when you save command-line output to a variable or file. Claude Code is not affected.

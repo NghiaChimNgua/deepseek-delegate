@@ -1,27 +1,83 @@
 diff --git a/README.md b/README.md
-index 5668fc0..d066913 100644
+index 5668fc0..1b003b9 100644
 --- a/README.md
 +++ b/README.md
-@@ -131,6 +131,17 @@ Use PowerShell, not Command Prompt. [WINDOWS_SETUP.md](WINDOWS_SETUP.md) explain
+@@ -131,6 +131,34 @@ Use PowerShell, not Command Prompt. [WINDOWS_SETUP.md](WINDOWS_SETUP.md) explain
     & "$HOME\.deepseek-mcp\venv\Scripts\python.exe" -B "$HOME\.deepseek-mcp\deepseek_mcp.py" --task "Reply with exactly: OK"
     ```
  
 +## Agent Orchestra (macOS)
 +
-+Do steps 1 to 4, then register one connector for the one project that works on this vault, not for all projects:
++Only a local connector that belongs to one project is allowed. [SECURITY.md](SECURITY.md#agent-orchestra) explains the limits.
 +
-+```bash
-+ao connector add deepseek -p <project-id> --env DEEPSEEK_VAULT="/path/to/My Vault" -- "$HOME/.deepseek-mcp/venv/bin/python" -B "$HOME/.deepseek-mcp/deepseek_mcp.py"
-+ao connector test deepseek
-+```
++1. Do steps 1 to 4 of the macOS setup. The vault must be the folder of the Agent Orchestra project.
++2. Register the connector for that project only. Do not add the API key:
 +
-+Do not pass the API key with `--env`. Remove or disable connectors that this project does not need.
++   ```bash
++   ao connector add deepseek -p <project-id> --env DEEPSEEK_VAULT="/path/to/My Vault" -- "$HOME/.deepseek-mcp/venv/bin/python" -B "$HOME/.deepseek-mcp/deepseek_mcp.py"
++   ```
++
++3. Save this as `.claude/settings.json` in the project folder. Replace `/Users/you` with your home folder. It allows this one server command and asks you before every call:
++
++   ```json
++   {
++     "allowedMcpServers": [
++       { "serverCommand": ["/Users/you/.deepseek-mcp/venv/bin/python", "-B", "/Users/you/.deepseek-mcp/deepseek_mcp.py"] }
++     ],
++     "permissions": {
++       "ask": ["mcp__deepseek__deepseek_ask"]
++     }
++   }
++   ```
++
++4. Run `ao connector test deepseek`. It must show one tool.
++
++The script always reads files from the project folder. A file that exists only in an agent's worktree is not found.
 +
  ## Settings
  
  | Variable | Meaning |
+diff --git a/SECURITY.md b/SECURITY.md
+index 70ea3a2..05d56d5 100644
+--- a/SECURITY.md
++++ b/SECURITY.md
+@@ -8,7 +8,8 @@ The text of the files you delegate, their paths relative to the vault, and your
+ 
+ - Only files inside `DEEPSEEK_VAULT` can be sent. The script resolves `..` and links first, and refuses everything outside before any request. Without `DEEPSEEK_VAULT` it refuses every file.
+ - Only `.md`, `.txt`, `.csv`, `.tsv`, `.json`, `.tex` and `.html` files can be sent.
+-- The API address is fixed in the script.
++- The API address is fixed in the script, and redirects are refused, so the key and the files cannot go to another address.
++- A drive, your home folder, or a folder above it is refused as the vault.
+ - Any file of these types in the vault can be sent, including notes with private data. Point `DEEPSEEK_VAULT` at the smallest useful folder.
+ - The text of a file can contain instructions aimed at an AI. DeepSeek's answer goes back to Claude, so treat the answer as untrusted text and review it.
+ 
+@@ -35,6 +36,24 @@ security delete-generic-password -s deepseek-api
+ 
+ If a key was exposed, revoke it first at [platform.deepseek.com](https://platform.deepseek.com).
+ 
++## Agent Orchestra
++
++| Limit | How | Enforced by |
++|---|---|---|
++| One approved connector | `allowedMcpServers` lists the exact command | Claude Code, for agents that run in it |
++| One project | `ao connector add ... -p <project-id>` | Agent Orchestra |
++| Files of that project only | `DEEPSEEK_VAULT` is the project folder; links and `..` are resolved first | The script |
++| Least privilege | One tool, read-only, text files only, a question before each call | The script; Claude Code for the question |
++| Network | Only `https://api.deepseek.com`, without redirects | The script, not the operating system |
++| Key | Read from the Keychain, never in connector settings | You |
++
++What this does not stop:
++
++- The script runs as your user. The limits are in its code, not in an operating-system sandbox. Protect `~/.deepseek-mcp` like any program.
++- `allowedMcpServers` entries from your user settings and the project settings add up. Only managed settings can make the list final.
++- Other agents in Agent Orchestra do not read `.claude/settings.json`. Use this connector only in projects whose agents run in Claude Code.
++- Connectors for all projects stay visible to this project until you limit them to their own projects.
++
+ ## Report a problem
+ 
+ Use "Report a vulnerability" on the repository's Security tab if it is available. Otherwise open an issue that asks for a private contact, without details. Never include a key.
 diff --git a/SKILL.md b/SKILL.md
-index 3d06411..f3d35e6 100644
+index 3d06411..563b065 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -67,8 +67,8 @@ Use the MCP tool `deepseek_ask` if it is in this session. Otherwise run the same
@@ -30,8 +86,129 @@ index 3d06411..f3d35e6 100644
  
 -- Local only: script `~/.deepseek-mcp/deepseek_mcp.py`, key in macOS Keychain service `deepseek-api`, MCP server registered at local scope for the vault folder.
 -- Never use it in cloud sessions, Remote Control sessions, artifacts, connectors or other projects. Never copy the key anywhere.
-+- Local only: script `~/.deepseek-mcp/deepseek_mcp.py`, key in macOS Keychain service `deepseek-api` or, on Windows, in the `DEEPSEEK_API_KEY` user variable. The MCP server is registered for one vault only: in Claude Code at local scope, or in Agent Orchestra as a local stdio connector that belongs to one project.
-+- Never use it in cloud sessions, Remote Control sessions, artifacts, remote or web connectors, connectors shared by several projects, or other projects. Never copy the key anywhere, and never put it in a connector's settings.
++- Local only: script `~/.deepseek-mcp/deepseek_mcp.py`, key in macOS Keychain service `deepseek-api` or, on Windows, in the `DEEPSEEK_API_KEY` user variable. The MCP server is registered for one vault only: in Claude Code at local scope, or in Agent Orchestra as a local connector of one project, set up as in the README.
++- Never use it in cloud sessions, Remote Control sessions, artifacts, remote or web connectors, connectors shared by several projects, or other projects. Never copy the key anywhere, and never put it in connector settings.
  - Never read, print or log the API key. If the user pastes a key in chat, do not use it; tell them to revoke it and save a new one in Terminal.
  - DeepSeek is text-only. The script accepts `.md`, `.txt`, `.csv`, `.tsv`, `.json`, `.tex` and `.html` inside `DEEPSEEK_VAULT` and refuses everything else, including PDFs and images.
  - Graded work (homework calculations, exam answers) stays with Claude. DeepSeek may only summarise the source material for it.
+diff --git a/scripts/deepseek_mcp.py b/scripts/deepseek_mcp.py
+index 6472a27..b312f20 100644
+--- a/scripts/deepseek_mcp.py
++++ b/scripts/deepseek_mcp.py
+@@ -91,6 +91,9 @@ def get_key():
+ def load_file(p):
+     if VAULT is None:
+         raise ValueError("DEEPSEEK_VAULT is not set; point it at your notes folder")
++    home = Path.home().resolve()
++    if VAULT == VAULT.parent or VAULT in (home, *home.parents):
++        raise ValueError("DEEPSEEK_VAULT is a drive, your home folder or above it; point it at one project folder")
+     path = Path(p).expanduser()
+     if not path.is_absolute():
+         path = VAULT / path
+@@ -166,12 +169,19 @@ def tls_context():
+     return ctx
+ 
+ 
++class NoRedirect(urllib.request.HTTPRedirectHandler):
++    """A redirect would send the API key to another address."""
++    def redirect_request(self, *args):
++        return None
++
++
+ def post(key, payload):
+     req = urllib.request.Request(
+         API_URL, data=json.dumps(payload).encode(),
+         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+     )
+-    with urllib.request.urlopen(req, timeout=API_TIMEOUT_S, context=tls_context()) as r:
++    opener = urllib.request.build_opener(NoRedirect, urllib.request.HTTPSHandler(context=tls_context()))
++    with opener.open(req, timeout=API_TIMEOUT_S) as r:
+         return json.load(r)
+ 
+ 
+diff --git a/tests/test_deepseek_mcp.py b/tests/test_deepseek_mcp.py
+index 5c5c4bb..ada5aac 100644
+--- a/tests/test_deepseek_mcp.py
++++ b/tests/test_deepseek_mcp.py
+@@ -43,6 +43,11 @@ class MockAPI(BaseHTTPRequestHandler):
+         srv = self.server
+         srv.requests.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+         time.sleep(srv.delay)
++        if srv.redirect:
++            self.send_response(srv.redirect)
++            self.send_header("Location", f"http://127.0.0.1:{srv.server_port}/other-host")
++            self.end_headers()
++            return
+         body = srv.body if srv.body is not None else json.dumps({
+             "choices": [{"message": {"content": srv.answer}, "finish_reason": "stop"}],
+             "usage": {"prompt_tokens": 1, "completion_tokens": 1},
+@@ -55,6 +60,11 @@ class MockAPI(BaseHTTPRequestHandler):
+         except OSError:
+             pass  # the client gave up first (timeout test)
+ 
++    def do_GET(self):  # reached only if the client follows a redirect
++        self.server.requests.append({"followed": self.path})
++        self.send_response(200)
++        self.end_headers()
++
+     def log_message(self, *a):
+         pass
+ 
+@@ -73,7 +83,7 @@ class Base(unittest.TestCase):
+         self.api = ThreadingHTTPServer(("127.0.0.1", 0), MockAPI)
+         self.api.daemon_threads = True
+         self.api.requests, self.api.answer, self.api.body = [], TEXT, None
+-        self.api.status, self.api.delay = 200, 0
++        self.api.status, self.api.delay, self.api.redirect = 200, 0, None
+         threading.Thread(target=self.api.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True).start()
+         self.addCleanup(self.api.server_close)
+         self.addCleanup(self.api.shutdown)
+@@ -86,7 +96,7 @@ class Base(unittest.TestCase):
+         if key:
+             env["DEEPSEEK_API_KEY"] = key
+         if vault:
+-            env["DEEPSEEK_VAULT"] = str(self.vault)
++            env["DEEPSEEK_VAULT"] = str(self.vault if vault is True else vault)
+         if encoding:
+             env["PYTHONIOENCODING"] = encoding
+         return subprocess.run(
+@@ -174,6 +184,39 @@ class Vault(Base):
+         self.assertIn("DEEPSEEK_VAULT is not set", self.error({"task": "x", "files": [self.note]}, vault=False))
+ 
+ 
++class ConnectorPolicy(Base):  # ISS-11, see SECURITY.md
++    def test_redirects_are_not_followed(self):
++        for code in (301, 302, 303, 307, 308):
++            with self.subTest(code=code):
++                self.api.requests.clear()
++                self.api.redirect = code
++                self.assertIn(f"DeepSeek HTTP {code}", self.error())
++                self.assertEqual(len(self.api.requests), 1)  # only the first address got the key
++
++    def test_home_folder_and_above_are_refused_as_vault(self):
++        home = Path.home().resolve()
++        for vault in (home, home.parent, Path(home.anchor)):
++            with self.subTest(vault=vault):
++                self.assertIn("one project folder", self.error({"task": "x", "files": ["a.md"]}, vault=vault))
++        self.assertEqual(self.api.requests, [])
++
++    def test_documents_keep_the_boundaries(self):
++        root = SCRIPT.parent.parent
++        skill, readme = [(root / f).read_text(encoding="utf-8") for f in ("SKILL.md", "README.md")]
++        for banned in ("cloud sessions", "Remote Control sessions", "remote or web connectors", "connectors shared by several projects"):
++            self.assertIn(banned, skill)
++        section = readme.split("## Agent Orchestra")[1].split("\n## ")[0]
++        settings = json.loads(section.split("```json\n")[1].split("```")[0])
++        tool = "mcp__deepseek__deepseek_ask"
++        self.assertEqual(settings["permissions"]["ask"], [tool])
++        self.assertNotIn(tool, settings["permissions"].get("allow", []))
++        [entry] = settings["allowedMcpServers"]
++        add = section.split("ao connector add ")[1].split("\n")[0]
++        self.assertIn(" -p ", add)
++        self.assertNotIn("DEEPSEEK_API_KEY", add)
++        self.assertEqual([x.strip('"').replace("$HOME", "/Users/you") for x in add.split(" -- ")[1].split()], entry["serverCommand"])
++
++
+ class Errors(Base):
+     def test_missing_key_names_the_environment_variable(self):  # ISS-06
+         text = self.error(key=None)

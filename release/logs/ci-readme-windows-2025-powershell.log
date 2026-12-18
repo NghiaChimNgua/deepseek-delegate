@@ -1,0 +1,357 @@
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261207.648
+Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Build Date: 2026-12-07T12:11:09Z
+Worker ID: {35b8a11b-c748-48d5-8fcd-67274cc85aa2}
+Region: westus3
+Cloud: Azure
+Microsoft Windows Server 2025
+10.0.26100
+Datacenter
+Image: windows-2025-vs2026
+Version: 20261213.340.1
+Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+Contents: read
+Metadata: read
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+Complete job name: readme (windows-2025, powershell)
+with:
+  persist-credentials: false
+  repository: NghiaChimNgua/deepseek-delegate
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+Syncing repository: NghiaChimNgua/deepseek-delegate
+Working directory is 'D:\a\deepseek-delegate\deepseek-delegate'
+git version 2.56.1.windows.2
+Temporarily overriding HOME='D:\a\_temp\32f3acbe-f761-49b1-8ac0-8369bcb0a879' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+Deleting the contents of 'D:\a\deepseek-delegate\deepseek-delegate'
+Initialized empty Git repository in D:/a/deepseek-delegate/deepseek-delegate/.git/
+From https://github.com/NghiaChimNgua/deepseek-delegate
+Switched to a new branch 'release/v0.1.0-cross-platform'
+branch 'release/v0.1.0-cross-platform' set up to track 'origin/release/v0.1.0-cross-platform'.
+6b91096a6e5a8c87ef1766ec2b8846e3434677d9
+http.https://github.com/.extraheader
+with:
+  python-version: 3.13
+  check-latest: false
+  token: ***
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+Successfully set up CPython (3.13.17)
+Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Format-List ProductName, EditionID, DisplayVersion, CurrentBuild
+"$env:PROCESSOR_ARCHITECTURE, PowerShell $($PSVersionTable.PSVersion)"
+cmd /c "ver & chcp"
+py --list
+
+
+ProductName    : Windows Server 2025 Datacenter
+EditionID      : ServerDatacenter
+DisplayVersion : 24H2
+CurrentBuild   : 26100
+
+
+
+AMD64, PowerShell 5.1.26100.34029
+
+Microsoft Windows [Version 10.0.26100.34034]
+Active code page: 65001
+ -V:3.15 *        Python 3.15 (64-bit)
+ -V:3.14          Python 3.14 (64-bit)
+ -V:3.13          Python 3.13 (64-bit)
+ -V:3.12          Python 3.12 (64-bit)
+ -V:3.11          Python 3.11 (64-bit)
+irm https://claude.ai/install.ps1 | iex
+"$HOME\.local\bin" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+Setting up Claude Code...
+
+Checking installation…
+Installing Claude Code native build latest…
+Setting up launcher and shell integration…
+√ Claude Code successfully installed!
+
+  Version: 2.1.352
+
+  Location: C:\Users\runneradmin\.local\bin\claude.exe
+
+
+  Next: Run claude to get started
+
+‼ Setup notes:
+  ● Native installation exists but C:\Users\runneradmin\.local\bin is not in your PATH. Add it by opening: System Properties → Environment Variables → Edit User PATH → New → Add the path above. Then restart your terminal.
+
+
+✅ Installation complete!
+
+claude --version
+2.1.352 (Claude Code)
+python -B tests/readme_walkthrough.py --shell powershell
+Windows-2025Server-10.0.26100-SP0 AMD64 | Python 3.13.17 | powershell
+SKIP  git clone https://github.com/NghiaChimNgua/deepseek-delegate.git
+RUN   py -3.13 -m venv "$HOME\.deepseek-mcp\venv"
+RUN   $Vault = "C:\path\to\My Vault"
+RUN   $env:DEEPSEEK_API_KEY = (Read-Host "Paste your DeepSeek API key").Trim()
+RUN   Set-Location $Vault
+RUN   claude mcp list
+RUN   $env:DEEPSEEK_VAULT = "$PWD"
+PASS  README has the expected setup steps
+--- README steps (exit 0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Successfully installed Pillow-13.0.0 beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 click-8.5.1 cryptography-51.0.1 defusedxml-0.7.1 flatbuffers-26.12.11 idna-3.22 magika-1.0.3 markdownify-1.2.4 markitdown-0.1.10 networkx-3.7 numpy-2.5.5 onnxruntime-1.32.0 packaging-26.4 pdfminer-six-20260107 pdfplumber-0.11.11 protobuf-7.37.0 psutil-7.2.2 pycparser-3.12 pymupdf-2.3 pymupdf-layout-2.3 pymupdf4llm-2.3 pypdfium2-5.15.2 pyyaml-6.0.5 requests-2.34.2 soupsieve-4.1.5 tabulate-0.10.0 typing-extensions-4.16.0 urllib3-2.8.1
+
+
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+
+[notice] To update, run: C:\Users\runneradmin\AppData\Local\Temp\tmpv3ob29vi\Nguy\u1ec5n Test\.deepseek-mcp\venv\Scripts\python.exe -m pip install --upgrade pip
+
+ typed-false-key
+
+Added stdio MCP server deepseek with command: C:\Users\runneradmin\AppData\Local\Temp\tmpv3ob29vi\Nguyễn Test\.deepseek-mcp\venv\Scripts\python.exe -B C:\Users\runneradmin\AppData\Local\Temp\tmpv3ob29vi\Nguyễn Test\.deepseek-mcp\deepseek_mcp.py to local config
+File modified: C:\Users\runneradmin\AppData\Local\Temp\tmpv3ob29vi\Nguyễn Test\.claude.json [project: C:/Users/runneradmin/AppData/Local/Temp/tmpv3ob29vi/OneDrive - Đại học 日本/My Vault]
+Checking MCP server health…
+
+deepseek: C:\Users\runneradmin\AppData\Local\Temp\tmpv3ob29vi\Nguyễn Test\.deepseek-mcp\venv\Scripts\python.exe -B C:\Users\runneradmin\AppData\Local\Temp\tmpv3ob29vi\Nguyễn Test\.deepseek-mcp\deepseek_mcp.py - √ Connected
+PASS  every README command exits 0
+PASS  claude mcp list shows deepseek connected
+--- stored key (exit 0)
+[typed-false-key]
+PASS  key step stores the typed key for the Windows user
+--- README last step (exit 1)
+ERROR: DeepSeek HTTP 401: {"error":{"message":"Authentication Fails, Your api key: ****real is invalid (request_id: <id>)","type":"authentication_error","param":null,"code":"authentication_error"}}
+PASS  DeepSeek answers and refuses a false key
+--- claude mcp get (exit 0)
+deepseek:
+  Scope: Local config (private to you in this project)
+  Status: √ Connected
+  Type: stdio
+  Command: C:\Users\runneradmin\AppData\Local\Temp\tmpv3ob29vi\Nguyễn Test\.deepseek-mcp\venv\Scripts\python.exe
+  Args: -B C:\Users\runneradmin\AppData\Local\Temp\tmpv3ob29vi\Nguyễn Test\.deepseek-mcp\deepseek_mcp.py
+  Environment:
+    DEEPSEEK_VAULT=C:\Users\runneradmin\AppData\Local\Temp\tmpv3ob29vi\OneDrive - Đại học 日本\My Vault
+
+To remove this server, run: claude mcp remove deepseek -s local
+PASS  registered vault path is exact
+PASS  skill is in the vault
+--- make PDF (exit 0)
+
+--- markitdown (exit 0)
+
+PASS  PDF converts with its non-ASCII text
+--- contact_sheet (exit 0)
+page 1: little or no text
+
+page 2: little or no text
+
+2 of 2 pages need eyes
+
+C:\Users\runneradmin\AppData\Local\Temp\tmpv3ob29vi\OneDrive - Đại học 日本\My Vault\ảnh 画像\sheet_p001-p002.png
+PASS  contact sheet renders to a non-ASCII folder
+--- Claude Code, scripted model (exit 0)
+finished
+tool results: ['ERROR: DeepSeek HTTP 401: {"error":{"message":"Authentication Fails, Your api key: ****real is invalid (request_id: <id>)","type":"authentication_error","param":null,"code":"authentication_error"}}', 'File created successfully at: C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmpv3ob29vi\\OneDrive - Đại học 日本\\My Vault\\wiki\\ghi chú 要約.md (file state is current in your context — no need to Read it back)']
+PASS  Claude Code calls DeepSeek through MCP
+PASS  Claude Code writes the result to a non-ASCII note
+--- packages (exit 0)
+Package            Version
+
+------------------ ----------
+
+beautifulsoup4     4.15.0
+
+certifi            2026.11.20
+
+cffi               2.1.1
+
+charset-normalizer 3.5.3
+
+click              8.5.1
+
+cryptography       51.0.1
+
+defusedxml         0.7.1
+
+flatbuffers        26.12.11
+
+idna               3.22
+
+magika             1.0.3
+
+markdownify        1.2.4
+
+markitdown         0.1.10
+
+networkx           3.7
+
+numpy              2.5.5
+
+onnxruntime        1.32.0
+
+packaging          26.4
+
+pdfminer.six       20260107
+
+pdfplumber         0.11.11
+
+pillow             13.0.0
+
+pip                26.2.2
+
+protobuf           7.37.0
+
+psutil             7.2.2
+
+pycparser          3.12
+
+pymupdf            2.3
+
+pymupdf_layout     2.3
+
+pymupdf4llm        2.3
+
+pypdfium2          5.15.2
+
+PyYAML             6.0.5
+
+requests           2.34.2
+
+soupsieve          4.1.5
+
+tabulate           0.10.0
+
+typing_extensions  4.16.0
+
+urllib3            2.8.1
+11 of 11 checks passed
+Post job cleanup.
+Post job cleanup.
+git version 2.56.1.windows.2
+Temporarily overriding HOME='D:\a\_temp\94de72b3-c826-4550-ab9e-456ca6419fbb' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+Cleaning up orphan processes

@@ -2,20 +2,22 @@
 
 - **Branch:** `release/v0.1.0-cross-platform`, based on `main` at `f60b6a4`
 - **Date:** 18 December 2026 (Asia/Saigon)
-- **Result:** **B. Conditionally ready.** macOS passes. Windows has not been run, so v0.1.0 must not be released as a macOS and Windows version yet.
+- **Result:** **B. Conditionally ready.** macOS passes every gate. Windows passes every gate except end-to-end delegation, which is only partly tested. Do not release v0.1.0 as a macOS and Windows version yet.
 
 ## Gates
 
 | Gate | macOS | Windows |
 |---|---|---|
-| Installation | PASS | **NOT RUN** |
-| MCP integration | PASS | **NOT RUN** |
-| Unicode | PASS | **NOT RUN** |
-| File paths | PASS | **NOT RUN** |
-| PDF | PASS | **NOT RUN** |
-| End-to-end delegation | PASS | **NOT RUN** |
-| Documentation verified | PASS, with two steps not run as written (below) | **NOT RUN** |
-| Security review | No unresolved critical issue. ISS-11 needs a decision | same code |
+| Installation | PASS | PASS |
+| MCP integration | PASS | PASS |
+| Unicode | PASS | PASS |
+| File paths | PASS | PASS |
+| PDF | PASS | PASS |
+| End-to-end delegation | PASS | **OPEN.** Passes with a scripted model and a false key. No real DeepSeek answer or Claude model yet |
+| Documentation verified | PASS, except `git clone` and the Keychain prompt | PASS, except `git clone` and the last step with a real key |
+| Security review | No unresolved critical issue. ISS-11 needs a decision | Same. Junctions out of the vault are refused |
+
+Windows means Windows 11 ARM64 and Windows Server 2025 x64. macOS means Apple Silicon and Intel.
 
 Details: [MACOS_REGRESSION.md](MACOS_REGRESSION.md), [WINDOWS_VALIDATION.md](WINDOWS_VALIDATION.md), [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
@@ -23,16 +25,16 @@ Details: [MACOS_REGRESSION.md](MACOS_REGRESSION.md), [WINDOWS_VALIDATION.md](WIN
 
 | Issue | Fix | Checked by | Status |
 |---|---|---|---|
-| ISS-01 non-ASCII input | Server reads bytes and decodes UTF-8 | `Unicode` tests, with code pages 1252 and 1258 set on macOS | Fixed in code. Windows run pending |
-| ISS-02 registration command | Server name before `--env` | README walkthrough | Fixed on macOS. Windows run pending |
-| ISS-03 Python version and install command | Python 3.13 by name, one environment, `requirements.txt` | README walkthrough | Fixed on macOS. Windows run pending |
-| ISS-05 PDF support | `markitdown[pdf]` in `requirements.txt` | README walkthrough converts a PDF | Fixed on macOS. Windows run pending |
-| ISS-06 key message | Names `DEEPSEEK_API_KEY`; Keychain on macOS only | `Errors` tests | Fixed in code. Windows run pending |
-| ISS-08 spaces in paths | Quoted paths | README walkthrough uses spaces, Vietnamese and Japanese | Fixed on macOS. Windows run pending |
-| ISS-11 connector policy | [Proposal](ISS-11-POLICY-PROPOSAL.md) | - | **Open: needs approval** |
-| ISS-15 Windows setup | PowerShell steps, Git Bash commands in the skill | README walkthrough on Windows | Written. **Not verified** |
-| ISS-16 contact sheet path | UTF-8 output | `test_contact_sheet.py` | Fixed in code. Windows run pending |
-| ISS-18 command line and file names | UTF-8 output; see ISS-01 | `Unicode` tests | Fixed in code. Windows run pending |
+| ISS-01 non-ASCII input | Server reads bytes and decodes UTF-8 | `Unicode` tests | Fixed on both |
+| ISS-02 registration command | Server name before `--env` | README walkthrough | Fixed on both |
+| ISS-03 Python version and install command | Python 3.13 by name, one environment, `requirements.txt` | README walkthrough | Fixed on both |
+| ISS-05 PDF support | `markitdown[pdf]` in `requirements.txt` | README walkthrough converts a PDF | Fixed on both |
+| ISS-06 key message | Names `DEEPSEEK_API_KEY`; Keychain on macOS only | `Errors` tests | Fixed on both |
+| ISS-08 spaces in paths | Quoted paths | README walkthrough uses spaces, Vietnamese and Japanese | Fixed on both |
+| ISS-11 connector policy | [Proposal](ISS-11-POLICY-PROPOSAL.md) | - | **Open.** Approved in principle; the diff needs approval |
+| ISS-15 Windows setup | PowerShell steps, Git Bash commands in the skill | README walkthrough on Windows | Fixed |
+| ISS-16 contact sheet path | UTF-8 output | `test_contact_sheet.py` | Fixed on both |
+| ISS-18 command line and file names | UTF-8 output; see ISS-01 | `Unicode` tests | Fixed on both |
 
 ISS-09 and ISS-10 are also fixed in the README. ISS-04, 07, 12, 13, 14 and 17 are not fixed; see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
@@ -43,7 +45,7 @@ ISS-09 and ISS-10 are also fixed in the README. ISS-04, 07, 12, 13, 14 and 17 ar
 
 ## Proof that the tests detect the bugs
 
-On the scripts from `f60b6a4`, nine checks fail, including the certificate test ([log](logs/before-fixes-tests-failed.log)). On this branch, all 18 tests pass.
+On the scripts from `f60b6a4`, 17 checks fail on Windows and 9 or 10 on macOS ([log](logs/before-fixes-tests-failed.log); the Windows logs are in [WINDOWS_VALIDATION.md](WINDOWS_VALIDATION.md)). On this branch, all 18 tests pass on every system.
 
 ## Package availability
 
@@ -59,4 +61,4 @@ Checked with `uv pip compile`, wheels only, on 18 December 2026. This shows that
 
 ## Cost
 
-Two end-to-end runs cost $0.44 in Claude usage by Claude Code's own figure. DeepSeek handled one call with 60,773 input and 4,256 output tokens and three calls with under 250 input tokens each.
+Two end-to-end runs cost $0.44 in Claude usage by Claude Code's own figure. DeepSeek handled one call with 60,773 input and 4,256 output tokens and a few calls with under 400 input tokens each. The hosted runs were free.

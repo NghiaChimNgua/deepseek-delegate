@@ -1,0 +1,441 @@
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261207.648
+Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Build Date: 2026-12-07T12:11:09Z
+Worker ID: {8d99b64b-e366-492c-8fdd-9a1e16bf033c}
+Region: westus3
+Cloud: Azure
+Microsoft Windows Server 2025
+10.0.26100
+Datacenter
+Image: windows-2025-vs2026
+Version: 20261213.340.1
+Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+Contents: read
+Metadata: read
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+Complete job name: tests (windows-2025, 3.13)
+with:
+  fetch-depth: 0
+  persist-credentials: false
+  repository: NghiaChimNgua/deepseek-delegate
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+Syncing repository: NghiaChimNgua/deepseek-delegate
+Working directory is 'D:\a\deepseek-delegate\deepseek-delegate'
+git version 2.56.1.windows.2
+Temporarily overriding HOME='D:\a\_temp\1d1fcd28-e878-434d-9f73-30feb0ed9a44' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+Deleting the contents of 'D:\a\deepseek-delegate\deepseek-delegate'
+Initialized empty Git repository in D:/a/deepseek-delegate/deepseek-delegate/.git/
+From https://github.com/NghiaChimNgua/deepseek-delegate
+  origin/release/v0.1.0-cross-platform
+6b91096a6e5a8c87ef1766ec2b8846e3434677d9
+Switched to a new branch 'release/v0.1.0-cross-platform'
+branch 'release/v0.1.0-cross-platform' set up to track 'origin/release/v0.1.0-cross-platform'.
+6b91096a6e5a8c87ef1766ec2b8846e3434677d9
+http.https://github.com/.extraheader
+with:
+  python-version: 3.13
+  check-latest: false
+  token: ***
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+Successfully set up CPython (3.13.17)
+python -c "import locale, platform, sys; print(platform.platform(), platform.machine(), sys.version, locale.getpreferredencoding(False), sys.flags.utf8_mode)"
+Windows-2025Server-10.0.26100-SP0 AMD64 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)] cp1252 0
+python -m pip install --disable-pip-version-check -r requirements.txt
+
+Successfully installed Pillow-13.0.0 beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 click-8.5.1 cryptography-51.0.1 defusedxml-0.7.1 flatbuffers-26.12.11 idna-3.22 magika-1.0.3 markdownify-1.2.4 markitdown-0.1.10 networkx-3.7 numpy-2.5.5 onnxruntime-1.32.0 packaging-26.4 pdfminer-six-20260107 pdfplumber-0.11.11 protobuf-7.37.0 psutil-7.2.2 pycparser-3.12 pymupdf-2.3 pymupdf-layout-2.3 pymupdf4llm-2.3 pypdfium2-5.15.2 pyyaml-6.0.5 requests-2.34.2 soupsieve-4.1.5 tabulate-0.10.0 typing-extensions-4.16.0 urllib3-2.8.1
+python -B -m unittest discover -s tests -v
+test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) ... ok
+test_cli_error_exit_code (test_deepseek_mcp.Errors.test_cli_error_exit_code) ... ok
+test_connection_refused (test_deepseek_mcp.Errors.test_connection_refused) ... ok
+test_http_errors (test_deepseek_mcp.Errors.test_http_errors) ... ok
+test_invalid_replies (test_deepseek_mcp.Errors.test_invalid_replies) ... ok
+test_keychain_program_runs_on_macos_only (test_deepseek_mcp.Errors.test_keychain_program_runs_on_macos_only) ... ok
+test_missing_key_names_the_environment_variable (test_deepseek_mcp.Errors.test_missing_key_names_the_environment_variable) ... ok
+test_timeout (test_deepseek_mcp.Errors.test_timeout) ... ok
+test_script_starts_as_registered (test_deepseek_mcp.Protocol.test_script_starts_as_registered) ... ok
+test_certificates_are_found_and_checked (test_deepseek_mcp.TLS.test_certificates_are_found_and_checked) ... ok
+test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) ... ok
+test_cli_survives_text_that_utf8_cannot_encode (test_deepseek_mcp.Unicode.test_cli_survives_text_that_utf8_cannot_encode) ... ok
+test_invalid_bytes_do_not_kill_the_server (test_deepseek_mcp.Unicode.test_invalid_bytes_do_not_kill_the_server) ... ok
+test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) ... ok
+test_messages_end_with_lf_only (test_deepseek_mcp.Unicode.test_messages_end_with_lf_only) ... ok
+test_files_outside_the_vault_are_refused_before_any_request (test_deepseek_mcp.Vault.test_files_outside_the_vault_are_refused_before_any_request) ... ok
+test_no_vault_refuses_files (test_deepseek_mcp.Vault.test_no_vault_refuses_files) ... ok
+test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault.test_relative_nested_and_absolute_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 7.832s
+
+OK
+git checkout -q f60b6a4ed7ee99c80c817d200130af1a88244144 -- scripts
+if python -B -m unittest discover -s tests -v; then echo "tests do not detect the old bugs"; exit 1; fi
+test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) ...
+  test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) (encoding=None) ... FAIL
+  test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) (encoding='cp1252') ... FAIL
+  test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) (encoding='cp1258') ... FAIL
+test_cli_error_exit_code (test_deepseek_mcp.Errors.test_cli_error_exit_code) ... ok
+test_connection_refused (test_deepseek_mcp.Errors.test_connection_refused) ... ok
+test_http_errors (test_deepseek_mcp.Errors.test_http_errors) ... ok
+test_invalid_replies (test_deepseek_mcp.Errors.test_invalid_replies) ... ok
+test_keychain_program_runs_on_macos_only (test_deepseek_mcp.Errors.test_keychain_program_runs_on_macos_only) ... FAIL
+test_missing_key_names_the_environment_variable (test_deepseek_mcp.Errors.test_missing_key_names_the_environment_variable) ... FAIL
+test_timeout (test_deepseek_mcp.Errors.test_timeout) ... ok
+test_script_starts_as_registered (test_deepseek_mcp.Protocol.test_script_starts_as_registered) ... ok
+test_certificates_are_found_and_checked (test_deepseek_mcp.TLS.test_certificates_are_found_and_checked) ... FAIL
+test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) ...
+  test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) (encoding=None) ... FAIL
+  test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) (encoding='cp1252') ... FAIL
+  test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) (encoding='cp1258') ... FAIL
+test_cli_survives_text_that_utf8_cannot_encode (test_deepseek_mcp.Unicode.test_cli_survives_text_that_utf8_cannot_encode) ... FAIL
+test_invalid_bytes_do_not_kill_the_server (test_deepseek_mcp.Unicode.test_invalid_bytes_do_not_kill_the_server) ... ok
+test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) ...
+  test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) (encoding=None) ... FAIL
+  test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) (encoding='cp1252') ... FAIL
+  test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) (encoding='cp1258') ... FAIL
+test_messages_end_with_lf_only (test_deepseek_mcp.Unicode.test_messages_end_with_lf_only) ... FAIL
+test_files_outside_the_vault_are_refused_before_any_request (test_deepseek_mcp.Vault.test_files_outside_the_vault_are_refused_before_any_request) ... ok
+test_no_vault_refuses_files (test_deepseek_mcp.Vault.test_no_vault_refuses_files) ... ok
+test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault.test_relative_nested_and_absolute_paths) ...
+  test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault.test_relative_nested_and_absolute_paths) (file='.fulltext/Kinh t\u1ebf \u7d4c\u6e08/s�u/t�m t\u1eaft \U0001f600.md') ... FAIL
+  test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault.test_relative_nested_and_absolute_paths) (file='C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmp7qjpjxcq\\OneDrive - \u0110\u1ea1i h\u1ecdc\\My Vault\\.fulltext\\Kinh t\u1ebf \u7d4c\u6e08\\s�u\\t�m t\u1eaft \U0001f600.md') ... FAIL
+  test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault.test_relative_nested_and_absolute_paths) (file='.fulltext\\Kinh t\u1ebf \u7d4c\u6e08\\s�u\\t�m t\u1eaft \U0001f600.md') ... FAIL
+
+======================================================================
+FAIL: test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) (encoding=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_contact_sheet.py", line 33, in test_render_to_non_ascii_folder_on_any_code_page
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 1, in main
+
+    print(name)
+
+    ~~~~~^^^^^^
+
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1252.py", line 19, in encode
+
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ec5' in position 53: character maps to <undefined>
+
+
+
+======================================================================
+FAIL: test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) (encoding='cp1252')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_contact_sheet.py", line 33, in test_render_to_non_ascii_folder_on_any_code_page
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 1, in main
+
+    print(name)
+
+    ~~~~~^^^^^^
+
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1252.py", line 19, in encode
+
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ec5' in position 53: character maps to <undefined>
+
+
+
+======================================================================
+FAIL: test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) (encoding='cp1258')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_contact_sheet.py", line 33, in test_render_to_non_ascii_folder_on_any_code_page
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 1, in main
+
+    print(name)
+
+    ~~~~~^^^^^^
+
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1258.py", line 19, in encode
+
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ec5' in position 53: character maps to <undefined>
+
+
+
+======================================================================
+FAIL: test_keychain_program_runs_on_macos_only (test_deepseek_mcp.Errors.test_keychain_program_runs_on_macos_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 187, in test_keychain_program_runs_on_macos_only
+    self.assertEqual(b"SUBPROCESS" in p.stderr, sys.platform == "darwin")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_missing_key_names_the_environment_variable (test_deepseek_mcp.Errors.test_missing_key_names_the_environment_variable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 180, in test_missing_key_names_the_environment_variable
+    self.assertIn("DEEPSEEK_API_KEY", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEEPSEEK_API_KEY' not found in 'ERROR: no DeepSeek API key. Add it with: security add-generic-password -a "$USER" -s deepseek-api -w'
+
+======================================================================
+FAIL: test_certificates_are_found_and_checked (test_deepseek_mcp.TLS.test_certificates_are_found_and_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 224, in test_certificates_are_found_and_checked
+    self.assertEqual(p.stdout.split(), ["True"] * 3, p.stderr[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['True', 'True', 'True']
+
+Second list contains 3 additional elements.
+First extra element 0:
+'True'
+
+- []
++ ['True', 'True', 'True'] : Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import runpy, ssl, sys; c = runpy.run_path(sys.argv[1])['tls_context']();print(c.cert_store_stats()['x509_ca'] > 0, c.verify_mode == ssl.CERT_REQUIRED, c.check_hostname)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'tls_context'
+
+
+======================================================================
+FAIL: test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) (encoding=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 130, in test_cli_prints_the_paid_answer_on_any_code_page
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 222, in cli
+
+    print(text)
+
+    ~~~~~^^^^^^
+
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1252.py", line 19, in encode
+
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ea5' in position 8: character maps to <undefined>
+
+
+
+======================================================================
+FAIL: test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) (encoding='cp1252')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 130, in test_cli_prints_the_paid_answer_on_any_code_page
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 222, in cli
+
+    print(text)
+
+    ~~~~~^^^^^^
+
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1252.py", line 19, in encode
+
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ea5' in position 8: character maps to <undefined>
+
+
+
+======================================================================
+FAIL: test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) (encoding='cp1258')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 130, in test_cli_prints_the_paid_answer_on_any_code_page
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 222, in cli
+
+    print(text)
+
+    ~~~~~^^^^^^
+
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1258.py", line 19, in encode
+
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ea5' in position 8: character maps to <undefined>
+
+
+
+======================================================================
+FAIL: test_cli_survives_text_that_utf8_cannot_encode (test_deepseek_mcp.Unicode.test_cli_survives_text_that_utf8_cannot_encode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 136, in test_cli_survives_text_that_utf8_cannot_encode
+    self.assertEqual(p.returncode, 0, p.stderr.decode(errors="replace")[-400:])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 222, in cli
+
+    print(text)
+
+    ~~~~~^^^^^^
+
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1252.py", line 19, in encode
+
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+UnicodeEncodeError: 'charmap' codec can't encode character '\ud83d' in position 7: character maps to <undefined>
+
+
+
+======================================================================
+FAIL: test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) (encoding=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 120, in test_mcp_task_file_and_answer_survive_any_code_page
+    self.assertFalse(result["isError"], result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : {'content': [{'type': 'text', 'text': "ERROR: [Errno 2] No such file or directory: 'C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\tmp2uh1nqqz\\\\OneDrive - \u0110\u1ea1i h\u1ecdc\\\\My Vault\\\\.fulltext\\\\Kinh tế 経済\\\\sâu\\\\tóm tắt 😀.md'"}], 'isError': True}
+
+======================================================================
+FAIL: test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) (encoding='cp1252')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 119, in test_mcp_task_file_and_answer_survive_any_code_page
+    result, _ = self.call({"task": TEXT, "files": [self.note]}, encoding=enc)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 105, in call
+    self.assertEqual([r["id"] for r in replies], [1, 2], f"server died: {p.stderr.decode(errors='replace')[-400:]}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [1, 2]
+
+Second list contains 2 additional elements.
+First extra element 0:
+1
+
+- []
++ [1, 2] : server died:    for line in sys.stdin:
+
+                ^^^^^^^^^
+
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1252.py", line 23, in decode
+
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x90 in position 125: character maps to <undefined>
+
+
+
+======================================================================
+FAIL: test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) (encoding='cp1258')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 119, in test_mcp_task_file_and_answer_survive_any_code_page
+    result, _ = self.call({"task": TEXT, "files": [self.note]}, encoding=enc)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 105, in call
+    self.assertEqual([r["id"] for r in replies], [1, 2], f"server died: {p.stderr.decode(errors='replace')[-400:]}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [1, 2]
+
+Second list contains 2 additional elements.
+First extra element 0:
+1
+
+- []
++ [1, 2] : server died:    for line in sys.stdin:
+
+                ^^^^^^^^^
+
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1258.py", line 23, in decode
+
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x90 in position 125: character maps to <undefined>
+
+
+
+======================================================================
+FAIL: test_messages_end_with_lf_only (test_deepseek_mcp.Unicode.test_messages_end_with_lf_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 145, in test_messages_end_with_lf_only
+    self.assertNotIn(b"\r", p.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: b'\r' unexpectedly found in b'{"jsonrpc": "2.0", "id": 1, "result": {"content": [{"type": "text", "text": "Tr\\u00edch xu\\u1ea5t \\u0110\\u01b0\\u1eddng \\u1eaf \\u1ec5 | \\u65e5\\u672c\\u8a9e\\u306e\\u8981\\u7d04 | \\u4e2d\\u6587\\u6458\\u8981 | \\u03b1 \\u2264 \\u03b2 | \\ud83d\\ude00 \\ud835\\udd18\\n\\n---\\n[deepseek deepseek-flash | in 1 / out 1 tokens | finish stop]"}], "isError": false}}\r\n{"jsonrpc": "2.0", "id": 2, "result": {}}\r\n'
+
+======================================================================
+FAIL: test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault.test_relative_nested_and_absolute_paths) (file='.fulltext/Kinh t\u1ebf \u7d4c\u6e08/s�u/t�m t\u1eaft \U0001f600.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 153, in test_relative_nested_and_absolute_paths
+    self.assertFalse(result["isError"], result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : {'content': [{'type': 'text', 'text': "ERROR: [Errno 2] No such file or directory: 'C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\tmp7qjpjxcq\\\\OneDrive - \u0110\u1ea1i h\u1ecdc\\\\My Vault\\\\.fulltext\\\\Kinh tế 経済\\\\sâu\\\\tóm tắt 😀.md'"}], 'isError': True}
+
+======================================================================
+FAIL: test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault.test_relative_nested_and_absolute_paths) (file='C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmp7qjpjxcq\\OneDrive - \u0110\u1ea1i h\u1ecdc\\My Vault\\.fulltext\\Kinh t\u1ebf \u7d4c\u6e08\\s�u\\t�m t\u1eaft \U0001f600.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 153, in test_relative_nested_and_absolute_paths
+    self.assertFalse(result["isError"], result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : {'content': [{'type': 'text', 'text': 'ERROR: C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmp7qjpjxcq\\OneDrive - �\udc90ại h�\udc8dc\\My Vault\\.fulltext\\Kinh tế 経済\\sâu\\tóm tắt 😀.md: outside DEEPSEEK_VAULT, refused'}], 'isError': True}
+
+======================================================================
+FAIL: test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault.test_relative_nested_and_absolute_paths) (file='.fulltext\\Kinh t\u1ebf \u7d4c\u6e08\\s�u\\t�m t\u1eaft \U0001f600.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\deepseek-delegate\deepseek-delegate\tests\test_deepseek_mcp.py", line 153, in test_relative_nested_and_absolute_paths
+    self.assertFalse(result["isError"], result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : {'content': [{'type': 'text', 'text': "ERROR: [Errno 2] No such file or directory: 'C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\tmp7qjpjxcq\\\\OneDrive - \u0110\u1ea1i h\u1ecdc\\\\My Vault\\\\.fulltext\\\\Kinh tế 経済\\\\sâu\\\\tóm tắt 😀.md'"}], 'isError': True}
+
+----------------------------------------------------------------------
+Ran 18 tests in 7.432s
+
+FAILED (failures=17)
+Post job cleanup.
+Post job cleanup.
+git version 2.56.1.windows.2
+Temporarily overriding HOME='D:\a\_temp\582048bf-8307-4941-9131-532d0a10b9d5' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+Cleaning up orphan processes

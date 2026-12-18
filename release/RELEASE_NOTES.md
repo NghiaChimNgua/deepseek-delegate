@@ -13,9 +13,10 @@ A Claude Code skill that hands long reading to DeepSeek and lets Claude check th
 
 | System | Status |
 |---|---|
-| macOS on Apple Silicon | Tested |
-| macOS on Intel | Tested under Rosetta only |
-| Windows 10 and 11 | **Not tested yet.** Setup steps are included |
+| macOS on Apple Silicon | Fully tested |
+| macOS on Intel | Setup, tests and tool calls tested |
+| Windows 11 on ARM64 | Setup, tests and tool calls tested. **Full use with Claude not tested yet** |
+| Windows 11 on x64, Windows 10 | **Not tested.** Windows Server 2025 x64 passes the same tests as Windows 11 ARM64 |
 
 ## Upgrade
 
