@@ -160,6 +160,11 @@ class Vault(Base):
             files.append("link.md")
         except OSError:
             pass  # Windows needs a privilege to create symlinks
+        if sys.platform == "win32":  # junctions need no privilege
+            (self.root / "outside").mkdir()
+            (self.root / "outside" / "a.md").write_text("DECOY", encoding="utf-8")
+            subprocess.run(["cmd", "/c", "mklink", "/J", str(self.vault / "junction"), str(self.root / "outside")], check=True, capture_output=True)
+            files.append("junction/a.md")
         for f in files:
             with self.subTest(file=f):
                 self.assertIn("outside DEEPSEEK_VAULT, refused", self.error({"task": "x", "files": [f]}))
