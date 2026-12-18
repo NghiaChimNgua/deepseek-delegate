@@ -169,12 +169,19 @@ def tls_context():
     return ctx
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect would send the API key to another address."""
+    def redirect_request(self, *args):
+        return None
+
+
 def post(key, payload):
     req = urllib.request.Request(
         API_URL, data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
     )
-    with urllib.request.urlopen(req, timeout=API_TIMEOUT_S, context=tls_context()) as r:
+    opener = urllib.request.build_opener(NoRedirect, urllib.request.HTTPSHandler(context=tls_context()))
+    with opener.open(req, timeout=API_TIMEOUT_S) as r:
         return json.load(r)
 
 

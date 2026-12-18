@@ -43,6 +43,11 @@ class MockAPI(BaseHTTPRequestHandler):
         srv = self.server
         srv.requests.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
         time.sleep(srv.delay)
+        if srv.redirect:
+            self.send_response(srv.redirect)
+            self.send_header("Location", f"http://127.0.0.1:{srv.server_port}/other-host")
+            self.end_headers()
+            return
         body = srv.body if srv.body is not None else json.dumps({
             "choices": [{"message": {"content": srv.answer}, "finish_reason": "stop"}],
             "usage": {"prompt_tokens": 1, "completion_tokens": 1},
@@ -54,6 +59,11 @@ class MockAPI(BaseHTTPRequestHandler):
             self.wfile.write(body)
         except OSError:
             pass  # the client gave up first (timeout test)
+
+    def do_GET(self):  # reached only if the client follows a redirect
+        self.server.requests.append({"followed": self.path})
+        self.send_response(200)
+        self.end_headers()
 
     def log_message(self, *a):
         pass
@@ -73,7 +83,7 @@ class Base(unittest.TestCase):
         self.api = ThreadingHTTPServer(("127.0.0.1", 0), MockAPI)
         self.api.daemon_threads = True
         self.api.requests, self.api.answer, self.api.body = [], TEXT, None
-        self.api.status, self.api.delay = 200, 0
+        self.api.status, self.api.delay, self.api.redirect = 200, 0, None
         threading.Thread(target=self.api.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True).start()
         self.addCleanup(self.api.server_close)
         self.addCleanup(self.api.shutdown)
@@ -183,6 +193,14 @@ class Boundaries(Base):  # ISS-11, see SECURITY.md
             with self.subTest(vault=vault):
                 self.assertIn("one project folder", self.error({"task": "x", "files": ["a.md"]}, vault=vault))
         self.assertEqual(self.api.requests, [])
+
+    def test_redirects_are_not_followed(self):
+        for code in (301, 302, 303, 307, 308):
+            with self.subTest(code=code):
+                self.api.requests.clear()
+                self.api.redirect = code
+                self.assertIn(f"DeepSeek HTTP {code}", self.error())
+                self.assertEqual(len(self.api.requests), 1)  # only the first address got the key
 
 
 class Errors(Base):
