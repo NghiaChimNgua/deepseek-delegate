@@ -1,0 +1,37 @@
+diff --git a/README.md b/README.md
+index 5668fc0..d066913 100644
+--- a/README.md
++++ b/README.md
+@@ -131,6 +131,17 @@ Use PowerShell, not Command Prompt. [WINDOWS_SETUP.md](WINDOWS_SETUP.md) explain
+    & "$HOME\.deepseek-mcp\venv\Scripts\python.exe" -B "$HOME\.deepseek-mcp\deepseek_mcp.py" --task "Reply with exactly: OK"
+    ```
+ 
++## Agent Orchestra (macOS)
++
++Do steps 1 to 4, then register one connector for the one project that works on this vault, not for all projects:
++
++```bash
++ao connector add deepseek -p <project-id> --env DEEPSEEK_VAULT="/path/to/My Vault" -- "$HOME/.deepseek-mcp/venv/bin/python" -B "$HOME/.deepseek-mcp/deepseek_mcp.py"
++ao connector test deepseek
++```
++
++Do not pass the API key with `--env`. Remove or disable connectors that this project does not need.
++
+ ## Settings
+ 
+ | Variable | Meaning |
+diff --git a/SKILL.md b/SKILL.md
+index 3d06411..f3d35e6 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -67,8 +67,8 @@ Use the MCP tool `deepseek_ask` if it is in this session. Otherwise run the same
+ 
+ ## Hard limits
+ 
+-- Local only: script `~/.deepseek-mcp/deepseek_mcp.py`, key in macOS Keychain service `deepseek-api`, MCP server registered at local scope for the vault folder.
+-- Never use it in cloud sessions, Remote Control sessions, artifacts, connectors or other projects. Never copy the key anywhere.
++- Local only: script `~/.deepseek-mcp/deepseek_mcp.py`, key in macOS Keychain service `deepseek-api` or, on Windows, in the `DEEPSEEK_API_KEY` user variable. The MCP server is registered for one vault only: in Claude Code at local scope, or in Agent Orchestra as a local stdio connector that belongs to one project.
++- Never use it in cloud sessions, Remote Control sessions, artifacts, remote or web connectors, connectors shared by several projects, or other projects. Never copy the key anywhere, and never put it in a connector's settings.
+ - Never read, print or log the API key. If the user pastes a key in chat, do not use it; tell them to revoke it and save a new one in Terminal.
+ - DeepSeek is text-only. The script accepts `.md`, `.txt`, `.csv`, `.tsv`, `.json`, `.tex` and `.html` inside `DEEPSEEK_VAULT` and refuses everything else, including PDFs and images.
+ - Graded work (homework calculations, exam answers) stays with Claude. DeepSeek may only summarise the source material for it.

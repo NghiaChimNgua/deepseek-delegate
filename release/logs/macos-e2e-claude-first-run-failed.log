@@ -1,0 +1,24 @@
+##### ddrel-e2e.log
+  tool: Bash {"command": "cd \"<tmp>/OneDrive - Đại học/My Vault\" && ls raw .fulltext .fulltext/* 2>&1 | head -30; mkdir -p .fulltext/inventory .fulltext/sheets; <work>/intel313/bin/pytho
+  tool: Bash {"command": "V=\"<tmp>/OneDrive - Đại học/My Vault\"; ls \"$V/raw\" \"$V/.fulltext\" 2>&1 | head -30; mkdir -p \"$V/.fulltext/inventory\" \"$V/.fulltext/sheets\"; <work>/intel
+  tool: Bash {"command": "ls \"<tmp>/OneDrive - Đại học/My Vault/raw\""}
+  tool: Bash {"command": "<work>/intel313/bin/python -m markitdown \"<tmp>/OneDrive - Đại học/My Vault/raw/Chương 7 tồn kho.pdf\" -o \"<tmp>/OneDrive - Đại học/My Vault/.fulltext/i
+  tool: Bash {"command": "wc -c \"<tmp>/OneDrive - Đại học/My Vault/.fulltext/inventory/Chương 7 tồn kho.md\""}
+  tool: Bash {"command": "<work>/intel313/bin/python \"<tmp>/OneDrive - Đại học/My Vault/.claude/skills/deepseek-delegate/scripts/contact_sheet.py\" \"<tmp>/OneDrive - Đại học/My V
+  tool: mcp__deepseek__deepseek_ask {"task": "Summarise for a wiki note (in Vietnamese). Output the final note text only, in this structure: chapter number and title (from first slides); main sections; key definitions; every formula exa
+  tool: Bash {"command": "DEEPSEEK_VAULT=\"<tmp>/OneDrive - Đại học/My Vault\" <work>/intel313/bin/python -B <home>/deepseek-delegate-prerelease/release-v0.1.0/scripts/deepseek
+  final: None
+  31 s, Claude cost $None, stderr: ''
+PASS  Claude Code finished
+PASS  DeepSeek was called through MCP
+FAIL  DeepSeek answered with a token footer
+FAIL  one note was written
+FAIL  note has the reorder point
+FAIL  note has the service level
+FAIL  note has the holding cost
+FAIL  note has the lead time
+FAIL  note keeps the non-ASCII title
+FAIL  Map of Content links the note
+FAIL  PDF moved to output unchanged
+2 of 11 checks passed
+exit 1

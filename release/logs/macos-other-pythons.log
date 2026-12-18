@@ -1,0 +1,71 @@
+##### ddrel-t39.log
+test_cli_error_exit_code (test_deepseek_mcp.Errors) ... ok
+test_connection_refused (test_deepseek_mcp.Errors) ... ok
+test_http_errors (test_deepseek_mcp.Errors) ... ok
+test_invalid_replies (test_deepseek_mcp.Errors) ... ok
+test_keychain_program_runs_on_macos_only (test_deepseek_mcp.Errors) ... ok
+test_missing_key_names_the_environment_variable (test_deepseek_mcp.Errors) ... ok
+test_timeout (test_deepseek_mcp.Errors) ... ok
+test_script_starts_as_registered (test_deepseek_mcp.Protocol) ... ok
+test_certificates_are_found_and_checked (test_deepseek_mcp.TLS) ... ok
+test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode) ... ok
+test_cli_survives_text_that_utf8_cannot_encode (test_deepseek_mcp.Unicode) ... ok
+test_invalid_bytes_do_not_kill_the_server (test_deepseek_mcp.Unicode) ... ok
+test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode) ... ok
+test_messages_end_with_lf_only (test_deepseek_mcp.Unicode) ... ok
+test_files_outside_the_vault_are_refused_before_any_request (test_deepseek_mcp.Vault) ... ok
+test_no_vault_refuses_files (test_deepseek_mcp.Vault) ... ok
+test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 4.480s
+
+OK
+##### ddrel-t310.log
+test_cli_error_exit_code (test_deepseek_mcp.Errors) ... ok
+test_connection_refused (test_deepseek_mcp.Errors) ... ok
+test_http_errors (test_deepseek_mcp.Errors) ... ok
+test_invalid_replies (test_deepseek_mcp.Errors) ... ok
+test_keychain_program_runs_on_macos_only (test_deepseek_mcp.Errors) ... ok
+test_missing_key_names_the_environment_variable (test_deepseek_mcp.Errors) ... ok
+test_timeout (test_deepseek_mcp.Errors) ... ok
+test_script_starts_as_registered (test_deepseek_mcp.Protocol) ... ok
+test_certificates_are_found_and_checked (test_deepseek_mcp.TLS) ... ok
+test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode) ... ok
+test_cli_survives_text_that_utf8_cannot_encode (test_deepseek_mcp.Unicode) ... ok
+test_invalid_bytes_do_not_kill_the_server (test_deepseek_mcp.Unicode) ... ok
+test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode) ... ok
+test_messages_end_with_lf_only (test_deepseek_mcp.Unicode) ... ok
+test_files_outside_the_vault_are_refused_before_any_request (test_deepseek_mcp.Vault) ... ok
+test_no_vault_refuses_files (test_deepseek_mcp.Vault) ... ok
+test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault) ... ok
+test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 4.687s
+
+OK
+##### ddrel-t314.log
+test_cli_error_exit_code (test_deepseek_mcp.Errors.test_cli_error_exit_code) ... ok
+test_connection_refused (test_deepseek_mcp.Errors.test_connection_refused) ... ok
+test_http_errors (test_deepseek_mcp.Errors.test_http_errors) ... ok
+test_invalid_replies (test_deepseek_mcp.Errors.test_invalid_replies) ... ok
+test_keychain_program_runs_on_macos_only (test_deepseek_mcp.Errors.test_keychain_program_runs_on_macos_only) ... ok
+test_missing_key_names_the_environment_variable (test_deepseek_mcp.Errors.test_missing_key_names_the_environment_variable) ... ok
+test_timeout (test_deepseek_mcp.Errors.test_timeout) ... ok
+test_script_starts_as_registered (test_deepseek_mcp.Protocol.test_script_starts_as_registered) ... ok
+test_certificates_are_found_and_checked (test_deepseek_mcp.TLS.test_certificates_are_found_and_checked) ... ok
+test_cli_prints_the_paid_answer_on_any_code_page (test_deepseek_mcp.Unicode.test_cli_prints_the_paid_answer_on_any_code_page) ... ok
+test_cli_survives_text_that_utf8_cannot_encode (test_deepseek_mcp.Unicode.test_cli_survives_text_that_utf8_cannot_encode) ... ok
+test_invalid_bytes_do_not_kill_the_server (test_deepseek_mcp.Unicode.test_invalid_bytes_do_not_kill_the_server) ... ok
+test_mcp_task_file_and_answer_survive_any_code_page (test_deepseek_mcp.Unicode.test_mcp_task_file_and_answer_survive_any_code_page) ... ok
+test_messages_end_with_lf_only (test_deepseek_mcp.Unicode.test_messages_end_with_lf_only) ... ok
+test_files_outside_the_vault_are_refused_before_any_request (test_deepseek_mcp.Vault.test_files_outside_the_vault_are_refused_before_any_request) ... ok
+test_no_vault_refuses_files (test_deepseek_mcp.Vault.test_no_vault_refuses_files) ... ok
+test_relative_nested_and_absolute_paths (test_deepseek_mcp.Vault.test_relative_nested_and_absolute_paths) ... ok
+test_render_to_non_ascii_folder_on_any_code_page (test_contact_sheet.ContactSheet.test_render_to_non_ascii_folder_on_any_code_page) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 5.373s
+
+OK

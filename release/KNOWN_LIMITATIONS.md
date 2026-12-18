@@ -1,0 +1,25 @@
+# Known limitations
+
+## Platforms
+
+- **Windows is not tested on a real computer.** See [WINDOWS_VALIDATION.md](WINDOWS_VALIDATION.md).
+- **Intel Macs** were tested only with Intel Python under Rosetta.
+- **Python:** use 3.11, 3.12 or 3.13. Other versions lack packages on at least one system.
+- **Windows paths of about 260 characters or more** may be refused as "outside DEEPSEEK_VAULT". No file is sent in that case.
+- **Windows PowerShell 5.1** can show wrong accents when you save command-line output to a variable or file. Claude Code is not affected.
+
+## Agent Orchestra
+
+`SKILL.md` forbids connectors, and Agent Orchestra registers MCP servers as connectors. Using the skill there is not supported until [ISS-11](ISS-11-POLICY-PROPOSAL.md) is decided.
+
+## Behaviour
+
+| Issue | Limitation | What to do |
+|---|---|---|
+| ISS-04 | A dropped connection is not retried | Send the call again |
+| ISS-07 | A 401 error does not say which key was used | `DEEPSEEK_API_KEY` wins over the Keychain. Restart Claude Code after a change |
+| ISS-12 | A stalled connection can block the tool for up to 30 minutes | Stop the call and send it again |
+| ISS-13 | A gateway error page gives an unclear JSON error | Try again later |
+| ISS-14 | If DeepSeek rejects the answer length twice, the message says to edit the script | Update to a newer version |
+| ISS-17 | Without `DEEPSEEK_VAULT`, a task without files still makes a paid call | Register the server as in the README |
+| - | A cut-off answer is marked with a warning, not as an error | Split the task |
