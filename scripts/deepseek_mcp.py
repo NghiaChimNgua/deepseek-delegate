@@ -15,6 +15,7 @@ Keep this script outside any cloud-synced folder, so it stays local to your mach
 import json
 import os
 import re
+import ssl
 import subprocess
 import sys
 import urllib.error
@@ -157,12 +158,20 @@ def ask(args):
     return answer + footer, False
 
 
+def tls_context():
+    ctx = ssl.create_default_context()
+    if sys.platform == "darwin" and not ctx.cert_store_stats()["x509_ca"]:
+        # Python from python.org has no CA list until "Install Certificates.command" is run. Use the macOS one.
+        ctx.load_verify_locations("/etc/ssl/cert.pem")
+    return ctx
+
+
 def post(key, payload):
     req = urllib.request.Request(
         API_URL, data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
     )
-    with urllib.request.urlopen(req, timeout=API_TIMEOUT_S) as r:
+    with urllib.request.urlopen(req, timeout=API_TIMEOUT_S, context=tls_context()) as r:
         return json.load(r)
 
 

@@ -207,6 +207,18 @@ class Errors(Base):
         self.assertEqual(self.run_script(["--task", "x"]).returncode, 1)
 
 
+class TLS(unittest.TestCase):
+    def test_certificates_are_found_and_checked(self):
+        # An empty CA path is what Python from python.org has on macOS until the user runs an extra command.
+        code = ("import runpy, ssl, sys; c = runpy.run_path(sys.argv[1])['tls_context']();"
+                "print(c.cert_store_stats()['x509_ca'] > 0, c.verify_mode == ssl.CERT_REQUIRED, c.check_hostname)")
+        env = dict(os.environ)
+        if sys.platform == "darwin":
+            env["SSL_CERT_FILE"] = env["SSL_CERT_DIR"] = "/nonexistent"
+        p = subprocess.run([sys.executable, "-B", "-c", code, str(SCRIPT)], capture_output=True, text=True, env=env, timeout=60)
+        self.assertEqual(p.stdout.split(), ["True"] * 3, p.stderr[-400:])
+
+
 class Protocol(unittest.TestCase):
     def test_script_starts_as_registered(self):
         msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}},
